@@ -5,46 +5,41 @@ import com.itextpdf.text.pdf.PdfPCell;
 import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfPageEventHelper;
 import com.itextpdf.text.pdf.PdfWriter;
-import org.jsoup.Connection;
-import org.jsoup.Jsoup;
+import ro.sodent.datamodel.PdfProduct;
+import ro.sodent.engine.PdfDataCollectorEngine;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class PdfGeneratorTest {
 
     public static void main(String [] args) throws IOException, DocumentException {
 
-        String executionPath = System.getProperty("user.dir");
-        System.out.print("Executing at =>"+executionPath.replace("\\", "/"));
-        String imageLocation = executionPath + "\\image.jpg";
-
-        //Open a URL Stream
-        Connection.Response resultImageResponse = Jsoup.connect("https://sodent.ro/img/58802Poza-77.jpg")
-                .ignoreContentType(true).execute();
-
-        // output here
-        FileOutputStream out = (new FileOutputStream(imageLocation));
-        out.write(resultImageResponse.bodyAsBytes());  // resultImageResponse.body() is where the image's contents are.
-        out.close();
+        List<PdfProduct> products = PdfDataCollectorEngine.collectDiscountedProducts();
 
         Document document = new Document(PageSize.A4);
-        PdfWriter writer = PdfWriter.getInstance(document, new FileOutputStream("iTextTable.pdf"));
+        LocalDate today = LocalDate.now();
+        PdfWriter writer = PdfWriter.getInstance(document, new FileOutputStream("Promotii " + today + " .pdf"));
         writer.setPageEvent(new PDFBackground());
-
         document.open();
 
-        for (int i = 0; i < 10; i++) {
-            generatePage(imageLocation, document);
+        List<List<PdfProduct>> productsPages = splitListIntoPages(products);
+        for (List<PdfProduct> productsPage : productsPages) {
+            generatePage(document, productsPage);
         }
 
         document.close();
+        PdfDataCollectorEngine.deleteJpgFiles();
 
     }
 
-    private static void generatePage(String imageLocation, Document document) throws DocumentException, IOException {
+    private static void generatePage(Document document, List<PdfProduct> pdfProducts) throws DocumentException, IOException {
         // Page 1
         // Create table
         PdfPTable page1Table = new PdfPTable(2);
@@ -53,10 +48,11 @@ public class PdfGeneratorTest {
         // Make room for header
         Paragraph beginningParagraph = new Paragraph();
         addEmptyLine(beginningParagraph);
+        addEmptyLine(beginningParagraph);
 
         // Create table rows
-        addCustomRows(page1Table, imageLocation);
-        addCustomRows(page1Table, imageLocation);
+        addCustomRows(page1Table, Arrays.asList(pdfProducts.get(0), pdfProducts.get(1)));
+        addCustomRows(page1Table, Arrays.asList(pdfProducts.get(2), pdfProducts.get(3)));
 
         // Emd the page
         Paragraph endingParagraph = new Paragraph();
@@ -68,31 +64,35 @@ public class PdfGeneratorTest {
         document.add(endingParagraph);
     }
 
-    private static void addCustomRows(PdfPTable table, String imageLocation) throws DocumentException, IOException {
-        Path path = Paths.get(imageLocation);
-        Image img = Image.getInstance(path.toAbsolutePath().toString());
-        img.scalePercent(35);
+    private static void addCustomRows(PdfPTable table, List<PdfProduct> pdfProduct) throws BadElementException, IOException {
 
-        PdfPTable productTableCell = generateProductCell(img);
+        PdfPTable productTableCellLeft = generateProductCell(pdfProduct.get(0));
+        PdfPTable productTableCellRight = generateProductCell(pdfProduct.get(1));
 
-        PdfPCell leftCell = new PdfPCell(productTableCell);
+        PdfPCell leftCell = new PdfPCell(productTableCellLeft);
         leftCell.setPadding(10);
         leftCell.setBorder(0);
         table.addCell(leftCell);
 
-        PdfPCell rightCell = new PdfPCell(productTableCell);
+        PdfPCell rightCell = new PdfPCell(productTableCellRight);
         rightCell.setPadding(10);
         rightCell.setBorder(0);
         table.addCell(rightCell);
 
     }
 
-    private static PdfPTable generateProductCell(Image img) {
+    private static PdfPTable generateProductCell(PdfProduct pdfProduct) throws BadElementException, IOException {
+
+        Path path = Paths.get(pdfProduct.getImagePath());
+        Image img = Image.getInstance(path.toAbsolutePath().toString());
+        Rectangle imageSize = new Rectangle(192.5F, 192.5F);
+        img.scaleAbsolute(imageSize);
+
         PdfPTable productTableCell = new PdfPTable(1);
 
-        generateDiscountHeader(productTableCell);
+        generateDiscountHeader(productTableCell, pdfProduct);
 
-        Font productNameFont = new Font(Font.FontFamily.TIMES_ROMAN, 15.0f, Font.BOLD, BaseColor.BLACK);
+        Font productNameFont = new Font(Font.FontFamily.TIMES_ROMAN, 16.0f, Font.BOLD, BaseColor.BLACK);
         Font emptyLineFont = new Font(Font.FontFamily.TIMES_ROMAN, 5.0f, Font.BOLD, BaseColor.BLACK);
 
         BaseColor priceColour = new BaseColor(1, 165, 161);
@@ -105,15 +105,15 @@ public class PdfGeneratorTest {
         imageCell.setHorizontalAlignment(Element.ALIGN_CENTER);
         productTableCell.addCell(imageCell);
 
-        Anchor anchor = new Anchor("EXEMPLU DENUMIRE PRODUS", productNameFont);
-        anchor.setReference("https://sodent.ro/produse-cabinet-8297/alustat-10-ml-gel-hemostatic");
+        Anchor anchor = new Anchor(pdfProduct.getProductNameLine1(), productNameFont);
+        anchor.setReference(pdfProduct.getProductLink());
 
         PdfPCell productNameCell = new PdfPCell(anchor);
         productNameCell.setBorder(0);
         productNameCell.setHorizontalAlignment(Element.ALIGN_LEFT);
         productTableCell.addCell(productNameCell);
 
-        PdfPCell emptyCell1 = new PdfPCell(new Phrase("CONTINUARE DENUMIRE PRODUS", productNameFont));
+        PdfPCell emptyCell1 = new PdfPCell(new Phrase(pdfProduct.getProductNameLine2(), productNameFont));
         emptyCell1.setBorder(0);
         emptyCell1.setHorizontalAlignment(Element.ALIGN_LEFT);
         productTableCell.addCell(emptyCell1);
@@ -123,12 +123,12 @@ public class PdfGeneratorTest {
         emptyCell2.setHorizontalAlignment(Element.ALIGN_LEFT);
         productTableCell.addCell(emptyCell2);
 
-        PdfPCell productOldPrice = new PdfPCell(new Phrase("378.99 Lei", productSmallPriceFont));
+        PdfPCell productOldPrice = new PdfPCell(new Phrase(pdfProduct.getStrikeThroughPrice(), productSmallPriceFont));
         productOldPrice.setBorder(0);
         productOldPrice.setHorizontalAlignment(Element.ALIGN_LEFT);
         productTableCell.addCell(productOldPrice);
 
-        PdfPCell productPriceCell = new PdfPCell(new Phrase(" 315.99 Lei", productPriceFont));
+        PdfPCell productPriceCell = new PdfPCell(new Phrase(pdfProduct.getFullPrice(), productPriceFont));
         productPriceCell.setBorder(0);
         productPriceCell.setPadding(-1.0f);
         productPriceCell.setHorizontalAlignment(Element.ALIGN_LEFT);
@@ -136,9 +136,10 @@ public class PdfGeneratorTest {
         return productTableCell;
     }
 
-    private static void generateDiscountHeader(PdfPTable productTableCell) {
+    private static void generateDiscountHeader(PdfPTable productTableCell, PdfProduct pdfProduct) {
 
-        Font discountFont = new Font(Font.FontFamily.TIMES_ROMAN, 12.0f, Font.NORMAL, BaseColor.WHITE);
+        Font discountFont1 = new Font(Font.FontFamily.TIMES_ROMAN, 18.0f, Font.BOLD, BaseColor.RED);
+        Font discountFont2 = new Font(Font.FontFamily.TIMES_ROMAN, 8.0f, Font.BOLD, BaseColor.RED);
 
         PdfPTable discountBorderTable = new PdfPTable(3);
         PdfPCell emptyCell1 = new PdfPCell(new Phrase(" "));
@@ -151,12 +152,12 @@ public class PdfGeneratorTest {
 
         PdfPTable discountTable = new PdfPTable(1);
         discountTable.addCell(emptyCell1);
-        PdfPCell discountCellRow1 = new PdfPCell(new Phrase("X 60 BUC", discountFont));
+        PdfPCell discountCellRow1 = new PdfPCell(new Phrase(pdfProduct.getDiscountedItems(), discountFont2));
         discountCellRow1.setBorder(0);
         discountCellRow1.setHorizontalAlignment(Element.ALIGN_CENTER);
         discountTable.addCell(discountCellRow1);
 
-        PdfPCell discountCellRow2 = new PdfPCell(new Phrase("-15%", discountFont));
+        PdfPCell discountCellRow2 = new PdfPCell(new Phrase(pdfProduct.getDiscountPercentage(), discountFont1));
         discountCellRow2.setBorder(0);
         discountCellRow2.setPadding(-2.0f);
         discountCellRow2.setHorizontalAlignment(Element.ALIGN_CENTER);
@@ -178,9 +179,29 @@ public class PdfGeneratorTest {
     }
 
     private static void addEmptyLine(Paragraph paragraph) {
-        for (int i = 0; i < 2; i++) {
-            paragraph.add(new Paragraph(" "));
+        for (int i = 0; i < 1; i++) {
+            paragraph.add(new Paragraph("  "));
         }
+    }
+
+    private static List<List<PdfProduct>> splitListIntoPages(List<PdfProduct> products) {
+        List<List<PdfProduct>> outputList = new ArrayList<>();
+        int size = products.size();
+        if (size % 4 != 0) {
+            System.out.println("Input list size is not even. The last element will be ignored.");
+            size = size - (size % 4);
+        }
+
+        for (int i = 0; i < size; i += 4) {
+            List<PdfProduct> pair = new ArrayList<>();
+            pair.add(products.get(i));
+            pair.add(products.get(i + 1));
+            pair.add(products.get(i + 2));
+            pair.add(products.get(i + 3));
+            outputList.add(pair);
+        }
+
+        return outputList;
     }
 }
 
@@ -190,7 +211,8 @@ class PDFBackground extends PdfPageEventHelper {
     public void onEndPage(PdfWriter writer, Document document) {
         Image background;
         try {
-            background = Image.getInstance("background.PNG");
+//            background = Image.getInstance("background.PNG");
+            background = Image.getInstance("background_simple.PNG");
         } catch (BadElementException | IOException e) {
             throw new RuntimeException(e);
         }
