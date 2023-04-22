@@ -4,19 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Final changes for POC. Design approved and final.">
-      <change afterPath="$PROJECT_DIR$/background_simple.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/datamodel/PdfProduct.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/engine/PdfDataCollectorEngine.java" afterDir="false" />
+    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="V1 Finished and delivered. Updated version to 2 for any changes that might be needed.">
+      <change afterPath="$PROJECT_DIR$/background_red.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/background.png" beforeDir="false" afterPath="$PROJECT_DIR$/background.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iTextTable.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/image.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/SodentValidatorMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/SodentValidatorMain.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/Links.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/Links.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/Others.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/ConnectionDetails.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,6 +20,13 @@
         <option value="AnnotationType" />
         <option value="Class" />
       </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
     </option>
   </component>
   <component name="MarkdownSettingsMigration">
@@ -165,6 +163,8 @@
       <workItem from="1681970588845" duration="48000" />
       <workItem from="1681971254082" duration="2004000" />
       <workItem from="1681993857804" duration="17747000" />
+      <workItem from="1682069559195" duration="67000" />
+      <workItem from="1682145677844" duration="2849000" />
     </task>
     <task id="LOCAL-00001" summary="Final changes for POC. Design approved and final.">
       <created>1681973314611</created>
@@ -173,7 +173,14 @@
       <option name="project" value="LOCAL" />
       <updated>1681973314611</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="V1 Finished and delivered. Updated version to 2 for any changes that might be needed.">
+      <created>1682069616076</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1682069616076</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -181,7 +188,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Final changes for POC. Design approved and final." />
-    <option name="LAST_COMMIT_MESSAGE" value="Final changes for POC. Design approved and final." />
+    <MESSAGE value="V1 Finished and delivered. Updated version to 2 for any changes that might be needed." />
+    <option name="LAST_COMMIT_MESSAGE" value="V1 Finished and delivered. Updated version to 2 for any changes that might be needed." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -193,22 +201,22 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java</url>
-          <line>68</line>
+          <line>66</line>
           <option name="timeStamp" value="19" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java</url>
-          <line>85</line>
+          <line>83</line>
           <option name="timeStamp" value="20" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java</url>
-          <line>187</line>
+          <line>200</line>
           <option name="timeStamp" value="24" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java</url>
-          <line>154</line>
+          <line>167</line>
           <option name="timeStamp" value="25" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">

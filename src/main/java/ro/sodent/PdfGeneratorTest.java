@@ -1,10 +1,7 @@
 package ro.sodent;
 
 import com.itextpdf.text.*;
-import com.itextpdf.text.pdf.PdfPCell;
-import com.itextpdf.text.pdf.PdfPTable;
-import com.itextpdf.text.pdf.PdfPageEventHelper;
-import com.itextpdf.text.pdf.PdfWriter;
+import com.itextpdf.text.pdf.*;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.engine.PdfDataCollectorEngine;
 
@@ -17,11 +14,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import static ro.sodent.engine.PdfDataCollectorEngine.collectDiscountedProducts;
+import static ro.sodent.engine.PdfDataCollectorEngine.deleteJpgFiles;
+
 public class PdfGeneratorTest {
 
     public static void main(String [] args) throws IOException, DocumentException {
-
-        List<PdfProduct> products = PdfDataCollectorEngine.collectDiscountedProducts();
 
         Document document = new Document(PageSize.A4);
         LocalDate today = LocalDate.now();
@@ -29,13 +27,13 @@ public class PdfGeneratorTest {
         writer.setPageEvent(new PDFBackground());
         document.open();
 
-        List<List<PdfProduct>> productsPages = splitListIntoPages(products);
+        List<List<PdfProduct>> productsPages = splitListIntoPages(collectDiscountedProducts());
         for (List<PdfProduct> productsPage : productsPages) {
             generatePage(document, productsPage);
         }
 
         document.close();
-        PdfDataCollectorEngine.deleteJpgFiles();
+        deleteJpgFiles();
 
     }
 
@@ -95,14 +93,15 @@ public class PdfGeneratorTest {
         Font productNameFont = new Font(Font.FontFamily.TIMES_ROMAN, 16.0f, Font.BOLD, BaseColor.BLACK);
         Font emptyLineFont = new Font(Font.FontFamily.TIMES_ROMAN, 5.0f, Font.BOLD, BaseColor.BLACK);
 
-        BaseColor priceColour = new BaseColor(1, 165, 161);
+        BaseColor priceColour = new BaseColor(237, 10, 42);
         Font productPriceFont = new Font(Font.FontFamily.TIMES_ROMAN, 15.0f, Font.BOLD, priceColour);
-        Font productSmallPriceFont = new Font(Font.FontFamily.TIMES_ROMAN, 10.0f, Font.STRIKETHRU, priceColour);
+        Font productSmallPriceFont = new Font(Font.FontFamily.TIMES_ROMAN, 10.0f, Font.STRIKETHRU, BaseColor.BLACK);
 
         PdfPCell imageCell = new PdfPCell(img);
         imageCell.setBorder(0);
         imageCell.setPadding(10);
         imageCell.setHorizontalAlignment(Element.ALIGN_CENTER);
+        imageCell.setCellEvent(new LinkInCell(pdfProduct.getProductLink()));
         productTableCell.addCell(imageCell);
 
         Anchor anchor = new Anchor(pdfProduct.getProductNameLine1(), productNameFont);
@@ -136,10 +135,24 @@ public class PdfGeneratorTest {
         return productTableCell;
     }
 
+    static class LinkInCell implements PdfPCellEvent {
+        protected String url;
+        public LinkInCell(String url) {
+            this.url = url;
+        }
+        public void cellLayout(PdfPCell cell, Rectangle position, PdfContentByte[] canvases) {
+            PdfWriter writer = canvases[0].getPdfWriter();
+            PdfAction action = new PdfAction(url);
+            PdfAnnotation link = PdfAnnotation.createLink(writer, position, PdfAnnotation.HIGHLIGHT_NONE, action);
+            link.setBorder(new PdfBorderArray(0, 0, 0));
+            writer.addAnnotation(link);
+        }
+    }
+
     private static void generateDiscountHeader(PdfPTable productTableCell, PdfProduct pdfProduct) {
 
-        Font discountFont1 = new Font(Font.FontFamily.TIMES_ROMAN, 18.0f, Font.BOLD, BaseColor.RED);
-        Font discountFont2 = new Font(Font.FontFamily.TIMES_ROMAN, 8.0f, Font.BOLD, BaseColor.RED);
+        Font discountFont1 = new Font(Font.FontFamily.TIMES_ROMAN, 18.0f, Font.BOLD, BaseColor.WHITE);
+        Font discountFont2 = new Font(Font.FontFamily.TIMES_ROMAN, 8.0f, Font.BOLD, BaseColor.WHITE);
 
         PdfPTable discountBorderTable = new PdfPTable(3);
         PdfPCell emptyCell1 = new PdfPCell(new Phrase(" "));
@@ -180,7 +193,7 @@ public class PdfGeneratorTest {
 
     private static void addEmptyLine(Paragraph paragraph) {
         for (int i = 0; i < 1; i++) {
-            paragraph.add(new Paragraph("  "));
+            paragraph.add(new Paragraph(" "));
         }
     }
 
@@ -212,7 +225,8 @@ class PDFBackground extends PdfPageEventHelper {
         Image background;
         try {
 //            background = Image.getInstance("background.PNG");
-            background = Image.getInstance("background_simple.PNG");
+//            background = Image.getInstance("background_simple.PNG");
+            background = Image.getInstance("background_red.PNG");
         } catch (BadElementException | IOException e) {
             throw new RuntimeException(e);
         }
