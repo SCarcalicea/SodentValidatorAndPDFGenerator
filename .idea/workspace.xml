@@ -4,9 +4,30 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Final changes for POC. Design approved and final.">
+    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Initial commit for Catalog Generator software.">
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sodent_colour_transparent.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sodent_gray_transparent.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/FourProductsPage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/NineProductsPage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/ThreeProductsPage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TwoProductsPage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/NineProductsContentGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PdfConstants.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/Utils.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/background.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/background_simple.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/Footer.PNG" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/background.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/background_OLD.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/header.PNG" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/shadow_background.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/test.png" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,6 +38,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="AnnotationType" />
+        <option value="package-info" />
         <option value="Class" />
       </list>
     </option>
@@ -38,34 +60,41 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "WebServerToolWindowFactoryState": "false",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "feature/catalog__generator",
-    "last_opened_file_path": "C:/Users/SCarcalicea/IdeaProjects/SodentValidatorAndPDFGenerator",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "show.migrate.to.gradle.popup": "false",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feature/catalog__generator&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/csorin/IdeaProjects/SodentValidatorAndPDFGenerator&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
       <recent name="C:\Users\SCarcalicea\IdeaProjects\SodentValidatorAndPDFGenerator" />
       <recent name="C:\Users\SCarcalicea\IdeaProjects\SodentValidator" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/images" />
       <recent name="C:\Users\SCarcalicea\IdeaProjects\SodentValidatorAndPDFGenerator" />
       <recent name="C:\Users\SCarcalicea\IdeaProjects\SodentValidatorAndPDFGenerator\src\main\resources" />
       <recent name="C:\Users\SCarcalicea\IdeaProjects\SodentValidatorAndPDFGenerator\src\main\resources\header images" />
-      <recent name="C:\Users\SCarcalicea\IdeaProjects\SodentValidator" />
-      <recent name="C:\Users\SCarcalicea\IdeaProjects\SodentValidator\src\main\resources" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="ro.sodent.configuration" />
     </key>
   </component>
   <component name="RunManager" selected="Application.PdfGeneratorTest">
@@ -74,7 +103,7 @@
       <module name="SodentValidator" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="ro.sodent.*" />
+          <option name="PATTERN" value="ro.sodent.utils.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -165,7 +194,14 @@
       <option name="project" value="LOCAL" />
       <updated>1681973314611</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Initial commit for Catalog Generator software.">
+      <created>1683307034955</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1683307034955</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -173,7 +209,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Final changes for POC. Design approved and final." />
-    <option name="LAST_COMMIT_MESSAGE" value="Final changes for POC. Design approved and final." />
+    <MESSAGE value="Initial commit for Catalog Generator software." />
+    <option name="LAST_COMMIT_MESSAGE" value="Initial commit for Catalog Generator software." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -184,29 +221,14 @@
           <option name="timeStamp" value="12" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java</url>
-          <line>68</line>
-          <option name="timeStamp" value="19" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java</url>
-          <line>85</line>
-          <option name="timeStamp" value="20" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java</url>
-          <line>187</line>
-          <option name="timeStamp" value="24" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java</url>
-          <line>154</line>
-          <option name="timeStamp" value="25" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/engine/PdfDataCollectorEngine.java</url>
           <line>65</line>
           <option name="timeStamp" value="29" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java</url>
+          <line>21</line>
+          <option name="timeStamp" value="30" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

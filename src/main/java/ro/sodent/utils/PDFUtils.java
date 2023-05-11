@@ -1,0 +1,232 @@
+package ro.sodent.utils;
+
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.pdmodel.PDPage;
+import org.apache.pdfbox.pdmodel.PDPageContentStream;
+import org.apache.pdfbox.pdmodel.common.PDRectangle;
+import org.apache.pdfbox.pdmodel.font.PDType1Font;
+import org.apache.pdfbox.pdmodel.graphics.image.LosslessFactory;
+import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
+
+import javax.imageio.ImageIO;
+import java.awt.*;
+import java.awt.color.ColorSpace;
+import java.awt.image.BufferedImage;
+import java.awt.image.ColorConvertOp;
+import java.io.File;
+import java.io.IOException;
+
+import static ro.sodent.constants.PdfConstants.*;
+
+public class PDFUtils {
+    private static void insertImageAtLocation(PDPageContentStream contentStream, PDDocument document, String imagePath, float x, float y, float width, float height) throws IOException {
+        PDImageXObject image = PDImageXObject.createFromFile(imagePath, document);
+        contentStream.drawImage(image, x, y, width, height);
+        contentStream.close();
+    }
+
+    public static void insertImageAtLocation(PDPageContentStream contentStream, PDImageXObject image, float x, float y, float width, float height) throws IOException {
+        contentStream.drawImage(image, x, y, width, height);
+    }
+
+    private static void insertImageAtPosition(PDPageContentStream contentStream, PDDocument document, String imagePath, float x, float y, float width, float height) throws IOException {
+        BufferedImage image = ImageIO.read(new File(imagePath));
+        PDImageXObject imageXObject = LosslessFactory.createFromImage(document, image);
+        contentStream.drawImage(imageXObject, x, y, width, height);
+    }
+
+    public static void drawLineAtLocation(PDPageContentStream contentStream, float x, float y, float length, float lineWidth, Color color) throws IOException {
+        contentStream.setNonStrokingColor(color);
+        contentStream.setLineWidth(lineWidth);
+        contentStream.moveTo(x, y);
+        contentStream.lineTo(x + length, y);
+        contentStream.stroke();
+    }
+
+    // TESTED METHODS WHICH WORK FINE
+    public static void drawTextAtLocation(PDPageContentStream contentStream, String text, float x, float y, PDType1Font font, float fontSize, Color color) throws IOException {
+        contentStream.beginText();
+        contentStream.setFont(font, fontSize);
+        contentStream.setNonStrokingColor(color);
+        contentStream.newLineAtOffset(x, y);
+        contentStream.showText(text);
+        contentStream.endText();
+    }
+
+    private static void insertTransparentPng(PDDocument document, PDPageContentStream contentStream, String imageFilePath, float x, float y) throws IOException {
+        BufferedImage image = ImageIO.read(new File(imageFilePath));
+
+        // Create a new image with a different color space
+        ColorSpace cs = ColorSpace.getInstance(ColorSpace.CS_GRAY);
+        ColorConvertOp op = new ColorConvertOp(cs, null);
+        BufferedImage filteredImage = op.filter(image, null);
+
+        PDImageXObject pdImage = LosslessFactory.createFromImage(document, filteredImage);
+        contentStream.setNonStrokingColor(0f, 0f, 0f, 0.5f);
+        contentStream.drawImage(pdImage, x, y, IMAGE_WIDTH, IMAGE_HEIGHT);
+    }
+
+    public static void drawRectangleAtPosition(PDPageContentStream contentStream, float x, float y, float width, float height, Color color) throws IOException {
+        contentStream.setStrokingColor(color);
+        contentStream.addRect(x, y, width, height);
+        contentStream.stroke();
+
+        // Extract all of these lines into NineProductsContentGenerator
+        // Each content location in its own method (see bottomLeftContent() method)
+
+        // EXTRACT STARTS HERE
+        drawTextAtLocation(contentStream, "Bottom Left", x + TEXT_SPACING_5, y + TEXT_SPACING_5, PAGE_FONT_HELVETICA_BOLD, FONT_6, Color.BLACK);
+        drawTextAtLocation(contentStream, "Bottom Right", x + width - textWidth("Bottom Right", FONT_10) - TEXT_SPACING_10 - TEXT_SPACING_5, y + TEXT_SPACING_5, PAGE_FONT_HELVETICA_BOLD, FONT_10,
+                Color.BLACK);
+
+        float textHeight = textHeight(FONT_10, PAGE_FONT_HELVETICA_BOLD);
+        drawTextAtLocation(contentStream, "Top Left", x + TEXT_SPACING_5, y + height - textHeight, PAGE_FONT_HELVETICA_BOLD, FONT_10, Color.BLACK);
+        drawTextAtLocation(contentStream, "Top Right", x + width - textWidth("Top Right", FONT_10) - TEXT_SPACING_10 - TEXT_SPACING_5, y + height - textHeight, PAGE_FONT_HELVETICA_BOLD, FONT_10,
+                Color.BLACK);
+
+        drawTextAtLocation(contentStream, "Description Line 2",
+                x + (width - textWidth("Description Line 2", FONT_6)) / 2,
+                y + textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD) + TEXT_SPACING_5,
+                PAGE_FONT_HELVETICA_BOLD,
+                FONT_6,
+                Color.BLACK);
+
+        drawTextAtLocation(contentStream, "Description Line 1",
+                x + (width - textWidth("Description Line 1", FONT_6)) / 2,
+                y + textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD) * 2 + TEXT_SPACING_5,
+                PAGE_FONT_HELVETICA_BOLD,
+                FONT_6,
+                Color.BLACK);
+
+        drawTextAtLocation(contentStream, "Name of product Line 2",
+                x + (width - textWidth("Name of product Line 2", FONT_8)) / 2,
+                y + textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD) * 3 + TEXT_SPACING_5,
+                PAGE_FONT_HELVETICA_BOLD,
+                FONT_8,
+                Color.BLACK);
+
+        drawTextAtLocation(contentStream, "Name of product Line 1",
+                x + (width - textWidth("Name of product Line 1", FONT_8)) / 2,
+                y + textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD) * 4 + TEXT_SPACING_5,
+                PAGE_FONT_HELVETICA_BOLD,
+                FONT_8,
+                Color.BLACK);
+
+        // Draw the image in the center
+
+        // Calculate the coordinates of the inner rectangle
+        float centerX = x + (width / 2); // x-coordinate of the center of the outer rectangle
+        float centerY = y + (height / 2); // y-coordinate of the center of the outer rectangle
+        float innerWidth = 70; // width of the inner rectangle
+        float innerHeight = 70; // height of the inner rectangle
+        float innerX = centerX - (innerWidth / 2); // x-coordinate of the top-left corner of the inner rectangle
+        float innerY = centerY - (innerHeight / 2);
+
+        contentStream.setStrokingColor(color);
+        contentStream.addRect(innerX, innerY + textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD) * 2, innerWidth, innerHeight);
+        contentStream.stroke();
+        // EXTRACT ENDS HERE
+
+    }
+
+    public static void drawMultipleRectangleStartingAtPosition(PDPageContentStream contentStream, float x, float y, float width, float height, Color color, int rectangles) throws IOException {
+        float stepX = x;
+        float singleWidth = (width - (BOX_SPACING * (rectangles - 1))) / rectangles ;
+        for (int i = 0; i < rectangles; i++) {
+            drawRectangleAtPosition(contentStream, stepX, y, singleWidth, height, color);
+            stepX = stepX + singleWidth + BOX_SPACING;
+        }
+    }
+
+    public static void drawHeader(PDDocument document, PDPageContentStream contentStream, PDPage page, float headerHeight) throws IOException {
+        String comandaOnlinePe = "comanda online pe ";
+        String wwwSodentro = " www.sodent.ro";
+
+        PDRectangle pageSize = page.getMediaBox();
+        contentStream.addRect(0, pageSize.getHeight() - headerHeight, pageSize.getWidth(), headerHeight);
+        contentStream.setNonStrokingColor(new Color(52, 165, 160));
+        contentStream.fill();
+
+        // Image part of the LOGO = 50 x 50
+        PDFUtils.insertTransparentPng(
+                document,
+                contentStream,
+                "dintele.png",
+                0,
+                pageSize.getHeight() - headerHeight
+        );
+
+        // Text part of the LOGO
+        float logo_X = IMAGE_WIDTH + TEXT_SPACING_10;
+        float logo_Y = pageSize.getHeight() - (headerHeight / 2) - (textHeight(FONT_16, PAGE_FONT_HELVETICA_BOLD) / 2);
+        drawTextAtLocation(contentStream, SODENT, logo_X, logo_Y, PAGE_FONT_HELVETICA_BOLD, FONT_16, Color.WHITE);
+
+        // Write the first part of the text from the header
+        float comandaOnlinePe_X = (pageSize.getWidth() + IMAGE_WIDTH ) / 2;
+        float comandaOnlinePe_Y = pageSize.getHeight() - (headerHeight / 2) - (textHeight(FONT_12, PAGE_FONT_HELVETICA_BOLD) / 2);
+        drawTextAtLocation(contentStream, comandaOnlinePe, comandaOnlinePe_X, comandaOnlinePe_Y, PAGE_FONT_HELVETICA_BOLD, FONT_12, Color.WHITE);
+
+        // Write the second part of the text from the header
+        float wwwSodentRo_X = ((pageSize.getWidth() + 50) / 2) + textWidth(wwwSodentro, FONT_18);
+        float wwwSodentRo_Y = pageSize.getHeight() - (headerHeight / 2) - (textHeight(FONT_18, PAGE_FONT_HELVETICA_BOLD) / 2);
+        drawTextAtLocation(contentStream, wwwSodentro, wwwSodentRo_X, comandaOnlinePe_Y, PAGE_FONT_HELVETICA_BOLD, FONT_18, Color.WHITE);
+    }
+
+    public static void drawFooter(PDDocument document, PDPageContentStream contentStream, float footerHeight, String pageNumber) throws IOException {
+        String phoneNumber = "0723 334 202";
+        float width = document.getPage(0).getMediaBox().getWidth();
+
+        contentStream.addRect(0, 0, width, footerHeight);
+        contentStream.setNonStrokingColor(new Color(52, 165, 160));
+        contentStream.fill();
+
+
+        // Write the first part of the text from the footer
+        float phoneNumber_X = (float) TEXT_SPACING_10;
+        float phoneNumber_Y = (footerHeight - (textHeight(FONT_18, PAGE_FONT_HELVETICA_BOLD) / 2) ) / 2;
+        drawTextAtLocation(contentStream, phoneNumber, phoneNumber_X, phoneNumber_Y, PAGE_FONT_HELVETICA_BOLD, FONT_18, Color.WHITE);
+
+        float pageNumber_X = (width - textWidth(pageNumber, FONT_18)) / 2;
+        float pageNumber_Y = (footerHeight - (textHeight(FONT_18, PAGE_FONT_HELVETICA_BOLD) / 2) ) / 2;
+        drawTextAtLocation(contentStream, pageNumber, pageNumber_X, pageNumber_Y, PAGE_FONT_HELVETICA_BOLD, FONT_18, Color.WHITE);
+
+        float sodent_X = width - IMAGE_WIDTH - textWidth(SODENT, FONT_18) - TEXT_SPACING_10 - TEXT_SPACING_5;
+        float sodent_Y = (footerHeight - (textHeight(FONT_18, PAGE_FONT_HELVETICA_BOLD) / 2) ) / 2;
+        drawTextAtLocation(contentStream, SODENT, sodent_X, sodent_Y, PAGE_FONT_HELVETICA_BOLD, FONT_18, Color.WHITE);
+
+        PDFUtils.insertTransparentPng(
+                document,
+                contentStream,
+                "dintele.png",
+                width - 50,
+                0
+        );
+    }
+
+    /**
+     * Calculates the text width based on HELVETICA style and given font size
+     *
+     * @param text - self-explanatory
+     * @param fontSize - self-explanatory
+     *
+     * @return - the width of the text in points
+     *
+     */
+    public static float textWidth(String text, float fontSize) throws IOException {
+        float fontMatrixScale = 1000f / PDType1Font.HELVETICA_BOLD.getFontDescriptor().getFontBoundingBox().getHeight(); // Get the font matrix scale for Helvetica
+        float width = PDType1Font.HELVETICA_BOLD.getStringWidth(text) * fontMatrixScale;
+        return (width / 1000f * fontSize);
+    }
+
+    /**
+     * Calculates the text height based on HELVETICA style and given font size
+     *
+     * @param fontSize   - self-explanatory
+     * @param fontFamily - self-explanatory
+     *
+     * @return - the height of the text in points
+     */
+    public static float textHeight(float fontSize, PDType1Font fontFamily) {
+        return fontFamily.getFontDescriptor().getFontBoundingBox().getHeight() / 1000f * fontSize;
+    }
+}

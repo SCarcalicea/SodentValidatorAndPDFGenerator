@@ -11,4 +11,11 @@ PdfGenerator with multiple configurations in order to deliver a catalog.
 - This version is containing 5 layout versions
 - It must be configurable (the user can set how many pages per configuration will be generated)
 
-Final product will be multiple pdf merged into a single pdf file.
+Final product will contain multiple pdf files merged into a single pdf file.
+
+### Informations:
+- In PDFBox, the x and y coordinates are relative to the lower-left corner of the page, with the x-axis increasing towards the right and the y-axis increasing towards the top.
+  - Transform the coordinates 0,0 for top, left corner -> contentStream.transform(new Matrix(1, 0, 0, -1, 0, page.getMediaBox().getHeight()));
+- Each PDPageContentStream object is associated with a single page, and it writes its content to the page's content stream.
+
+TODO: Implement ContentGenerators based on configurations.
