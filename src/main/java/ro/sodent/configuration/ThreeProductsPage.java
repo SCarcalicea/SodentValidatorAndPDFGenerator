@@ -4,7 +4,6 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
-import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import ro.sodent.utils.PDFUtils;
 
 import java.awt.*;
@@ -40,15 +39,15 @@ public class ThreeProductsPage {
             float boxHeight = (page.getMediaBox().getHeight() - (2 * headerAndFooterHeight + 4 * boxSpacing) ) / 3;
 
             // Draw first product box
-            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY);
+            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, document);
 
             // Draw second product box
             float distanceFromTopSecond = distanceFromTop + boxHeight + boxSpacing;
-            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTopSecond, boxWidth, boxHeight, Color.LIGHT_GRAY);
+            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTopSecond, boxWidth, boxHeight, Color.LIGHT_GRAY, document);
 
             // Draw third product box
             float distanceFromTopThird = distanceFromTopSecond + boxHeight + boxSpacing;
-            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTopThird, boxWidth, boxHeight, Color.LIGHT_GRAY);
+            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTopThird, boxWidth, boxHeight, Color.LIGHT_GRAY, document);
 
             // Draw header
             PDFUtils.drawHeader(document, contentStream, page, headerAndFooterHeight);

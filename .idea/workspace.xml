@@ -4,30 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Initial commit for Catalog Generator software.">
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/sodent_colour_transparent.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/sodent_gray_transparent.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/FourProductsPage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/NineProductsPage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/ThreeProductsPage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TwoProductsPage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/NineProductsContentGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PdfConstants.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/Utils.java" afterDir="false" />
+    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Implemented simple configuration generation including simple content generation. All is relative to size and position accordingly.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/background.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/background_simple.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Footer.PNG" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/background.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/background_OLD.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/header.PNG" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/shadow_background.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/FourProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/FourProductsPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/NineProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/NineProductsPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/ThreeProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/ThreeProductsPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TwoProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TwoProductsPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/NineProductsContentGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/NineProductsContentGenerator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -201,7 +185,14 @@
       <option name="project" value="LOCAL" />
       <updated>1683307034955</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Implemented simple configuration generation including simple content generation. All is relative to size and position accordingly.">
+      <created>1683839385111</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1683839385111</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -210,7 +201,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Final changes for POC. Design approved and final." />
     <MESSAGE value="Initial commit for Catalog Generator software." />
-    <option name="LAST_COMMIT_MESSAGE" value="Initial commit for Catalog Generator software." />
+    <MESSAGE value="Implemented simple configuration generation including simple content generation. All is relative to size and position accordingly." />
+    <option name="LAST_COMMIT_MESSAGE" value="Implemented simple configuration generation including simple content generation. All is relative to size and position accordingly." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

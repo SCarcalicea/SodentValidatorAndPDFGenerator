@@ -35,19 +35,19 @@ public class NineProductsPage {
             float boxHeight = (page.getMediaBox().getHeight() - (2 * PdfConstants.IMAGE_HEIGHT + 5 * PdfConstants.BOX_SPACING) ) / 4;
 
             // Draw first product box
-            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, 3);
+            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, 3, document);
 
             // Draw second product box
             float distanceFromTopSecond = distanceFromTop + boxHeight + PdfConstants.BOX_SPACING;
-            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTopSecond, boxWidth, boxHeight, Color.LIGHT_GRAY, 3);
+            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTopSecond, boxWidth, boxHeight, Color.LIGHT_GRAY, 3, document);
 
             // Draw third product box
             float distanceFromTopThird = distanceFromTopSecond + boxHeight + PdfConstants.BOX_SPACING;
-            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTopThird, boxWidth, boxHeight, Color.LIGHT_GRAY, 3);
+            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTopThird, boxWidth, boxHeight, Color.LIGHT_GRAY, 3, document);
 
             // Draw third product box
             float distanceFromTopFourth = distanceFromTopThird + boxHeight + PdfConstants.BOX_SPACING;
-            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTopFourth, boxWidth, boxHeight, Color.LIGHT_GRAY, 3);
+            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTopFourth, boxWidth, boxHeight, Color.LIGHT_GRAY, 3, document);
 
             // Draw header
             PDFUtils.drawHeader(document, contentStream, page, PdfConstants.IMAGE_HEIGHT);

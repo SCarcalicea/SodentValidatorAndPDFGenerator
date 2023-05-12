@@ -54,6 +54,10 @@ public class PDFUtils {
     }
 
     private static void insertTransparentPng(PDDocument document, PDPageContentStream contentStream, String imageFilePath, float x, float y) throws IOException {
+        insertTransparentPngCustomSize(document, contentStream, imageFilePath, x, y, IMAGE_WIDTH, IMAGE_HEIGHT);
+    }
+
+    public static void insertTransparentPngCustomSize(PDDocument document, PDPageContentStream contentStream, String imageFilePath, float x, float y, float width, float height) throws IOException {
         BufferedImage image = ImageIO.read(new File(imageFilePath));
 
         // Create a new image with a different color space
@@ -63,38 +67,59 @@ public class PDFUtils {
 
         PDImageXObject pdImage = LosslessFactory.createFromImage(document, filteredImage);
         contentStream.setNonStrokingColor(0f, 0f, 0f, 0.5f);
-        contentStream.drawImage(pdImage, x, y, IMAGE_WIDTH, IMAGE_HEIGHT);
+        contentStream.drawImage(pdImage, x, y, width, height);
     }
 
-    public static void drawRectangleAtPosition(PDPageContentStream contentStream, float x, float y, float width, float height, Color color) throws IOException {
+    public static void drawRectangleAtPosition(PDPageContentStream contentStream, float x, float y, float width, float height, Color color, PDDocument document) throws IOException {
         contentStream.setStrokingColor(color);
         contentStream.addRect(x, y, width, height);
         contentStream.stroke();
 
+
+        // Clean up this code.
         // Extract all of these lines into NineProductsContentGenerator
         // Each content location in its own method (see bottomLeftContent() method)
 
         // EXTRACT STARTS HERE
-        drawTextAtLocation(contentStream, "Bottom Left", x + TEXT_SPACING_5, y + TEXT_SPACING_5, PAGE_FONT_HELVETICA_BOLD, FONT_6, Color.BLACK);
+        drawTextAtLocation(contentStream, "Bottom Left", x + TEXT_SPACING_5, y + TEXT_SPACING_5, PAGE_FONT_HELVETICA, FONT_6, Color.BLACK);
         drawTextAtLocation(contentStream, "Bottom Right", x + width - textWidth("Bottom Right", FONT_10) - TEXT_SPACING_10 - TEXT_SPACING_5, y + TEXT_SPACING_5, PAGE_FONT_HELVETICA_BOLD, FONT_10,
-                Color.BLACK);
+                Color.RED);
 
         float textHeight = textHeight(FONT_10, PAGE_FONT_HELVETICA_BOLD);
-        drawTextAtLocation(contentStream, "Top Left", x + TEXT_SPACING_5, y + height - textHeight, PAGE_FONT_HELVETICA_BOLD, FONT_10, Color.BLACK);
+//        drawTextAtLocation(contentStream, "Top Left", x + TEXT_SPACING_5, y + height - textHeight, PAGE_FONT_HELVETICA_BOLD, FONT_10, Color.BLACK);
+
+        PDFUtils.insertTransparentPngCustomSize(
+                document,
+                contentStream,
+                "dintele.png",
+                x + TEXT_SPACING_5,
+                y + height - textHeight - 2,
+                textWidth("Top Left", FONT_10),
+                textHeight(FONT_10, PAGE_FONT_HELVETICA_BOLD));
+
+        contentStream.setNonStrokingColor(Color.RED);
+        contentStream.addRect(
+                x + width - textWidth(" Top Right ", FONT_10) - TEXT_SPACING_10 - TEXT_SPACING_5,
+                y + height - textHeight(FONT_12, PAGE_FONT_HELVETICA_BOLD) - 2,
+                textWidth(" Top Right ", FONT_12) + 3,
+                textHeight(FONT_12, PAGE_FONT_HELVETICA_BOLD)
+        );
+        contentStream.fill();
+
         drawTextAtLocation(contentStream, "Top Right", x + width - textWidth("Top Right", FONT_10) - TEXT_SPACING_10 - TEXT_SPACING_5, y + height - textHeight, PAGE_FONT_HELVETICA_BOLD, FONT_10,
-                Color.BLACK);
+                Color.WHITE);
 
         drawTextAtLocation(contentStream, "Description Line 2",
                 x + (width - textWidth("Description Line 2", FONT_6)) / 2,
-                y + textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD) + TEXT_SPACING_5,
-                PAGE_FONT_HELVETICA_BOLD,
+                y + textHeight(FONT_8, PAGE_FONT_HELVETICA) + TEXT_SPACING_5,
+                PAGE_FONT_HELVETICA,
                 FONT_6,
                 Color.BLACK);
 
         drawTextAtLocation(contentStream, "Description Line 1",
                 x + (width - textWidth("Description Line 1", FONT_6)) / 2,
-                y + textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD) * 2 + TEXT_SPACING_5,
-                PAGE_FONT_HELVETICA_BOLD,
+                y + textHeight(FONT_8, PAGE_FONT_HELVETICA) * 2 + TEXT_SPACING_5,
+                PAGE_FONT_HELVETICA,
                 FONT_6,
                 Color.BLACK);
 
@@ -122,18 +147,23 @@ public class PDFUtils {
         float innerX = centerX - (innerWidth / 2); // x-coordinate of the top-left corner of the inner rectangle
         float innerY = centerY - (innerHeight / 2);
 
-        contentStream.setStrokingColor(color);
-        contentStream.addRect(innerX, innerY + textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD) * 2, innerWidth, innerHeight);
-        contentStream.stroke();
+        PDFUtils.insertTransparentPngCustomSize(
+                document,
+                contentStream,
+                "dintele.png",
+                innerX,
+                innerY + PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD) * 2,
+                innerWidth,
+                innerHeight);
         // EXTRACT ENDS HERE
 
     }
 
-    public static void drawMultipleRectangleStartingAtPosition(PDPageContentStream contentStream, float x, float y, float width, float height, Color color, int rectangles) throws IOException {
+    public static void drawMultipleRectangleStartingAtPosition(PDPageContentStream contentStream, float x, float y, float width, float height, Color color, int rectangles, PDDocument document) throws IOException {
         float stepX = x;
         float singleWidth = (width - (BOX_SPACING * (rectangles - 1))) / rectangles ;
         for (int i = 0; i < rectangles; i++) {
-            drawRectangleAtPosition(contentStream, stepX, y, singleWidth, height, color);
+            drawRectangleAtPosition(contentStream, stepX, y, singleWidth, height, color, document);
             stepX = stepX + singleWidth + BOX_SPACING;
         }
     }

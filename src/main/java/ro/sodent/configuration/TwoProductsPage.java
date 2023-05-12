@@ -39,11 +39,11 @@ public class TwoProductsPage {
             float boxHeight = (page.getMediaBox().getHeight() - (2 * headerAndFooterHeight + 3 * boxSpacing) ) / 2;
 
             // Draw first product box
-            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY);
+            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, document);
 
             // Draw second product box
             float distanceFromTopSecond = distanceFromTop + boxHeight + boxSpacing;
-            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTopSecond, boxWidth, boxHeight, Color.LIGHT_GRAY);
+            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTopSecond, boxWidth, boxHeight, Color.LIGHT_GRAY, document);
 
             // Draw header
             PDFUtils.drawHeader(document, contentStream, page, headerAndFooterHeight);
