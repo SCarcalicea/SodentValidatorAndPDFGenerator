@@ -1,15 +1,22 @@
 package ro.sodent.constants;
 
+import org.apache.pdfbox.pdmodel.font.PDFont;
+import org.apache.pdfbox.pdmodel.font.PDTrueTypeFont;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
 
+import java.awt.*;
+
 public class PdfConstants {
-    public static final String SODENT = "SODENT";
-    public static final int IMAGE_WIDTH = 50;
-    public static final int IMAGE_HEIGHT = 50;
-    public static final int BOX_SPACING = 20;
+    public static final String SODENT = "sodent.ro";
+    public static final Color SODENT_BLUE = new Color(84, 182, 217);
+    public static final Color SODENT_GREEN = new Color(2, 165, 160);
+    public static final int IMAGE_WIDTH = 30;
+    public static final int IMAGE_HEIGHT = 30;
+    public static final int VERTICAL_BOX_SPACING = 18;
+    public static final int HORIZONTAL_BOX_SPACING = 9;
     public static final int TEXT_SPACING_10 = 10;
     public static final int TEXT_SPACING_5 = 5;
-    public static final int EDGE_SPACING = 30;
+    public static final int EDGE_SPACING = 30; // 1 cm
     public static final float FONT_6 = 6f;
     public static final float FONT_8 = 8f;
     public static final float FONT_10 = 10f;

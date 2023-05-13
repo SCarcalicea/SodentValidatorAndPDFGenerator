@@ -4,6 +4,8 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
+import org.apache.pdfbox.pdmodel.font.PDFont;
+import org.apache.pdfbox.pdmodel.font.PDType0Font;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.apache.pdfbox.pdmodel.graphics.image.LosslessFactory;
 import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
@@ -44,7 +46,7 @@ public class PDFUtils {
     }
 
     // TESTED METHODS WHICH WORK FINE
-    public static void drawTextAtLocation(PDPageContentStream contentStream, String text, float x, float y, PDType1Font font, float fontSize, Color color) throws IOException {
+    public static void drawTextAtLocation(PDPageContentStream contentStream, String text, float x, float y, PDFont font, float fontSize, Color color) throws IOException {
         contentStream.beginText();
         contentStream.setFont(font, fontSize);
         contentStream.setNonStrokingColor(color);
@@ -161,10 +163,10 @@ public class PDFUtils {
 
     public static void drawMultipleRectangleStartingAtPosition(PDPageContentStream contentStream, float x, float y, float width, float height, Color color, int rectangles, PDDocument document) throws IOException {
         float stepX = x;
-        float singleWidth = (width - (BOX_SPACING * (rectangles - 1))) / rectangles ;
+        float singleWidth = (width - (HORIZONTAL_BOX_SPACING * (rectangles - 1))) / rectangles ;
         for (int i = 0; i < rectangles; i++) {
             drawRectangleAtPosition(contentStream, stepX, y, singleWidth, height, color, document);
-            stepX = stepX + singleWidth + BOX_SPACING;
+            stepX = stepX + singleWidth + HORIZONTAL_BOX_SPACING;
         }
     }
 
@@ -172,9 +174,13 @@ public class PDFUtils {
         String comandaOnlinePe = "comanda online pe ";
         String wwwSodentro = " www.sodent.ro";
 
+        File fontFile = new File("AdventPro-Medium.ttf");
+        PDType0Font ADVENT_PRO = PDType0Font.load(document, fontFile);
+
+
         PDRectangle pageSize = page.getMediaBox();
         contentStream.addRect(0, pageSize.getHeight() - headerHeight, pageSize.getWidth(), headerHeight);
-        contentStream.setNonStrokingColor(new Color(52, 165, 160));
+        contentStream.setNonStrokingColor(SODENT_BLUE);
         contentStream.fill();
 
         // Image part of the LOGO = 50 x 50
@@ -182,37 +188,41 @@ public class PDFUtils {
                 document,
                 contentStream,
                 "dintele.png",
-                0,
+                EDGE_SPACING,
                 pageSize.getHeight() - headerHeight
         );
 
         // Text part of the LOGO
-        float logo_X = IMAGE_WIDTH + TEXT_SPACING_10;
-        float logo_Y = pageSize.getHeight() - (headerHeight / 2) - (textHeight(FONT_16, PAGE_FONT_HELVETICA_BOLD) / 2);
-        drawTextAtLocation(contentStream, SODENT, logo_X, logo_Y, PAGE_FONT_HELVETICA_BOLD, FONT_16, Color.WHITE);
-
-        // Write the first part of the text from the header
-        float comandaOnlinePe_X = (pageSize.getWidth() + IMAGE_WIDTH ) / 2;
-        float comandaOnlinePe_Y = pageSize.getHeight() - (headerHeight / 2) - (textHeight(FONT_12, PAGE_FONT_HELVETICA_BOLD) / 2);
-        drawTextAtLocation(contentStream, comandaOnlinePe, comandaOnlinePe_X, comandaOnlinePe_Y, PAGE_FONT_HELVETICA_BOLD, FONT_12, Color.WHITE);
+        float logo_X = EDGE_SPACING + IMAGE_WIDTH + TEXT_SPACING_5;
+        float logo_Y = pageSize.getHeight() - (headerHeight - textHeight(FONT_18, PAGE_FONT_HELVETICA) / 2);
+        drawTextAtLocation(contentStream, SODENT, logo_X, logo_Y, ADVENT_PRO, FONT_18, Color.WHITE);
 
         // Write the second part of the text from the header
-        float wwwSodentRo_X = ((pageSize.getWidth() + 50) / 2) + textWidth(wwwSodentro, FONT_18);
-        float wwwSodentRo_Y = pageSize.getHeight() - (headerHeight / 2) - (textHeight(FONT_18, PAGE_FONT_HELVETICA_BOLD) / 2);
-        drawTextAtLocation(contentStream, wwwSodentro, wwwSodentRo_X, comandaOnlinePe_Y, PAGE_FONT_HELVETICA_BOLD, FONT_18, Color.WHITE);
+        float wwwSodentRo_X = pageSize.getWidth() - getTextWidth(wwwSodentro, PAGE_FONT_HELVETICA_BOLD, FONT_18) - EDGE_SPACING;
+        float wwwSodentRo_Y = pageSize.getHeight() - (headerHeight - textHeight(FONT_18, PAGE_FONT_HELVETICA) / 2);
+
+        // Write the first part of the text from the header
+        float comandaOnlinePe_X = wwwSodentRo_X - textWidth(comandaOnlinePe, FONT_12) - TEXT_SPACING_10;
+        float comandaOnlinePe_Y = pageSize.getHeight() - (headerHeight - textHeight(FONT_12, PAGE_FONT_HELVETICA) / 2);
+
+        drawTextAtLocation(contentStream, comandaOnlinePe, comandaOnlinePe_X, wwwSodentRo_Y, PAGE_FONT_HELVETICA, FONT_12, Color.WHITE);
+        drawTextAtLocation(contentStream, wwwSodentro, wwwSodentRo_X, wwwSodentRo_Y, PAGE_FONT_HELVETICA_BOLD, FONT_18, Color.WHITE);
     }
 
     public static void drawFooter(PDDocument document, PDPageContentStream contentStream, float footerHeight, String pageNumber) throws IOException {
         String phoneNumber = "0723 334 202";
         float width = document.getPage(0).getMediaBox().getWidth();
 
+        File fontFile = new File("AdventPro-Medium.ttf");
+        PDType0Font ADVENT_PRO = PDType0Font.load(document, fontFile);
+
         contentStream.addRect(0, 0, width, footerHeight);
-        contentStream.setNonStrokingColor(new Color(52, 165, 160));
+        contentStream.setNonStrokingColor(SODENT_GREEN);
         contentStream.fill();
 
 
         // Write the first part of the text from the footer
-        float phoneNumber_X = (float) TEXT_SPACING_10;
+        float phoneNumber_X = (float) EDGE_SPACING;
         float phoneNumber_Y = (footerHeight - (textHeight(FONT_18, PAGE_FONT_HELVETICA_BOLD) / 2) ) / 2;
         drawTextAtLocation(contentStream, phoneNumber, phoneNumber_X, phoneNumber_Y, PAGE_FONT_HELVETICA_BOLD, FONT_18, Color.WHITE);
 
@@ -220,15 +230,16 @@ public class PDFUtils {
         float pageNumber_Y = (footerHeight - (textHeight(FONT_18, PAGE_FONT_HELVETICA_BOLD) / 2) ) / 2;
         drawTextAtLocation(contentStream, pageNumber, pageNumber_X, pageNumber_Y, PAGE_FONT_HELVETICA_BOLD, FONT_18, Color.WHITE);
 
-        float sodent_X = width - IMAGE_WIDTH - textWidth(SODENT, FONT_18) - TEXT_SPACING_10 - TEXT_SPACING_5;
-        float sodent_Y = (footerHeight - (textHeight(FONT_18, PAGE_FONT_HELVETICA_BOLD) / 2) ) / 2;
-        drawTextAtLocation(contentStream, SODENT, sodent_X, sodent_Y, PAGE_FONT_HELVETICA_BOLD, FONT_18, Color.WHITE);
+        float imageX = width - EDGE_SPACING - IMAGE_WIDTH;
+        float sodent_X = imageX - getTextWidth(SODENT, PAGE_FONT_HELVETICA, FONT_18) - TEXT_SPACING_5;
+        float sodent_Y = (footerHeight - (textHeight(FONT_18, PAGE_FONT_HELVETICA) / 2) ) / 2;
+        drawTextAtLocation(contentStream, SODENT, sodent_X, sodent_Y, ADVENT_PRO, FONT_18, Color.WHITE);
 
         PDFUtils.insertTransparentPng(
                 document,
                 contentStream,
                 "dintele.png",
-                width - 50,
+                imageX,
                 0
         );
     }
@@ -243,9 +254,23 @@ public class PDFUtils {
      *
      */
     public static float textWidth(String text, float fontSize) throws IOException {
-        float fontMatrixScale = 1000f / PDType1Font.HELVETICA_BOLD.getFontDescriptor().getFontBoundingBox().getHeight(); // Get the font matrix scale for Helvetica
-        float width = PDType1Font.HELVETICA_BOLD.getStringWidth(text) * fontMatrixScale;
+        float fontMatrixScale = 1000f / PAGE_FONT_HELVETICA_BOLD.getFontDescriptor().getFontBoundingBox().getWidth(); // Get the font matrix scale for Helvetica
+        float width = PAGE_FONT_HELVETICA_BOLD.getStringWidth(text) * fontMatrixScale;
         return (width / 1000f * fontSize);
+    }
+
+
+    /**
+     * Calculates the text width based on HELVETICA style and given font size
+     *
+     * @param text - self-explanatory
+     * @param fontSize - self-explanatory
+     *
+     * @return - the width of the text in points
+     *
+     */
+    public static float getTextWidth(String text, PDType1Font font, float fontSize) throws IOException {
+        return font.getStringWidth(text) / 1000 * fontSize;
     }
 
     /**
