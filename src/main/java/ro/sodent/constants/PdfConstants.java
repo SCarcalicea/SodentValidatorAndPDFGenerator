@@ -16,6 +16,8 @@ public class PdfConstants {
     public static final int HORIZONTAL_BOX_SPACING = 9;
     public static final int TEXT_SPACING_10 = 10;
     public static final int TEXT_SPACING_5 = 5;
+    public static final float STRIKETHROUGH_WIDTH = 0.3f;
+    public static final int BOX_MAGIN = 3;
     public static final int EDGE_SPACING = 30; // 1 cm
     public static final float FONT_6 = 6f;
     public static final float FONT_8 = 8f;

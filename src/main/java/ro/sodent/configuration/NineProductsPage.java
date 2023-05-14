@@ -6,7 +6,9 @@ import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.font.PDFont;
 import org.apache.pdfbox.pdmodel.font.PDTrueTypeFont;
+import ro.sodent.configuration.contents.TypeOneContent;
 import ro.sodent.constants.PdfConstants;
+import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
 
 import java.awt.*;
@@ -30,6 +32,19 @@ public class NineProductsPage {
 
             // Create content stream for page
             PDPageContentStream contentStream = new PDPageContentStream(document, page);
+            PdfProduct product = PdfProduct.builder()
+                    .brandImagePath("dintele.png")
+                    .discountPercentage("-20%")
+                    .imagePath("dintele.png")
+                    .productNameLine1("Denumire linia numarul 1")
+                    .productNameLine2("Denumire linia numarul 2")
+                    .productDescLine1("Descriere linia numarul 1")
+                    .productDescLine2("Descriere linia numarul 2")
+                    .strikeThroughPrice("12345 Lei")
+                    .fullPrice("12344 Lei")
+                    .build();
+
+            TypeOneContent typeOneContent = new TypeOneContent(document, contentStream, product);
 
             // Boxes coordinates
             float distanceFromTop = PdfConstants.IMAGE_HEIGHT + PdfConstants.VERTICAL_BOX_SPACING;
@@ -37,7 +52,8 @@ public class NineProductsPage {
             float boxHeight = (page.getMediaBox().getHeight() - (2 * PdfConstants.IMAGE_HEIGHT + 5 * PdfConstants.VERTICAL_BOX_SPACING) ) / 4;
 
             // Draw first product box
-            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, 3, document);
+//            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, 3, document);
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, typeOneContent, PdfConstants.EDGE_SPACING, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, 3);
 
             // Draw second product box
             float distanceFromTopSecond = distanceFromTop + boxHeight + PdfConstants.VERTICAL_BOX_SPACING;
