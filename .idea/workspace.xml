@@ -4,14 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Small refactoring, setting the fonts, centering content, setting edge dimensions for page content, setting bleed on all pages. All the page content is relative to the page size.">
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/GenericContentType.java" afterDir="false" />
+    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Finished the implementation of the generation of Type I content. Type I content is the content of a box which occupies 1/3 from content width.">
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/TypeTwoContent.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/NineProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/NineProductsPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/NineProductsContentGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/TypeOneContent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PdfConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PdfConstants.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/datamodel/PdfProduct.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/datamodel/PdfProduct.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/GenericContentType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/GenericContentType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/TypeOneContent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/TypeOneContent.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -23,8 +21,8 @@
       <list>
         <option value="AnnotationType" />
         <option value="package-info" />
-        <option value="Class" />
         <option value="Interface" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -207,7 +205,14 @@
       <option name="project" value="LOCAL" />
       <updated>1683995918994</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Finished the implementation of the generation of Type I content. Type I content is the content of a box which occupies 1/3 from content width.">
+      <created>1684065408230</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1684065408230</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -230,7 +235,8 @@
     <MESSAGE value="Implemented simple configuration generation including simple content generation. All is relative to size and position accordingly." />
     <MESSAGE value="Full implementation of one type of content." />
     <MESSAGE value="Small refactoring, setting the fonts, centering content, setting edge dimensions for page content, setting bleed on all pages. All the page content is relative to the page size." />
-    <option name="LAST_COMMIT_MESSAGE" value="Small refactoring, setting the fonts, centering content, setting edge dimensions for page content, setting bleed on all pages. All the page content is relative to the page size." />
+    <MESSAGE value="Finished the implementation of the generation of Type I content. Type I content is the content of a box which occupies 1/3 from content width." />
+    <option name="LAST_COMMIT_MESSAGE" value="Finished the implementation of the generation of Type I content. Type I content is the content of a box which occupies 1/3 from content width." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -249,11 +255,6 @@
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java</url>
           <line>21</line>
           <option name="timeStamp" value="30" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/TypeOneContent.java</url>
-          <line>200</line>
-          <option name="timeStamp" value="34" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

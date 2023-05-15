@@ -7,6 +7,7 @@ import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.font.PDFont;
 import org.apache.pdfbox.pdmodel.font.PDTrueTypeFont;
 import ro.sodent.configuration.contents.TypeOneContent;
+import ro.sodent.configuration.contents.TypeTwoContent;
 import ro.sodent.constants.PdfConstants;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
@@ -45,6 +46,7 @@ public class NineProductsPage {
                     .build();
 
             TypeOneContent typeOneContent = new TypeOneContent(document, contentStream, product);
+            TypeTwoContent typeTwoContent = new TypeTwoContent(document, contentStream, product);
 
             // Boxes coordinates
             float distanceFromTop = PdfConstants.IMAGE_HEIGHT + PdfConstants.VERTICAL_BOX_SPACING;
@@ -57,7 +59,8 @@ public class NineProductsPage {
 
             // Draw second product box
             float distanceFromTopSecond = distanceFromTop + boxHeight + PdfConstants.VERTICAL_BOX_SPACING;
-            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTopSecond, boxWidth, boxHeight, Color.LIGHT_GRAY, 3, document);
+//            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTopSecond, boxWidth, boxHeight, Color.LIGHT_GRAY, 3, document);
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, typeTwoContent, PdfConstants.EDGE_SPACING, distanceFromTopSecond, boxWidth, boxHeight, Color.LIGHT_GRAY, 2);
 
             // Draw third product box
             float distanceFromTopThird = distanceFromTopSecond + boxHeight + PdfConstants.VERTICAL_BOX_SPACING;

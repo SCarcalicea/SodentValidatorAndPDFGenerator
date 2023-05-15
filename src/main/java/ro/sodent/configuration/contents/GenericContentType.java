@@ -1,8 +1,195 @@
 package ro.sodent.configuration.contents;
 
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.pdmodel.PDPageContentStream;
+import ro.sodent.utils.PDFUtils;
+
+import java.awt.*;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
-public interface GenericContentType {
+import static ro.sodent.constants.PdfConstants.*;
 
-    public void generateContentBox(float x, float y, float width, float height) throws IOException;
+public abstract class GenericContentType {
+
+    public abstract void generateContentBox(float x, float y, float width, float height) throws IOException;
+
+    public void bottomLeftContent(PDPageContentStream contentStream, String text, float x, float y) throws IOException {
+        String prefix = "Pret: ";
+        float prefixWidth = PDFUtils.getTextWidth(prefix, PAGE_FONT_HELVETICA, FONT_6);
+
+        PDFUtils.drawTextAtLocation(
+                contentStream,
+                "Pret: ",
+                x + BOX_MAGIN,
+                y + BOX_MAGIN,
+                PAGE_FONT_HELVETICA,
+                FONT_6,
+                Color.BLACK, false);
+
+        float priceX = x + BOX_MAGIN + prefixWidth + BOX_MAGIN;
+        float priceY = y + BOX_MAGIN;
+        PDFUtils.drawTextAtLocation(
+                contentStream,
+                text,
+                priceX,
+                priceY,
+                PAGE_FONT_HELVETICA,
+                FONT_6,
+                Color.BLACK,
+                true);
+    }
+
+    public void bottomRightContent(PDPageContentStream contentStream, String text, float x, float y, float width) throws IOException {
+        PDFUtils.drawTextAtLocation(contentStream,
+                text,
+                x + width - PDFUtils.getTextWidth(text, PAGE_FONT_HELVETICA_BOLD, FONT_10) - BOX_MAGIN,
+                y + BOX_MAGIN,
+                PAGE_FONT_HELVETICA_BOLD,
+                FONT_10,
+                Color.RED, false);
+    }
+
+    public void topLeftImageContent(PDDocument document, PDPageContentStream contentStream, String imagePath, float x, float y, float height) throws IOException {
+        float textHeight = PDFUtils.textHeight(FONT_10, PAGE_FONT_HELVETICA_BOLD);
+        float textWidth = PDFUtils.getTextWidth("TOP LEFT", PAGE_FONT_HELVETICA_BOLD, FONT_12);
+
+        PDFUtils.insertTransparentPngCustomSize(
+                document,
+                contentStream,
+                imagePath,
+                x + BOX_MAGIN,
+                y + height - textHeight - BOX_MAGIN,
+                textWidth,
+                textHeight);
+    }
+
+    public void topRightContent(PDPageContentStream contentStream, String text, float x, float y, float width, float height) throws IOException {
+
+        String spacedText = "   " + text + "   ";
+        float textWidth = PDFUtils.getTextWidth(spacedText, PAGE_FONT_HELVETICA_BOLD, FONT_12);
+        float textHeight = PDFUtils.textHeight(FONT_12, PAGE_FONT_HELVETICA_BOLD);
+
+        float rectX = x + width - textWidth - BOX_MAGIN;
+        float rectY = y + height - textHeight - BOX_MAGIN;
+        contentStream.setNonStrokingColor(Color.RED);
+        contentStream.addRect(
+                rectX,
+                rectY,
+                textWidth,
+                textHeight
+        );
+        contentStream.fill();
+
+        PDFUtils.drawTextAtLocation(
+                contentStream,
+                spacedText,
+                rectX,
+                rectY + BOX_MAGIN,
+                PAGE_FONT_HELVETICA_BOLD,
+                FONT_12,
+                Color.WHITE, false);
+
+    }
+
+    public void centeredDescription(PDPageContentStream contentStream, java.util.List<String> twoLineDescription, float x, float y, float width, float font) throws IOException {
+        java.util.List<String> formattedList = formattList(twoLineDescription);
+        String firstLine = formattedList.get(0);
+        String secondLine = formattedList.get(1);
+
+        PDFUtils.drawTextAtLocation(contentStream, secondLine,
+                x + (width - PDFUtils.textWidth(secondLine, font)) / 2,
+                y + PDFUtils.textHeight(font + 2, PAGE_FONT_HELVETICA) + TEXT_SPACING_5,
+                PAGE_FONT_HELVETICA,
+                font,
+                Color.BLACK, false);
+
+        PDFUtils.drawTextAtLocation(contentStream, firstLine,
+                x + (width - PDFUtils.textWidth(firstLine, font)) / 2,
+                y + PDFUtils.textHeight(font + 2, PAGE_FONT_HELVETICA) * 2 + TEXT_SPACING_5,
+                PAGE_FONT_HELVETICA,
+                font,
+                Color.BLACK, false);
+    }
+
+    public void centeredNaming(PDPageContentStream contentStream, java.util.List<String> twoLineNaming, float x, float y, float width) throws IOException {
+        java.util.List<String> formattedList = formattList(twoLineNaming);
+        String firstLine = formattedList.get(0);
+        String secondLine = formattedList.get(1);
+        float textWidthFirstLine = PDFUtils.getTextWidth(firstLine, PAGE_FONT_HELVETICA_BOLD, FONT_8);
+        float textWidthSecondLine = PDFUtils.getTextWidth(secondLine, PAGE_FONT_HELVETICA_BOLD, FONT_8);
+        float textHeight = PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD);
+
+        PDFUtils.drawTextAtLocation(contentStream, secondLine,
+                x + (width - textWidthSecondLine) / 2,
+                y + textHeight * 3 + TEXT_SPACING_5,
+                PAGE_FONT_HELVETICA_BOLD,
+                FONT_8,
+                Color.BLACK, false);
+
+        PDFUtils.drawTextAtLocation(contentStream, secondLine,
+                x + (width - textWidthFirstLine) / 2,
+                y + textHeight * 4 + TEXT_SPACING_5,
+                PAGE_FONT_HELVETICA_BOLD,
+                FONT_8,
+                Color.BLACK, false);
+    }
+
+    public void centeredImage (PDDocument document, PDPageContentStream contentStream, String imagePath, float x, float y, float width, float height, boolean textUnderTheImage) throws IOException {
+        float centerX = x + (width / 2); // x-coordinate of the center of the outer rectangle
+        float centerY = y + (height / 2); // y-coordinate of the center of the outer rectangle
+        float innerWidth = 70; // width of the inner rectangle
+        float innerHeight = 70; // height of the inner rectangle
+        float innerX = centerX - (innerWidth / 2); // x-coordinate of the top-left corner of the inner rectangle
+        float innerY = centerY - (innerHeight / 2);
+
+        if (textUnderTheImage) {
+            innerY = innerY + PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD) * 2;
+        }
+
+        PDFUtils.insertTransparentPngCustomSize(
+                document,
+                contentStream,
+                imagePath,
+                innerX,
+                innerY,
+                innerWidth,
+                innerHeight);
+    }
+
+    public void leftCenteredDescription(PDPageContentStream contentStream, List<String> descriptionLines, float x, float y, float width, float height, float font) throws IOException {
+        float centerY = y + (height / 2); // y-coordinate of the center of the outer rectangle
+        float textHeight = PDFUtils.textHeight(font, PAGE_FONT_HELVETICA_BOLD);
+        float innerHeight = 70; // height of the inner rectangle
+        float innerY = centerY - (innerHeight / 2);
+
+        centeredDescription(contentStream, descriptionLines, x + width/2, innerY - 2 * textHeight, width/2, font);
+    }
+
+    public void leftCenteredNaming(PDPageContentStream contentStream, List<String> descriptionLines, float x, float y, float width, float height) throws IOException {
+        float centerY = y + (height / 2); // y-coordinate of the center of the outer rectangle
+        float innerHeight = 70; // height of the inner rectangle
+        float innerY = centerY - (innerHeight / 2);
+
+        centeredNaming(contentStream, descriptionLines, x + width/2, innerY, width/2);
+    }
+
+    private java.util.List<String> formattList(java.util.List<String> twoLineText) {
+        int counter = 0;
+        List<String> lines = new ArrayList<>();
+        for (String line : twoLineText) {
+            if(counter == 2) {
+                return lines;
+            }
+            lines.add(line.isEmpty() ? " " : line);
+            counter++;
+        }
+
+        if (counter == 1) {
+            lines.add(" ");
+        }
+
+        return lines;
+    }
 }
