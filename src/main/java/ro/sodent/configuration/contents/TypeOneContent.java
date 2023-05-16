@@ -7,7 +7,7 @@ import ro.sodent.datamodel.PdfProduct;
 import java.io.IOException;
 import java.util.Arrays;
 
-import static ro.sodent.constants.PdfConstants.FONT_6;
+import static ro.sodent.constants.PdfConstants.*;
 
 /**
  *
@@ -42,7 +42,7 @@ public class TypeOneContent extends GenericContentType {
         centeredImage(document, content, product.getImagePath(), x, y, width, height, true); // OK
 
         // Generate content for the product name
-        centeredNaming(content, Arrays.asList(product.getProductNameLine1(), product.getProductNameLine2()), x, y, width); // OK
+        centeredNaming(content, Arrays.asList(product.getProductNameLine1(), product.getProductNameLine2()), x, y, width, FONT_8, PAGE_FONT_HELVETICA_BOLD); // OK
 
         // Generate content for the product description
         centeredDescription(content, Arrays.asList(product.getProductDescLine1(), product.getProductDescLine2()), x, y, width, FONT_6); // OK

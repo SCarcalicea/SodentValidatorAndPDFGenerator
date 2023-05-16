@@ -78,11 +78,11 @@ public class PDFUtils {
         BufferedImage image = ImageIO.read(new File(imageFilePath));
 
         // Create a new image with a different color space
-        ColorSpace cs = ColorSpace.getInstance(ColorSpace.CS_GRAY);
-        ColorConvertOp op = new ColorConvertOp(cs, null);
-        BufferedImage filteredImage = op.filter(image, null);
+//        ColorSpace cs = ColorSpace.getInstance(ColorSpace.CS_GRAY);
+//        ColorConvertOp op = new ColorConvertOp(cs, null);
+//        BufferedImage filteredImage = op.filter(image, null);
 
-        PDImageXObject pdImage = LosslessFactory.createFromImage(document, filteredImage);
+        PDImageXObject pdImage = LosslessFactory.createFromImage(document, image);
         contentStream.setNonStrokingColor(0f, 0f, 0f, 0.5f);
         contentStream.drawImage(pdImage, x, y, width, height);
     }
@@ -93,7 +93,7 @@ public class PDFUtils {
         contentStream.stroke();
 
 
-        // Clean up this code.
+        // TODO: Clean up this code.
         // Extract all of these lines into NineProductsContentGenerator
         // Each content location in its own method (see bottomLeftContent() method)
 
@@ -214,20 +214,20 @@ public class PDFUtils {
         String comandaOnlinePe = "comanda online pe ";
         String wwwSodentro = " www.sodent.ro";
 
-        File fontFile = new File("AdventPro-Medium.ttf");
+        File fontFile = new File("AdventPro-Bold.ttf");
         PDType0Font ADVENT_PRO = PDType0Font.load(document, fontFile);
 
 
         PDRectangle pageSize = page.getMediaBox();
         contentStream.addRect(0, pageSize.getHeight() - headerHeight, pageSize.getWidth(), headerHeight);
-        contentStream.setNonStrokingColor(SODENT_BLUE);
+        contentStream.setNonStrokingColor(SODENT_GREEN);
         contentStream.fill();
 
         // Image part of the LOGO = 50 x 50
         PDFUtils.insertTransparentPng(
                 document,
                 contentStream,
-                "dintele.png",
+                LOGO_PATH,
                 EDGE_SPACING,
                 pageSize.getHeight() - headerHeight
         );
@@ -253,7 +253,7 @@ public class PDFUtils {
         String phoneNumber = "0723 334 202";
         float width = document.getPage(0).getMediaBox().getWidth();
 
-        File fontFile = new File("AdventPro-Medium.ttf");
+        File fontFile = new File("AdventPro-Bold.ttf");
         PDType0Font ADVENT_PRO = PDType0Font.load(document, fontFile);
 
         contentStream.addRect(0, 0, width, footerHeight);
@@ -270,15 +270,15 @@ public class PDFUtils {
         float pageNumber_Y = (footerHeight - (textHeight(FONT_18, PAGE_FONT_HELVETICA_BOLD) / 2) ) / 2;
         drawTextAtLocation(contentStream, pageNumber, pageNumber_X, pageNumber_Y, PAGE_FONT_HELVETICA_BOLD, FONT_18, Color.WHITE, false);
 
-        float imageX = width - EDGE_SPACING - IMAGE_WIDTH;
-        float sodent_X = imageX - getTextWidth(SODENT, PAGE_FONT_HELVETICA, FONT_18) - TEXT_SPACING_5;
+        float sodent_X = width - getTextWidth(SODENT, PAGE_FONT_HELVETICA, FONT_18) - EDGE_SPACING + TEXT_SPACING_10;
         float sodent_Y = (footerHeight - (textHeight(FONT_18, PAGE_FONT_HELVETICA) / 2) ) / 2;
         drawTextAtLocation(contentStream, SODENT, sodent_X, sodent_Y, ADVENT_PRO, FONT_18, Color.WHITE, false);
 
+        float imageX = sodent_X - IMAGE_WIDTH - TEXT_SPACING_5;
         PDFUtils.insertTransparentPng(
                 document,
                 contentStream,
-                "dintele.png",
+                LOGO_PATH,
                 imageX,
                 0
         );

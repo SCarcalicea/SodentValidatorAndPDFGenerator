@@ -2,6 +2,7 @@ package ro.sodent.configuration.contents;
 
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
+import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import ro.sodent.utils.PDFUtils;
 
 import java.awt.*;
@@ -73,7 +74,7 @@ public abstract class GenericContentType {
 
         float rectX = x + width - textWidth - BOX_MAGIN;
         float rectY = y + height - textHeight - BOX_MAGIN;
-        contentStream.setNonStrokingColor(Color.RED);
+        contentStream.setNonStrokingColor(SODENT_GREEN);
         contentStream.addRect(
                 rectX,
                 rectY,
@@ -113,27 +114,27 @@ public abstract class GenericContentType {
                 Color.BLACK, false);
     }
 
-    public void centeredNaming(PDPageContentStream contentStream, java.util.List<String> twoLineNaming, float x, float y, float width) throws IOException {
+    public void centeredNaming(PDPageContentStream contentStream, List<String> twoLineNaming, float x, float y, float width, float font, PDType1Font fontStyle) throws IOException {
         java.util.List<String> formattedList = formattList(twoLineNaming);
         String firstLine = formattedList.get(0);
         String secondLine = formattedList.get(1);
-        float textWidthFirstLine = PDFUtils.getTextWidth(firstLine, PAGE_FONT_HELVETICA_BOLD, FONT_8);
-        float textWidthSecondLine = PDFUtils.getTextWidth(secondLine, PAGE_FONT_HELVETICA_BOLD, FONT_8);
-        float textHeight = PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD);
+        float textWidthFirstLine = PDFUtils.getTextWidth(firstLine, fontStyle, font);
+        float textWidthSecondLine = PDFUtils.getTextWidth(secondLine, fontStyle, font);
+        float textHeight = PDFUtils.textHeight(font, fontStyle);
 
         PDFUtils.drawTextAtLocation(contentStream, secondLine,
                 x + (width - textWidthSecondLine) / 2,
                 y + textHeight * 3 + TEXT_SPACING_5,
-                PAGE_FONT_HELVETICA_BOLD,
-                FONT_8,
-                Color.BLACK, false);
+                fontStyle,
+                font,
+                SODENT_GREEN, false);
 
         PDFUtils.drawTextAtLocation(contentStream, secondLine,
                 x + (width - textWidthFirstLine) / 2,
                 y + textHeight * 4 + TEXT_SPACING_5,
-                PAGE_FONT_HELVETICA_BOLD,
-                FONT_8,
-                Color.BLACK, false);
+                fontStyle,
+                font,
+                SODENT_GREEN, false);
     }
 
     public void centeredImage (PDDocument document, PDPageContentStream contentStream, String imagePath, float x, float y, float width, float height, boolean textUnderTheImage) throws IOException {
@@ -172,7 +173,56 @@ public abstract class GenericContentType {
         float innerHeight = 70; // height of the inner rectangle
         float innerY = centerY - (innerHeight / 2);
 
-        centeredNaming(contentStream, descriptionLines, x + width/2, innerY, width/2);
+        centeredNaming(contentStream, descriptionLines, x + width/2, innerY, width/2, FONT_8, PAGE_FONT_HELVETICA_BOLD);
+    }
+
+    public void leftCenteredCharacteristics(PDPageContentStream contentStream, List<String> productName, List<String> characteristicsLines, float x, float y, float width, float height, float font,
+                                            PDType1Font fontStyle, PDType1Font fontStyleCrahacteristics) throws IOException {
+
+        // TODO: validate productName and characteristicsLines
+        float topComponentHeight = PDFUtils.textHeight(FONT_20, PAGE_FONT_HELVETICA_BOLD);
+        float centerY = y + topComponentHeight; // y-coordinate of the center of the outer rectangle
+        float stepY = PDFUtils.textHeight(font + 2, fontStyle);
+
+        float characteristicsY = centerY + stepY;
+        for (String characteristics : characteristicsLines) {
+            PDFUtils.drawTextAtLocation(contentStream, " - " + characteristics,
+                    x,
+                    characteristicsY,
+                    fontStyleCrahacteristics,
+                    font,
+                    SODENT_BLUE, false);
+            characteristicsY += stepY;
+        }
+
+
+        float namingLine1_Y = characteristicsY + stepY * 2;
+        PDFUtils.drawTextAtLocation(contentStream, productName.get(0),
+                x + centerTextContent(productName.get(0), width, font, fontStyle),
+                namingLine1_Y,
+                fontStyle,
+                font,
+                SODENT_GREEN, false);
+
+        float namingLine2_Y = namingLine1_Y + stepY;
+        PDFUtils.drawTextAtLocation(contentStream, productName.get(1),
+                x + centerTextContent(productName.get(1), width, font, fontStyle),
+                namingLine2_Y,
+                fontStyle,
+                font,
+                SODENT_GREEN, false);
+
+        PDFUtils.drawTextAtLocation(contentStream, "Caracteristici:",
+                x,
+                characteristicsY,
+                fontStyle,
+                font,
+                Color.BLACK,
+                false);
+    }
+
+    private static float centerTextContent(String textToBeCentered, float width, float font, PDType1Font fontStyle) throws IOException {
+        return (width / 2) / 2 - PDFUtils.getTextWidth(textToBeCentered, fontStyle, font) / 2;
     }
 
     private java.util.List<String> formattList(java.util.List<String> twoLineText) {

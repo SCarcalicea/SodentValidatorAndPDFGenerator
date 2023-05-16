@@ -7,7 +7,8 @@ import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import java.awt.*;
 
 public class PdfConstants {
-    public static final String SODENT = "sodent.ro";
+    public static final String SODENT = "sodent";
+    public static final String LOGO_PATH = "logo_alb.png";
     public static final Color SODENT_BLUE = new Color(84, 182, 217);
     public static final Color SODENT_GREEN = new Color(2, 165, 160);
     public static final int IMAGE_WIDTH = 30;

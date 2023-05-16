@@ -18,9 +18,6 @@ public class FourProductsPage {
         for (int i = 0; i < 10; i++) {
             // Create new page
             PDPage page = new PDPage(PDRectangle.A4);
-            page.setMediaBox(new PDRectangle(8.5f * 72, 11f * 72));
-            page.setCropBox(new PDRectangle(8.5f * 72, 11f * 72));
-            page.setUserUnit(1/300f);
 
             // Add page to document
             document.addPage(page);
@@ -60,6 +57,17 @@ public class FourProductsPage {
             PDFUtils.drawFooter(document, contentStream, headerAndFooterHeight, String.valueOf(i + 1));
 
             contentStream.close();
+        }
+
+        for (PDPage page : document.getPages()) {
+            PDRectangle mediaBox = page.getMediaBox();
+            float bleed = 2; // 2mm bleed
+            PDRectangle bleedBox = new PDRectangle(
+                    mediaBox.getLowerLeftX() - bleed,
+                    mediaBox.getLowerLeftY() - bleed,
+                    mediaBox.getWidth() + 2 * bleed,
+                    mediaBox.getHeight() + 2 * bleed);
+            page.setBleedBox(bleedBox);
         }
 
         // Save document to file
