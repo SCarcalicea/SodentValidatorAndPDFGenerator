@@ -34,7 +34,7 @@ public class NineProductsPage {
             // Create content stream for page
             PDPageContentStream contentStream = new PDPageContentStream(document, page);
             PdfProduct product = PdfProduct.builder()
-                    .brandImagePath("dintele.png")
+                    .brandImagePath("brandImage.png")
                     .discountPercentage("-20%")
                     .imagePath("produs.png")
                     .productNameLine1("Denumire linia numarul 1")
