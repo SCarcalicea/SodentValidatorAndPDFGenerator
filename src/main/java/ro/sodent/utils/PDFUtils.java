@@ -51,7 +51,7 @@ public class PDFUtils {
         if (isStrikeThrough) {
             float priceWidth = PDFUtils.getTextWidth(text, PAGE_FONT_HELVETICA, fontSize);
             float priceHeight = PDFUtils.textHeight(fontSize, PAGE_FONT_HELVETICA);
-            strikeThrough(contentStream, x, x + priceWidth, y + (priceHeight/2));
+            strikeThrough(contentStream, x, x + priceWidth, y + (priceHeight/3));
         }
 
         contentStream.beginText();
@@ -219,7 +219,7 @@ public class PDFUtils {
 
 
         PDRectangle pageSize = page.getMediaBox();
-        contentStream.addRect(0, pageSize.getHeight() - headerHeight, pageSize.getWidth(), headerHeight);
+        contentStream.addRect(0, pageSize.getHeight() + BLEED_SIZE - headerHeight - BLEED_SIZE, pageSize.getWidth(), headerHeight);
         contentStream.setNonStrokingColor(SODENT_GREEN);
         contentStream.fill();
 

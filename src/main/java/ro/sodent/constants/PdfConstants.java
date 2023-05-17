@@ -6,6 +6,9 @@ import java.awt.*;
 
 public class PdfConstants {
 
+    // PRINT CONSTANTS
+    public static final float BLEED_SIZE = 2;
+
     // SODENT PARTICULAR CONSTANTS
     public static final String SODENT = "sodent";
     public static final String LOGO_PATH = "logo_alb.png";

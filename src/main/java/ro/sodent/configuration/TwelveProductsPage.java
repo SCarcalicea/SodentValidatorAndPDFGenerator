@@ -4,20 +4,18 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
-import org.apache.pdfbox.pdmodel.font.PDFont;
-import org.apache.pdfbox.pdmodel.font.PDTrueTypeFont;
-import ro.sodent.configuration.contents.TypeOneContent;
-import ro.sodent.configuration.contents.TypeThreeContent;
-import ro.sodent.configuration.contents.TypeTwoContent;
+import ro.sodent.configuration.contents.HalfRowBox;
+import ro.sodent.configuration.contents.OneThirdRowBox;
 import ro.sodent.constants.PdfConstants;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
 
-import java.awt.*;
-import java.io.File;
 import java.io.IOException;
 
-public class NineProductsPage {
+import static ro.sodent.constants.PdfConstants.BLEED_SIZE;
+import static ro.sodent.constants.PdfConstants.SODENT_GREEN;
+
+public class TwelveProductsPage {
     public static void generatePdf() throws IOException {
         // Create new PDF document
         PDDocument document = new PDDocument();
@@ -27,6 +25,13 @@ public class NineProductsPage {
 
             // Create new page
             PDPage page = new PDPage(PDRectangle.A4);
+            PDRectangle mediaBox = page.getMediaBox();
+            PDRectangle bleedBox = new PDRectangle(
+                    mediaBox.getLowerLeftX() - BLEED_SIZE,
+                    mediaBox.getLowerLeftY() - BLEED_SIZE,
+                    mediaBox.getWidth() + 2 * BLEED_SIZE,
+                    mediaBox.getHeight() + 2 * BLEED_SIZE);
+            page.setBleedBox(bleedBox);
 
             // Add page to document
             document.addPage(page);
@@ -45,9 +50,8 @@ public class NineProductsPage {
                     .fullPrice("12344 Lei")
                     .build();
 
-            TypeOneContent typeOneContent = new TypeOneContent(document, contentStream, product);
-            TypeTwoContent typeTwoContent = new TypeTwoContent(document, contentStream, product);
-            TypeThreeContent typeThreeContent = new TypeThreeContent(document, contentStream, product);
+            OneThirdRowBox oneThirdRowBox = new OneThirdRowBox(document, contentStream, product);
+            HalfRowBox halfRowBox = new HalfRowBox(document, contentStream, product);
 
             // Boxes coordinates
             float distanceFromTop = PdfConstants.IMAGE_HEIGHT + PdfConstants.VERTICAL_BOX_SPACING;
@@ -56,24 +60,24 @@ public class NineProductsPage {
 
             // Draw first product box
 //            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, 3, document);
-            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, typeOneContent, PdfConstants.EDGE_SPACING, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, 3);
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, oneThirdRowBox, PdfConstants.EDGE_SPACING, distanceFromTop, boxWidth, boxHeight, SODENT_GREEN, 3);
 
             // Draw second product box
             float distanceFromTopSecond = distanceFromTop + boxHeight + PdfConstants.VERTICAL_BOX_SPACING;
 //            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTopSecond, boxWidth, boxHeight, Color.LIGHT_GRAY, 3, document);
-//            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, typeOneContent, PdfConstants.EDGE_SPACING, distanceFromTopSecond, boxWidth, boxHeight, Color.LIGHT_GRAY, 3);
-            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, typeTwoContent, PdfConstants.EDGE_SPACING, distanceFromTopSecond, boxWidth, boxHeight, Color.LIGHT_GRAY, 2);
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, oneThirdRowBox, PdfConstants.EDGE_SPACING, distanceFromTopSecond, boxWidth, boxHeight, SODENT_GREEN, 3);
+//            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, halfRowBox, PdfConstants.EDGE_SPACING, distanceFromTopSecond, boxWidth, boxHeight, SODENT_GREEN, 2);
 
             // Draw third product box
             float distanceFromTopThird = distanceFromTopSecond + boxHeight + PdfConstants.VERTICAL_BOX_SPACING;
 //            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTopThird, boxWidth, boxHeight, Color.LIGHT_GRAY, 3, document);
-//            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, typeOneContent, PdfConstants.EDGE_SPACING, distanceFromTopThird, boxWidth, boxHeight, Color.LIGHT_GRAY, 3);
-            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, typeTwoContent, PdfConstants.EDGE_SPACING, distanceFromTopThird, boxWidth, boxHeight, Color.LIGHT_GRAY, 2);
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, oneThirdRowBox, PdfConstants.EDGE_SPACING, distanceFromTopThird, boxWidth, boxHeight, SODENT_GREEN, 3);
+//            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, halfRowBox, PdfConstants.EDGE_SPACING, distanceFromTopThird, boxWidth, boxHeight, SODENT_GREEN, 2);
 
             // Draw third product box
             float distanceFromTopFourth = distanceFromTopThird + boxHeight + PdfConstants.VERTICAL_BOX_SPACING;
 //            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTopFourth, boxWidth, boxHeight, Color.LIGHT_GRAY, 3, document);
-            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, typeOneContent, PdfConstants.EDGE_SPACING, distanceFromTopFourth, boxWidth, boxHeight, Color.LIGHT_GRAY, 3);
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, oneThirdRowBox, PdfConstants.EDGE_SPACING, distanceFromTopFourth, boxWidth, boxHeight, SODENT_GREEN, 3);
 
             // Draw header
             PDFUtils.drawHeader(document, contentStream, page, PdfConstants.IMAGE_HEIGHT);
@@ -82,17 +86,6 @@ public class NineProductsPage {
             PDFUtils.drawFooter(document, contentStream, PdfConstants.IMAGE_HEIGHT, String.valueOf(i + 1));
 
             contentStream.close();
-        }
-
-        for (PDPage page : document.getPages()) {
-            PDRectangle mediaBox = page.getMediaBox();
-            float bleed = 2; // 2mm bleed
-            PDRectangle bleedBox = new PDRectangle(
-                    mediaBox.getLowerLeftX() - bleed,
-                    mediaBox.getLowerLeftY() - bleed,
-                    mediaBox.getWidth() + 2 * bleed,
-                    mediaBox.getHeight() + 2 * bleed);
-            page.setBleedBox(bleedBox);
         }
 
         // Save document to file

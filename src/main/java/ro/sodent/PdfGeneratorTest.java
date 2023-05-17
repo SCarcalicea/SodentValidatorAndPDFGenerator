@@ -1,9 +1,7 @@
 package ro.sodent;
 
-import ro.sodent.configuration.FourProductsPage;
-import ro.sodent.configuration.NineProductsPage;
 import ro.sodent.configuration.ThreeProductsPage;
-import ro.sodent.configuration.TwoProductsPage;
+import ro.sodent.configuration.TwelveProductsPage;
 
 import java.io.IOException;
 
@@ -19,10 +17,11 @@ public class PdfGeneratorTest {
 //        System.out.println("Products loaded: " + products.size());
 //        System.out.println("Grouped products: " + groupedProducts.size());
 
-        TwoProductsPage.generatePdf();
+//        TwoProductsPage.generatePdf();
 //        ThreeProductsPage.generatePdf();
 //        FourProductsPage.generatePdf();
 //        NineProductsPage.generatePdf();
+        TwelveProductsPage.generatePdf();
 
 
 //        Document document = new Document(PageSize.A4);

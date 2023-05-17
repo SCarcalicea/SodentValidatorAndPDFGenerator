@@ -4,12 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Print test changes.">
+    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Refactored the size of brand image and centered/product image. All sizes are now customizable from PDFConstants.">
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TwelveProductsPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/NineProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TenProductsPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/ThreeProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/ThreeProductsPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TwoProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TwoProductsPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/GenericContentType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/GenericContentType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/TypeOneContent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/OneThirdRowBox.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/TypeThreeContent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/OneRowBox.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/TypeTwoContent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/HalfRowBox.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PdfConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PdfConstants.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -233,7 +240,14 @@
       <option name="project" value="LOCAL" />
       <updated>1684249421259</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="Refactored the size of brand image and centered/product image. All sizes are now customizable from PDFConstants.">
+      <created>1684320421057</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1684320421057</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -260,7 +274,8 @@
     <MESSAGE value="Type I and Type II content implementation complete." />
     <MESSAGE value="Type III implementation complete. Minor adjustments done to content of pages." />
     <MESSAGE value="Print test changes." />
-    <option name="LAST_COMMIT_MESSAGE" value="Print test changes." />
+    <MESSAGE value="Refactored the size of brand image and centered/product image. All sizes are now customizable from PDFConstants." />
+    <option name="LAST_COMMIT_MESSAGE" value="Refactored the size of brand image and centered/product image. All sizes are now customizable from PDFConstants." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -277,12 +292,12 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java</url>
-          <line>21</line>
+          <line>19</line>
           <option name="timeStamp" value="30" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/GenericContentType.java</url>
-          <line>57</line>
+          <line>46</line>
           <option name="timeStamp" value="31" />
         </line-breakpoint>
       </breakpoints>

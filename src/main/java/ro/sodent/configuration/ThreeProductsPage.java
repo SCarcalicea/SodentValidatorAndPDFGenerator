@@ -4,13 +4,16 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
-import ro.sodent.configuration.contents.TypeThreeContent;
+import ro.sodent.configuration.contents.OneRowBox;
 import ro.sodent.constants.PdfConstants;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
 
 import java.awt.*;
 import java.io.IOException;
+
+import static ro.sodent.constants.PdfConstants.BLEED_SIZE;
+import static ro.sodent.constants.PdfConstants.SODENT_GREEN;
 
 public class ThreeProductsPage {
     public static void generatePdf() throws IOException {
@@ -22,12 +25,11 @@ public class ThreeProductsPage {
             // Create new page
             PDPage page = new PDPage(PDRectangle.A4);
             PDRectangle mediaBox = page.getMediaBox();
-            float bleed = 2; // 2mm bleed
             PDRectangle bleedBox = new PDRectangle(
-                    mediaBox.getLowerLeftX() - bleed,
-                    mediaBox.getLowerLeftY() - bleed,
-                    mediaBox.getWidth() + 2 * bleed,
-                    mediaBox.getHeight() + 2 * bleed);
+                    mediaBox.getLowerLeftX() - BLEED_SIZE,
+                    mediaBox.getLowerLeftY() - BLEED_SIZE,
+                    mediaBox.getWidth() + 2 * BLEED_SIZE,
+                    mediaBox.getHeight() + 2 * BLEED_SIZE);
             page.setBleedBox(bleedBox);
 
             // Add page to document
@@ -47,7 +49,7 @@ public class ThreeProductsPage {
 
             // Create content stream for page
             PDPageContentStream contentStream = new PDPageContentStream(document, page);
-            TypeThreeContent typeThreeContent = new TypeThreeContent(document, contentStream, product);
+            OneRowBox oneRowBox = new OneRowBox(document, contentStream, product);
 
             // Header and Footer information
             float headerAndFooterHeight = PdfConstants.IMAGE_HEIGHT;
@@ -59,17 +61,17 @@ public class ThreeProductsPage {
 
             // Draw first product box
 //            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, document);
-            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, typeThreeContent, PdfConstants.EDGE_SPACING, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, 1);
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, oneRowBox, PdfConstants.EDGE_SPACING, distanceFromTop, boxWidth, boxHeight, SODENT_GREEN, 1);
 
             // Draw second product box
             float distanceFromTopSecond = distanceFromTop + boxHeight + PdfConstants.VERTICAL_BOX_SPACING;
 //            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTopSecond, boxWidth, boxHeight, Color.LIGHT_GRAY, document);
-            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, typeThreeContent, PdfConstants.EDGE_SPACING, distanceFromTopSecond, boxWidth, boxHeight, Color.LIGHT_GRAY, 1);
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, oneRowBox, PdfConstants.EDGE_SPACING, distanceFromTopSecond, boxWidth, boxHeight, SODENT_GREEN, 1);
 
             // Draw third product box
             float distanceFromTopThird = distanceFromTopSecond + boxHeight + PdfConstants.VERTICAL_BOX_SPACING;
 //            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTopThird, boxWidth, boxHeight, Color.LIGHT_GRAY, document);
-            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, typeThreeContent, PdfConstants.EDGE_SPACING, distanceFromTopThird, boxWidth, boxHeight, Color.LIGHT_GRAY, 1);
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, oneRowBox, PdfConstants.EDGE_SPACING, distanceFromTopThird, boxWidth, boxHeight, SODENT_GREEN, 1);
 
 
             // Draw header

@@ -4,9 +4,13 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import ro.sodent.constants.PdfConstants;
 import ro.sodent.datamodel.PdfProduct;
+import ro.sodent.utils.PDFUtils;
 
+import java.awt.*;
 import java.io.IOException;
 import java.util.Arrays;
+
+import static ro.sodent.constants.PdfConstants.*;
 
 /**
  *
@@ -19,13 +23,13 @@ import java.util.Arrays;
  * Bottom right: discounted price
  *
  */
-public class TypeTwoContent extends GenericContentType {
+public class HalfRowBox extends GenericContentType {
 
     private final PDDocument document;
     private final PDPageContentStream content;
     private final PdfProduct product;
 
-    public TypeTwoContent(PDDocument document, PDPageContentStream content, PdfProduct product) {
+    public HalfRowBox(PDDocument document, PDPageContentStream content, PdfProduct product) {
         this.content = content;
         this.document = document;
         this.product = product;
@@ -34,17 +38,19 @@ public class TypeTwoContent extends GenericContentType {
     @Override
     public void generateContentBox(float x, float y, float width, float height) throws IOException {
         topLeftImageContent(document, content, product.getBrandImagePath(), x, y, height);
-        topRightContent(content, product.getDiscountPercentage(), x, y, width, height);
+        topRightContent(content, product.getDiscountPercentage(), x, y, width, height, FONT_12);
 
         // Insert the image in the left half of the box and center it
         centeredImage(document, content, product.getImagePath(), x, y, width / 2, height, false);
 
+        float nameDescriptionY = y + PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD) * 2;
+
         // Insert naming and description if the right half of the box and center it
-        leftCenteredDescription(content, Arrays.asList(product.getProductNameLine1(), product.getProductDescLine2()), x, y, width, height, PdfConstants.FONT_6);
-        leftCenteredNaming(content, Arrays.asList(product.getProductDescLine1(), product.getProductNameLine2()), x, y, width, height);
+        leftCenteredDescription(content, Arrays.asList(product.getProductNameLine1(), product.getProductDescLine2()), x, nameDescriptionY, width, height, PdfConstants.FONT_6);
+        leftCenteredNaming(content, Arrays.asList(product.getProductDescLine1(), product.getProductNameLine2()), x, nameDescriptionY, width, height);
 
         // Centering the prices can be done by altering x from bottomLeftContent() and width from bottomRightContent()
-        bottomLeftContent(content, product.getStrikeThroughPrice(), x, y);
-        bottomRightContent(content, product.getFullPrice(), x, y, width);
+        bottomLeftContent(content, product.getStrikeThroughPrice(), x, y, FONT_12);
+        bottomRightContent(content, product.getFullPrice(), x, y, width, FONT_10, SODENT_GREEN);
     }
 }

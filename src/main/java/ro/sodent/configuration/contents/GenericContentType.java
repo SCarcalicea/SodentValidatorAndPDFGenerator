@@ -16,20 +16,8 @@ public abstract class GenericContentType {
 
     public abstract void generateContentBox(float x, float y, float width, float height) throws IOException;
 
-    public void bottomLeftContent(PDPageContentStream contentStream, String text, float x, float y) throws IOException {
-        String prefix = "Pret: ";
-        float prefixWidth = PDFUtils.getTextWidth(prefix, PAGE_FONT_HELVETICA, FONT_6);
-
-        PDFUtils.drawTextAtLocation(
-                contentStream,
-                "Pret: ",
-                x + BOX_MAGIN,
-                y + BOX_MAGIN,
-                PAGE_FONT_HELVETICA,
-                FONT_6,
-                Color.BLACK, false);
-
-        float priceX = x + BOX_MAGIN + prefixWidth + BOX_MAGIN;
+    public void bottomLeftContent(PDPageContentStream contentStream, String text, float x, float y, float fontSize) throws IOException {
+        float priceX = x + BOX_MAGIN + BOX_MAGIN;
         float priceY = y + BOX_MAGIN;
         PDFUtils.drawTextAtLocation(
                 contentStream,
@@ -37,19 +25,20 @@ public abstract class GenericContentType {
                 priceX,
                 priceY,
                 PAGE_FONT_HELVETICA,
-                FONT_6,
+                fontSize,
                 Color.BLACK,
                 true);
     }
 
-    public void bottomRightContent(PDPageContentStream contentStream, String text, float x, float y, float width) throws IOException {
+    public void bottomRightContent(PDPageContentStream contentStream, String text, float x, float y, float width, float fontSize, Color color) throws IOException {
         PDFUtils.drawTextAtLocation(contentStream,
                 text,
                 x + width - PDFUtils.getTextWidth(text, PAGE_FONT_HELVETICA_BOLD, FONT_10) - BOX_MAGIN,
                 y + BOX_MAGIN,
                 PAGE_FONT_HELVETICA_BOLD,
-                FONT_10,
-                Color.RED, false);
+                fontSize,
+                color,
+                false);
     }
 
     public void topLeftImageContent(PDDocument document, PDPageContentStream contentStream, String imagePath, float x, float y, float height) throws IOException {
@@ -75,11 +64,11 @@ public abstract class GenericContentType {
                 imageHeight);
     }
 
-    public void topRightContent(PDPageContentStream contentStream, String text, float x, float y, float width, float height) throws IOException {
+    public void topRightContent(PDPageContentStream contentStream, String text, float x, float y, float width, float height, float fontSize) throws IOException {
 
         String spacedText = "   " + text + "   ";
-        float textWidth = PDFUtils.getTextWidth(spacedText, PAGE_FONT_HELVETICA_BOLD, FONT_12);
-        float textHeight = PDFUtils.textHeight(FONT_12, PAGE_FONT_HELVETICA_BOLD);
+        float textWidth = PDFUtils.getTextWidth(spacedText, PAGE_FONT_HELVETICA_BOLD, fontSize);
+        float textHeight = PDFUtils.textHeight(fontSize, PAGE_FONT_HELVETICA_BOLD);
 
         float rectX = x + width - textWidth - BOX_MAGIN;
         float rectY = y + height - textHeight - BOX_MAGIN;
@@ -98,7 +87,7 @@ public abstract class GenericContentType {
                 rectX,
                 rectY + BOX_MAGIN,
                 PAGE_FONT_HELVETICA_BOLD,
-                FONT_12,
+                fontSize,
                 Color.WHITE, false);
 
     }
@@ -196,13 +185,21 @@ public abstract class GenericContentType {
         centeredNaming(contentStream, descriptionLines, x + width/2, innerY, width/2, FONT_8, PAGE_FONT_HELVETICA_BOLD);
     }
 
-    public void leftCenteredCharacteristics(PDPageContentStream contentStream, List<String> productName, List<String> characteristicsLines, float x, float y, float width, float height, float font,
-                                            PDType1Font fontStyle, PDType1Font fontStyleCrahacteristics) throws IOException {
+    public void leftCenteredCharacteristics(PDPageContentStream contentStream,
+                                            List<String> productName,
+                                            List<String> characteristicsLines,
+                                            float x,
+                                            float y,
+                                            float width,
+                                            float height,
+                                            float font,
+                                            PDType1Font fontStyle,
+                                            PDType1Font fontStyleCrahacteristics) throws IOException {
 
         // TODO: validate productName and characteristicsLines
         float topComponentHeight = PDFUtils.textHeight(FONT_20, PAGE_FONT_HELVETICA_BOLD);
         float centerY = y + topComponentHeight; // y-coordinate of the center of the outer rectangle
-        float stepY = PDFUtils.textHeight(font + 2, fontStyle);
+        float stepY = PDFUtils.textHeight(font, fontStyle);
 
         float characteristicsY = centerY + stepY;
         for (String characteristics : characteristicsLines) {
@@ -210,7 +207,7 @@ public abstract class GenericContentType {
                     x,
                     characteristicsY,
                     fontStyleCrahacteristics,
-                    font,
+                    font - 7,
                     SODENT_BLUE, false);
             characteristicsY += stepY;
         }
@@ -235,7 +232,7 @@ public abstract class GenericContentType {
         PDFUtils.drawTextAtLocation(contentStream, "Caracteristici:",
                 x,
                 characteristicsY,
-                fontStyle,
+                fontStyleCrahacteristics,
                 font,
                 Color.BLACK,
                 false);
@@ -245,7 +242,7 @@ public abstract class GenericContentType {
         return (width / 2) / 2 - PDFUtils.getTextWidth(textToBeCentered, fontStyle, font) / 2;
     }
 
-    private static float getScalingFactor(PDDocument document, float height) {
+    public static float getScalingFactor(PDDocument document, float height) {
         return document.getPage(0).getMediaBox().getHeight() / height;
     }
 

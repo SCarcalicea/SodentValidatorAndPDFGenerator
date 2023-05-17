@@ -5,18 +5,28 @@ import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
 
+import java.awt.*;
 import java.io.IOException;
 import java.util.Arrays;
 
 import static ro.sodent.constants.PdfConstants.*;
 
-public class TypeThreeContent extends GenericContentType {
+/**
+ * This content generator is meant to generate content for a box that take the entire width from the content of the page
+ * Top left: brand
+ * Top center: discount
+ * Center left: image of product
+ * Center right: product name and characteristics
+ * Bottom left: price
+ * Bottom right: discounted price
+ */
+public class OneRowBox extends GenericContentType {
 
     private final PDDocument document;
     private final PDPageContentStream content;
     private final PdfProduct product;
 
-    public TypeThreeContent(PDDocument document, PDPageContentStream content, PdfProduct product) {
+    public OneRowBox(PDDocument document, PDPageContentStream content, PdfProduct product) {
         this.content = content;
         this.document = document;
         this.product = product;
@@ -27,25 +37,31 @@ public class TypeThreeContent extends GenericContentType {
         float textWidth = PDFUtils.getTextWidth("   " + product.getDiscountPercentage() + "   ", PAGE_FONT_HELVETICA_BOLD, FONT_12);
 
         topLeftImageContent(document, content, product.getBrandImagePath(), x, y, height);
-        topRightContent(content, product.getDiscountPercentage(), x + textWidth / 2, y, width / 2, height);
+        topRightContent(content, product.getDiscountPercentage(), x + textWidth / 2, y, width / 2, height, FONT_20);
 
         // Insert the image in the left half of the box and center it
         centeredImage(document, content, product.getImagePath(), x, y, width / 2, height, false);
+
+        float caracteristicsY = y;
+        float scalingFactor = getScalingFactor(document, height);
+        if (scalingFactor < 2.5) {
+            caracteristicsY += height/4;
+        }
 
         // Insert naming and description if the right half of the box and center it
         leftCenteredCharacteristics(content,
                 Arrays.asList(product.getProductNameLine1(), product.getProductNameLine2()),
                 Arrays.asList(product.getProductDescLine1(), product.getProductDescLine2(), product.getProductNameLine1(), product.getProductNameLine2()),
                 x + width / 2,
-                y,
+                caracteristicsY,
                 width,
                 height,
-                FONT_14,
+                FONT_16,
                 PAGE_FONT_HELVETICA_BOLD,
                 PAGE_FONT_HELVETICA);
 
         // Centering the prices can be done by altering x from bottomLeftContent() and width from bottomRightContent()
-        bottomLeftContent(content, product.getStrikeThroughPrice(), x, y);
-        bottomRightContent(content, product.getFullPrice(), x, y, width);
+        bottomLeftContent(content, product.getStrikeThroughPrice(), x, y, FONT_14);
+        bottomRightContent(content, product.getFullPrice(), x - width/2, y, width, FONT_20, SODENT_GREEN);
     }
 }
