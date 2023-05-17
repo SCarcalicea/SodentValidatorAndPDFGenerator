@@ -53,17 +53,26 @@ public abstract class GenericContentType {
     }
 
     public void topLeftImageContent(PDDocument document, PDPageContentStream contentStream, String imagePath, float x, float y, float height) throws IOException {
-        float textHeight = PDFUtils.textHeight(FONT_10, PAGE_FONT_HELVETICA_BOLD);
-        float textWidth = PDFUtils.getTextWidth("TOP LEFT", PAGE_FONT_HELVETICA_BOLD, FONT_12);
+
+        float scalingFactor = getScalingFactor(document, height);
+        float imageHeight = IMAGE_HEIGHT_SMALL;
+        float imageWidth = IMAGE_WIDTH_SMALL;
+        if (scalingFactor < 3) {
+            imageHeight = IMAGE_HEIGHT_BIG;
+            imageWidth = IMAGE_WIDTH_BIG;
+        } else if (scalingFactor < 4) {
+            imageHeight = IMAGE_HEIGHT_MEDIUM;
+            imageWidth = IMAGE_WIDTH_MEDIUM;
+        }
 
         PDFUtils.insertTransparentPngCustomSize(
                 document,
                 contentStream,
                 imagePath,
                 x + BOX_MAGIN,
-                y + height - textHeight - BOX_MAGIN,
-                textWidth,
-                textHeight);
+                y + height - imageHeight - BOX_MAGIN,
+                imageWidth,
+                imageHeight);
     }
 
     public void topRightContent(PDPageContentStream contentStream, String text, float x, float y, float width, float height) throws IOException {
@@ -138,10 +147,21 @@ public abstract class GenericContentType {
     }
 
     public void centeredImage (PDDocument document, PDPageContentStream contentStream, String imagePath, float x, float y, float width, float height, boolean textUnderTheImage) throws IOException {
+
         float centerX = x + (width / 2); // x-coordinate of the center of the outer rectangle
         float centerY = y + (height / 2); // y-coordinate of the center of the outer rectangle
-        float innerWidth = 70; // width of the inner rectangle
-        float innerHeight = 70; // height of the inner rectangle
+
+        float scalingFactor = getScalingFactor(document, height);
+        float innerHeight = CENTERED_IMAGE_SMALL; // height of the inner rectangle
+        float innerWidth = CENTERED_IMAGE_SMALL; // width of the inner rectangle
+        if (scalingFactor < 3) {
+            innerHeight = CENTERED_IMAGE_BIG;
+            innerWidth = CENTERED_IMAGE_BIG;
+        } else if (scalingFactor < 4) {
+            innerHeight = CENTERED_IMAGE_MEDIUM;
+            innerWidth = CENTERED_IMAGE_MEDIUM;
+        }
+
         float innerX = centerX - (innerWidth / 2); // x-coordinate of the top-left corner of the inner rectangle
         float innerY = centerY - (innerHeight / 2);
 
@@ -223,6 +243,10 @@ public abstract class GenericContentType {
 
     private static float centerTextContent(String textToBeCentered, float width, float font, PDType1Font fontStyle) throws IOException {
         return (width / 2) / 2 - PDFUtils.getTextWidth(textToBeCentered, fontStyle, font) / 2;
+    }
+
+    private static float getScalingFactor(PDDocument document, float height) {
+        return document.getPage(0).getMediaBox().getHeight() / height;
     }
 
     private java.util.List<String> formattList(java.util.List<String> twoLineText) {

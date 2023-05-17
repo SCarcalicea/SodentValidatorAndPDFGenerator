@@ -19,10 +19,10 @@ public class PdfGeneratorTest {
 //        System.out.println("Products loaded: " + products.size());
 //        System.out.println("Grouped products: " + groupedProducts.size());
 
-//        TwoProductsPage.generatePdf();
+        TwoProductsPage.generatePdf();
 //        ThreeProductsPage.generatePdf();
 //        FourProductsPage.generatePdf();
-        NineProductsPage.generatePdf();
+//        NineProductsPage.generatePdf();
 
 
 //        Document document = new Document(PageSize.A4);

@@ -1,25 +1,48 @@
 package ro.sodent.constants;
 
-import org.apache.pdfbox.pdmodel.font.PDFont;
-import org.apache.pdfbox.pdmodel.font.PDTrueTypeFont;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
 
 import java.awt.*;
 
 public class PdfConstants {
+
+    // SODENT PARTICULAR CONSTANTS
     public static final String SODENT = "sodent";
     public static final String LOGO_PATH = "logo_alb.png";
     public static final Color SODENT_BLUE = new Color(84, 182, 217);
     public static final Color SODENT_GREEN = new Color(2, 165, 160);
-    public static final int IMAGE_WIDTH = 30;
-    public static final int IMAGE_HEIGHT = 30;
+
+    // BRAND IMAGE CONSTANTS
+    // Image sizes based on brand image of 449 x 160
+    public static final float IMAGE_HEIGHT_SMALL = 24f;
+    public static final float IMAGE_WIDTH_SMALL = 67f;
+    public static final float IMAGE_HEIGHT_MEDIUM = 32f;
+    public static final float IMAGE_WIDTH_MEDIUM = 89f;
+    public static final float IMAGE_HEIGHT_BIG = 48f;
+    public static final float IMAGE_WIDTH_BIG = 134.7f;
+
+    // PRODUCT IMAGE CONSTANTS
+    // Image sizes based on product image of 550 x 550
+    public static final float CENTERED_IMAGE_SMALL = 95;
+    public static final float CENTERED_IMAGE_MEDIUM = 140;
+    public static final float CENTERED_IMAGE_BIG = 200;
+    public static final int IMAGE_WIDTH = 30;  // LOGO SIZE
+    public static final int IMAGE_HEIGHT = 30; // LOGO SIZE
+
+    // SPACING CONSTANTS
     public static final int VERTICAL_BOX_SPACING = 18;
     public static final int HORIZONTAL_BOX_SPACING = 9;
-    public static final int TEXT_SPACING_10 = 10;
-    public static final int TEXT_SPACING_5 = 5;
-    public static final float STRIKETHROUGH_WIDTH = 0.3f;
     public static final int BOX_MAGIN = 3;
     public static final int EDGE_SPACING = 30; // 1 cm
+    public static final int TEXT_SPACING_10 = 10;
+    public static final int TEXT_SPACING_5 = 5;
+
+    // TEXT PROPERTIES
+    public static final float STRIKETHROUGH_WIDTH = 0.3f;
+    public static final PDType1Font PAGE_FONT_HELVETICA_BOLD = PDType1Font.HELVETICA_BOLD;
+    public static final PDType1Font PAGE_FONT_HELVETICA = PDType1Font.HELVETICA_OBLIQUE;
+
+    // FONT SIZE PROPERTIES
     public static final float FONT_6 = 6f;
     public static final float FONT_8 = 8f;
     public static final float FONT_10 = 10f;
@@ -28,6 +51,4 @@ public class PdfConstants {
     public static final float FONT_16 = 16f;
     public static final float FONT_18 = 18f;
     public static final float FONT_20 = 20f;
-    public static final PDType1Font PAGE_FONT_HELVETICA_BOLD = PDType1Font.HELVETICA_BOLD;
-    public static final PDType1Font PAGE_FONT_HELVETICA = PDType1Font.HELVETICA_OBLIQUE;
 }

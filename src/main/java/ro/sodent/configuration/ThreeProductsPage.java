@@ -34,9 +34,9 @@ public class ThreeProductsPage {
             document.addPage(page);
 
             PdfProduct product = PdfProduct.builder()
-                    .brandImagePath("dintele.png")
+                    .brandImagePath("brandImage.png")
                     .discountPercentage("-20%")
-                    .imagePath("dintele.png")
+                    .imagePath("produs.png")
                     .productNameLine1("Denumire linia numarul 1")
                     .productNameLine2("Denumire linia numarul 2")
                     .productDescLine1("Descriere linia numarul 1")
