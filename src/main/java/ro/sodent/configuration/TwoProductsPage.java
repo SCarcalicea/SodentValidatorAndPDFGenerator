@@ -22,7 +22,7 @@ public class TwoProductsPage {
         PDDocument document = new PDDocument();
 
         // Generate content for each page
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 1; i++) {
             // Create new page
             PDPage page = new PDPage(PDRectangle.A4);
             PDRectangle mediaBox = page.getMediaBox();
@@ -59,6 +59,8 @@ public class TwoProductsPage {
             float distanceFromTop = headerAndFooterHeight + PdfConstants.VERTICAL_BOX_SPACING;
             float boxWidth = page.getMediaBox().getWidth() - (2 * PdfConstants.EDGE_SPACING);
             float boxHeight = (page.getMediaBox().getHeight() - (2 * headerAndFooterHeight + 3 * PdfConstants.VERTICAL_BOX_SPACING) ) / 2;
+
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, typeThreeContent,  5000, 5000, boxWidth, boxHeight, SODENT_GREEN, 1);
 
             // Draw first product box
 //            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, document);

@@ -45,7 +45,7 @@ public class OneRowBox extends GenericContentType {
         float caracteristicsY = y;
         float scalingFactor = getScalingFactor(document, height);
         if (scalingFactor < 2.5) {
-            caracteristicsY += height/4;
+            caracteristicsY += height/3;
         }
 
         // Insert naming and description if the right half of the box and center it
@@ -62,6 +62,6 @@ public class OneRowBox extends GenericContentType {
 
         // Centering the prices can be done by altering x from bottomLeftContent() and width from bottomRightContent()
         bottomLeftContent(content, product.getStrikeThroughPrice(), x, y, FONT_14);
-        bottomRightContent(content, product.getFullPrice(), x - width/2, y, width, FONT_20, SODENT_GREEN);
+        bottomRightContent(content, product.getFullPrice(), x - width/2 - PDFUtils.getTextWidth(product.getFullPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_16), y, width, FONT_20, SODENT_GREEN);
     }
 }

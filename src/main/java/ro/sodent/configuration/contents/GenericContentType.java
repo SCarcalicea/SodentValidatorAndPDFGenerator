@@ -208,7 +208,7 @@ public abstract class GenericContentType {
                     characteristicsY,
                     fontStyleCrahacteristics,
                     font - 7,
-                    SODENT_BLUE, false);
+                    Color.BLACK, false);
             characteristicsY += stepY;
         }
 
