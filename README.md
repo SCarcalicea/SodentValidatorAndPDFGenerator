@@ -18,4 +18,4 @@ Final product will contain multiple pdf files merged into a single pdf file.
   - Transform the coordinates 0,0 for top, left corner -> contentStream.transform(new Matrix(1, 0, 0, -1, 0, page.getMediaBox().getHeight()));
 - Each PDPageContentStream object is associated with a single page, and it writes its content to the page's content stream.
 
-TODO: Implement ContentGenerators based on configurations.
+TODO: Implement ContentGenerators based on configurations. (DONE)

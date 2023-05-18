@@ -4,12 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Final touches before print.">
-      <change afterPath="$PROJECT_DIR$/plus.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/TwoThirdRowBox.java" afterDir="false" />
+    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Implemented eight per page plus content including paired products.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/FourProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/EightProductsPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/plus.png" beforeDir="false" afterPath="$PROJECT_DIR$/plus.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/EightProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/EightProductsPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TenProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TenProductsPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/ThreeProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/ThreeProductsPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TwelveProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TwelveProductsPage.java" afterDir="false" />
@@ -18,6 +17,7 @@
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/HalfRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/HalfRowBox.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/OneRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/OneRowBox.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/OneThirdRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/OneThirdRowBox.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/TwoThirdRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/TwoThirdRowBox.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PdfConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PdfConstants.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" afterDir="false" />
     </list>
@@ -46,6 +46,9 @@
   </component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectId" id="2NMVEbBFFGg0iHYIhQidghvp0cI" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
@@ -265,7 +268,14 @@
       <option name="project" value="LOCAL" />
       <updated>1684351977176</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="Implemented eight per page plus content including paired products.">
+      <created>1684399435704</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1684399435704</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -295,7 +305,8 @@
     <MESSAGE value="Refactored the size of brand image and centered/product image. All sizes are now customizable from PDFConstants." />
     <MESSAGE value="Refactored multiple sizes. More sizes are now customizable from PDFConstants." />
     <MESSAGE value="Final touches before print." />
-    <option name="LAST_COMMIT_MESSAGE" value="Final touches before print." />
+    <MESSAGE value="Implemented eight per page plus content including paired products." />
+    <option name="LAST_COMMIT_MESSAGE" value="Implemented eight per page plus content including paired products." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -322,7 +333,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java</url>
-          <line>241</line>
+          <line>158</line>
           <option name="timeStamp" value="32" />
         </line-breakpoint>
       </breakpoints>

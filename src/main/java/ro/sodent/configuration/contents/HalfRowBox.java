@@ -42,14 +42,14 @@ public class HalfRowBox extends GenericContentType {
         // Insert the image in the left half of the box and center it
         centeredImage(document, content, product.getImagePath(), x, y, width / 2, height, false, false);
 
-        float nameDescriptionY = y + PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD) * 2;
+        float nameDescriptionY = y + PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA);
 
         // Insert naming and description if the right half of the box and center it
-        leftCenteredDescription(content, Arrays.asList(product.getProductNameLine1(), product.getProductDescLine2()), x, nameDescriptionY, width, height, PdfConstants.FONT_6);
+        leftCenteredDescription(content, Arrays.asList(product.getProductNameLine1(), product.getProductDescLine2()), x, nameDescriptionY, width, height, PdfConstants.FONT_8);
         leftCenteredNaming(content, Arrays.asList(product.getProductDescLine1(), product.getProductNameLine2()), x, nameDescriptionY, width, height);
 
         // Centering the prices can be done by altering x from bottomLeftContent() and width from bottomRightContent()
-        bottomLeftContent(content, product.getStrikeThroughPrice(), x, y, FONT_12);
-        bottomRightContent(content, product.getFullPrice(), x, y, width, FONT_10, SODENT_GREEN);
+        bottomLeftContent(content, product.getStrikeThroughPrice(), x, y, FONT_9);
+        bottomRightContent(content, product.getFullPrice(), x, y, width, FONT_15, SODENT_GREEN);
     }
 }

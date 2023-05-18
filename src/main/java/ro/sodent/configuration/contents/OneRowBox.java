@@ -33,10 +33,10 @@ public class OneRowBox extends GenericContentType {
 
     @Override
     public void generateContentBox(float x, float y, float width, float height) throws IOException {
-        float textWidth = PDFUtils.getTextWidth("   " + product.getDiscountPercentage() + "   ", PAGE_FONT_HELVETICA_BOLD, FONT_12);
+        float textWidth = PDFUtils.getTextWidth("   " + product.getDiscountPercentage() + "   ", PAGE_FONT_HELVETICA_BOLD, FONT_20);
 
         topLeftImageContent(document, content, product.getBrandImagePath(), x, y, height);
-        topRightContent(content, product.getDiscountPercentage(), x + textWidth / 2, y, width / 2, height, FONT_20);
+        topRightContent(content, product.getDiscountPercentage(), x + textWidth / 2, y, width / 2, height, FONT_18);
 
         // Insert the image in the left half of the box and center it
         centeredImage(document, content, product.getImagePath(), x, y, width / 2, height, false, false);
@@ -59,8 +59,20 @@ public class OneRowBox extends GenericContentType {
                 PAGE_FONT_HELVETICA_BOLD,
                 PAGE_FONT_HELVETICA);
 
-        // Centering the prices can be done by altering x from bottomLeftContent() and width from bottomRightContent()
-        bottomLeftContent(content, product.getStrikeThroughPrice(), x, y, FONT_14);
-        bottomRightContent(content, product.getFullPrice(), x - width/2 - PDFUtils.getTextWidth(product.getFullPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_16), y, width, FONT_20, SODENT_GREEN);
+        // STRIKETHROUGH PRICE
+        bottomLeftContent(content, product.getStrikeThroughPrice(), x, y, FONT_12);
+
+        // STRIKETHROUGH LEI
+        float leftSuffix_X = x + PDFUtils.getTextWidth(product.getStrikeThroughPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_12) + TEXT_SPACING_2;
+        bottomLeftContent(content, LEI, leftSuffix_X, y + PDFUtils.textHeight(FONT_12, PAGE_FONT_HELVETICA) / 3, FONT_6);
+
+        // PRICE
+        float fullPriceWidth = PDFUtils.getTextWidth(product.getFullPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_20);
+        float fullPrice_X = x + fullPriceWidth / 2;
+        bottomRightContent(content, product.getFullPrice(), fullPrice_X, y, width / 2, FONT_20, SODENT_GREEN);
+
+        // LEI
+        float rightSuffix_X = fullPrice_X + TEXT_SPACING_2 + TEXT_SPACING_10;
+        bottomRightContent(content, LEI, rightSuffix_X, y + PDFUtils.textHeight(FONT_20, PAGE_FONT_HELVETICA_BOLD) / 3, width / 2, FONT_10, SODENT_GREEN);
     }
 }

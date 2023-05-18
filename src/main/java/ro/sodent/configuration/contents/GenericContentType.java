@@ -33,7 +33,7 @@ public abstract class GenericContentType {
     public void bottomRightContent(PDPageContentStream contentStream, String text, float x, float y, float width, float fontSize, Color color) throws IOException {
         PDFUtils.drawTextAtLocation(contentStream,
                 text,
-                x + width - PDFUtils.getTextWidth(text, PAGE_FONT_HELVETICA_BOLD, FONT_10) - BOX_MAGIN,
+                x + width - PDFUtils.getTextWidth(text, PAGE_FONT_HELVETICA_BOLD, fontSize) - BOX_MAGIN,
                 y + BOX_MAGIN,
                 PAGE_FONT_HELVETICA_BOLD,
                 fontSize,
@@ -187,7 +187,7 @@ public abstract class GenericContentType {
         float innerHeight = 70; // height of the inner rectangle
         float innerY = centerY - (innerHeight / 2);
 
-        centeredNaming(contentStream, descriptionLines, x + width/2, innerY, width/2, FONT_8, PAGE_FONT_HELVETICA_BOLD);
+        centeredNaming(contentStream, descriptionLines, x + width/2, innerY, width/2, FONT_10, PAGE_FONT_HELVETICA);
     }
 
     public void leftCenteredCharacteristics(PDPageContentStream contentStream,
@@ -222,7 +222,7 @@ public abstract class GenericContentType {
         PDFUtils.drawTextAtLocation(contentStream, productName.get(0),
                 x + centerTextContent(productName.get(0), width, font, fontStyle),
                 namingLine1_Y,
-                fontStyle,
+                fontStyleCrahacteristics,
                 font,
                 SODENT_GREEN, false);
 
@@ -230,7 +230,7 @@ public abstract class GenericContentType {
         PDFUtils.drawTextAtLocation(contentStream, productName.get(1),
                 x + centerTextContent(productName.get(1), width, font, fontStyle),
                 namingLine2_Y,
-                fontStyle,
+                fontStyleCrahacteristics,
                 font,
                 SODENT_GREEN, false);
 
@@ -238,7 +238,7 @@ public abstract class GenericContentType {
                 x,
                 characteristicsY,
                 fontStyleCrahacteristics,
-                font,
+                font - 6,
                 Color.BLACK,
                 false);
     }

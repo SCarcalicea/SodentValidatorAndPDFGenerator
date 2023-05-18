@@ -42,8 +42,8 @@ public class ThreeProductsPage {
                     .productNameLine2("Denumire linia numarul 2")
                     .productDescLine1("Descriere linia numarul 1")
                     .productDescLine2("Descriere linia numarul 2")
-                    .strikeThroughPrice("12345 Lei")
-                    .fullPrice("12344 Lei")
+                    .strikeThroughPrice("12345")
+                    .fullPrice("12344")
                     .build();
 
             // Create content stream for page
@@ -57,6 +57,8 @@ public class ThreeProductsPage {
             float distanceFromTop = headerAndFooterHeight + PdfConstants.VERTICAL_BOX_SPACING;
             float boxWidth = page.getMediaBox().getWidth() - (2 * PdfConstants.EDGE_SPACING);
             float boxHeight = (page.getMediaBox().getHeight() - (2 * headerAndFooterHeight + 4 * PdfConstants.VERTICAL_BOX_SPACING) ) / 3;
+
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, oneRowBox,  5000, 5000, boxWidth, boxHeight, SODENT_GREEN, 1);
 
             // Draw first product box
 //            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, document);

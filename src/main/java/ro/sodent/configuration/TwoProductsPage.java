@@ -59,7 +59,6 @@ public class TwoProductsPage {
             float boxWidth = page.getMediaBox().getWidth() - (2 * PdfConstants.EDGE_SPACING);
             float boxHeight = (page.getMediaBox().getHeight() - (2 * headerAndFooterHeight + 3 * PdfConstants.VERTICAL_BOX_SPACING) ) / 2;
 
-            // TODO: Make fix universal (Defect, first box has the a bigger line compared to the other boxes)
             PDFUtils.drawMultipleRectangleWithContent(document, contentStream, typeThreeContent,  5000, 5000, boxWidth, boxHeight, SODENT_GREEN, 1);
 
             // Draw first product box

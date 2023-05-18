@@ -55,23 +55,23 @@ public class TwoThirdRowBox extends GenericContentType {
 
         float offsetY = y + PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD);
         // Generate content for the product name (PRODUCT 1)
-        centeredNaming(content, Arrays.asList(product.getProductNameLine1(), product.getProductNameLine2()), x, offsetY, width / 2, FONT_8, PAGE_FONT_HELVETICA_BOLD); // OK
+        centeredNaming(content, Arrays.asList(product.getProductNameLine1(), product.getProductNameLine2()), x, offsetY, width / 2, FONT_10, PAGE_FONT_HELVETICA); // OK
 
         // Generate content for the product name (PRODUCT 2)
-        centeredNaming(content, Arrays.asList(product.getProductNameLine1(), product.getProductNameLine2()), x + width / 2, offsetY, width / 2, FONT_8, PAGE_FONT_HELVETICA_BOLD); // OK
+        centeredNaming(content, Arrays.asList(product.getProductNameLine1(), product.getProductNameLine2()), x + width / 2, offsetY, width / 2, FONT_10, PAGE_FONT_HELVETICA); // OK
 
         // Generate content for the product description (PRODUCT 1)
-        centeredDescription(content, Arrays.asList(product.getProductDescLine1(), product.getProductDescLine2()), x, offsetY, width / 2, FONT_6); // OK
+        centeredDescription(content, Arrays.asList(product.getProductDescLine1(), product.getProductDescLine2()), x, offsetY, width / 2, FONT_8); // OK
 
         // Generate content for the product description (PRODUCT 2)
-        centeredDescription(content, Arrays.asList(product.getProductDescLine1(), product.getProductDescLine2()), x + width / 2, offsetY, width / 2, FONT_6); // OK
+        centeredDescription(content, Arrays.asList(product.getProductDescLine1(), product.getProductDescLine2()), x + width / 2, offsetY, width / 2, FONT_8); // OK
 
         // Generate content for the bottom line
-        float fullPriceX = x + width / 2 - PDFUtils.getTextWidth(product.getStrikeThroughPrice(), PAGE_FONT_HELVETICA, FONT_10) - TEXT_SPACING_5;
-        bottomLeftContent(content, product.getStrikeThroughPrice(), fullPriceX, y, FONT_10); // OK
+        float fullPriceX = x + width / 2 - PDFUtils.getTextWidth(product.getStrikeThroughPrice(), PAGE_FONT_HELVETICA, FONT_9) - TEXT_SPACING_5;
+        bottomLeftContent(content, product.getStrikeThroughPrice(), fullPriceX, y, FONT_9); // OK
 
-        float discountedPriceX = x - width / 2 + PDFUtils.getTextWidth(product.getFullPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_10) + TEXT_SPACING_10 + TEXT_SPACING_5;
-        bottomRightContent(content, product.getFullPrice(), discountedPriceX, y, width, FONT_10, SODENT_GREEN); // OK
+        float discountedPriceX = x - width / 2 + PDFUtils.getTextWidth(product.getFullPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_15) + TEXT_SPACING_10 + TEXT_SPACING_5;
+        bottomRightContent(content, product.getFullPrice(), discountedPriceX, y, width, FONT_15, SODENT_GREEN); // OK
 
     }
 }

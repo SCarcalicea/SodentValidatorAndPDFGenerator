@@ -44,14 +44,14 @@ public class OneThirdRowBox extends GenericContentType {
 
         float offsetY = y + PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD);
         // Generate content for the product name
-        centeredNaming(content, Arrays.asList(product.getProductNameLine1(), product.getProductNameLine2()), x, offsetY, width, FONT_8, PAGE_FONT_HELVETICA_BOLD); // OK
+        centeredNaming(content, Arrays.asList(product.getProductNameLine1(), product.getProductNameLine2()), x, offsetY, width, FONT_10, PAGE_FONT_HELVETICA); // OK
 
         // Generate content for the product description
-        centeredDescription(content, Arrays.asList(product.getProductDescLine1(), product.getProductDescLine2()), x, offsetY, width, FONT_6); // OK
+        centeredDescription(content, Arrays.asList(product.getProductDescLine1(), product.getProductDescLine2()), x, offsetY, width, FONT_8); // OK
 
         // Generate content for the bottom line
-        bottomLeftContent(content, product.getStrikeThroughPrice(), x, y, FONT_10); // OK
-        bottomRightContent(content, product.getFullPrice(), x, y, width, FONT_10, SODENT_GREEN); // OK
+        bottomLeftContent(content, product.getStrikeThroughPrice(), x, y, FONT_9); // OK
+        bottomRightContent(content, product.getFullPrice(), x, y, width, FONT_15, SODENT_GREEN); // OK
 
     }
 }

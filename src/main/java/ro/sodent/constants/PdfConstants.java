@@ -10,6 +10,7 @@ public class PdfConstants {
     public static final float BLEED_SIZE = 2;
 
     // SODENT PARTICULAR CONSTANTS
+    public static final String LEI = "lei";
     public static final String SODENT = "sodent";
     public static final String LOGO_PATH = "logo_alb.png";
     public static final Color SODENT_BLUE = new Color(84, 182, 217);
@@ -42,6 +43,7 @@ public class PdfConstants {
     public static final int EDGE_SPACING = 30; // 1 cm
     public static final int TEXT_SPACING_10 = 10;
     public static final int TEXT_SPACING_5 = 5;
+    public static final int TEXT_SPACING_2 = 2;
 
     // TEXT PROPERTIES
     public static final float STRIKETHROUGH_WIDTH = 0.3f;
@@ -51,9 +53,11 @@ public class PdfConstants {
     // FONT SIZE PROPERTIES
     public static final float FONT_6 = 6f;
     public static final float FONT_8 = 8f;
+    public static final float FONT_9 = 9f;
     public static final float FONT_10 = 10f;
     public static final float FONT_12 = 12f;
     public static final float FONT_14 = 14f;
+    public static final float FONT_15 = 15f;
     public static final float FONT_16 = 16f;
     public static final float FONT_18 = 18f;
     public static final float FONT_20 = 20f;

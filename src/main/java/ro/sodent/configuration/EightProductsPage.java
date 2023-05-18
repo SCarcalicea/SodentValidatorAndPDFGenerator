@@ -60,6 +60,8 @@ public class EightProductsPage {
             float boxWidth = page.getMediaBox().getWidth() - EDGE_SPACING * 2;
             float boxHeight = (page.getMediaBox().getHeight() - (2 * headerAndFooterHeight + 5 * HORIZONTAL_BOX_SPACING) ) / 4;
 
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, oneThirdRowBox,  5000, 5000, boxWidth, boxHeight, SODENT_GREEN, 1);
+
             // Draw first product box
 //            PDFUtils.drawRectangleAtPosition(contentStream, distanceFromLeft, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, document);
             PDFUtils.drawTwoUnevenBoxes(document, contentStream, oneThirdRowBox, twoThirdRowBox, EDGE_SPACING, distanceFromTop, boxWidth, boxHeight, SODENT_GREEN, 3, false);
