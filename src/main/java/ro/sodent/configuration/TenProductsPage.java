@@ -54,9 +54,9 @@ public class TenProductsPage {
             HalfRowBox halfRowBox = new HalfRowBox(document, contentStream, product);
 
             // Boxes coordinates
-            float distanceFromTop = PdfConstants.IMAGE_HEIGHT + PdfConstants.VERTICAL_BOX_SPACING;
+            float distanceFromTop = PdfConstants.LOGO_HEIGHT + PdfConstants.VERTICAL_BOX_SPACING;
             float boxWidth = page.getMediaBox().getWidth() - (2 * PdfConstants.EDGE_SPACING);
-            float boxHeight = (page.getMediaBox().getHeight() - (2 * PdfConstants.IMAGE_HEIGHT + 5 * PdfConstants.VERTICAL_BOX_SPACING) ) / 4;
+            float boxHeight = (page.getMediaBox().getHeight() - (2 * PdfConstants.LOGO_HEIGHT + 5 * PdfConstants.VERTICAL_BOX_SPACING) ) / 4;
 
             // Draw first product box
 //            PDFUtils.drawMultipleRectangleStartingAtPosition(contentStream, PdfConstants.EDGE_SPACING, distanceFromTop, boxWidth, boxHeight, Color.LIGHT_GRAY, 3, document);
@@ -80,10 +80,10 @@ public class TenProductsPage {
             PDFUtils.drawMultipleRectangleWithContent(document, contentStream, oneThirdRowBox, PdfConstants.EDGE_SPACING, distanceFromTopFourth, boxWidth, boxHeight, SODENT_GREEN, 3);
 
             // Draw header
-            PDFUtils.drawHeader(document, contentStream, page, PdfConstants.IMAGE_HEIGHT);
+            PDFUtils.drawHeader(document, contentStream, page, PdfConstants.LOGO_HEIGHT);
 
             // Draw footer
-            PDFUtils.drawFooter(document, contentStream, PdfConstants.IMAGE_HEIGHT, String.valueOf(i + 1));
+            PDFUtils.drawFooter(document, contentStream, PdfConstants.LOGO_HEIGHT, String.valueOf(i + 1));
 
             contentStream.close();
         }

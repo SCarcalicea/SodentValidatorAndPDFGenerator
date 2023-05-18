@@ -10,7 +10,6 @@ import ro.sodent.constants.PdfConstants;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
 
-import java.awt.*;
 import java.io.IOException;
 
 import static ro.sodent.constants.PdfConstants.BLEED_SIZE;
@@ -53,13 +52,14 @@ public class TwoProductsPage {
             GenericContentType typeThreeContent = new OneRowBox(document, contentStream, product);
 
             // Header and Footer information
-            float headerAndFooterHeight = PdfConstants.IMAGE_HEIGHT;
+            float headerAndFooterHeight = PdfConstants.LOGO_HEIGHT;
 
             // Boxes coordinates
             float distanceFromTop = headerAndFooterHeight + PdfConstants.VERTICAL_BOX_SPACING;
             float boxWidth = page.getMediaBox().getWidth() - (2 * PdfConstants.EDGE_SPACING);
             float boxHeight = (page.getMediaBox().getHeight() - (2 * headerAndFooterHeight + 3 * PdfConstants.VERTICAL_BOX_SPACING) ) / 2;
 
+            // TODO: Make fix universal (Defect, first box has the a bigger line compared to the other boxes)
             PDFUtils.drawMultipleRectangleWithContent(document, contentStream, typeThreeContent,  5000, 5000, boxWidth, boxHeight, SODENT_GREEN, 1);
 
             // Draw first product box

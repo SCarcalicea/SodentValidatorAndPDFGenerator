@@ -5,7 +5,6 @@ import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
 
-import java.awt.*;
 import java.io.IOException;
 import java.util.Arrays;
 
@@ -40,7 +39,7 @@ public class OneRowBox extends GenericContentType {
         topRightContent(content, product.getDiscountPercentage(), x + textWidth / 2, y, width / 2, height, FONT_20);
 
         // Insert the image in the left half of the box and center it
-        centeredImage(document, content, product.getImagePath(), x, y, width / 2, height, false);
+        centeredImage(document, content, product.getImagePath(), x, y, width / 2, height, false, false);
 
         float caracteristicsY = y;
         float scalingFactor = getScalingFactor(document, height);

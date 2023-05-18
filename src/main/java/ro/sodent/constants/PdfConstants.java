@@ -17,20 +17,23 @@ public class PdfConstants {
 
     // BRAND IMAGE CONSTANTS
     // Image sizes based on brand image of 449 x 160
-    public static final float IMAGE_HEIGHT_SMALL = 24f;
-    public static final float IMAGE_WIDTH_SMALL = 67f;
-    public static final float IMAGE_HEIGHT_MEDIUM = 32f;
-    public static final float IMAGE_WIDTH_MEDIUM = 89f;
-    public static final float IMAGE_HEIGHT_BIG = 48f;
-    public static final float IMAGE_WIDTH_BIG = 134.7f;
+    public static final float BRAND_HEIGHT_SMALL = 24f;
+    public static final float BRAND_WIDTH_SMALL = 67f;
+    public static final float BRAND_HEIGHT_MEDIUM = 32f;
+    public static final float BRAND_WIDTH_MEDIUM = 89f;
+    public static final float BRAND_HEIGHT_BIG = 48f;
+    public static final float BRAND_WIDTH_BIG = 134.7f;
 
     // PRODUCT IMAGE CONSTANTS
     // Image sizes based on product image of 550 x 550
     public static final float CENTERED_IMAGE_SMALL = 95;
     public static final float CENTERED_IMAGE_MEDIUM = 140;
     public static final float CENTERED_IMAGE_BIG = 200;
-    public static final int IMAGE_WIDTH = 30;  // LOGO SIZE
-    public static final int IMAGE_HEIGHT = 30; // LOGO SIZE
+    public static final int LOGO_WIDTH = 30;  // LOGO SIZE
+    public static final int LOGO_HEIGHT = 30; // LOGO SIZE
+
+    public static final int PLUS_WIDTH = 15;  // PLUS SIGN IMAGE
+    public static final int PLUS_HEIGHT = 30; // PLUS SIGN IMAGE
 
     // SPACING CONSTANTS
     public static final int VERTICAL_BOX_SPACING = 18;

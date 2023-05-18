@@ -5,7 +5,6 @@ import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
 
-import java.awt.*;
 import java.io.IOException;
 import java.util.Arrays;
 
@@ -41,7 +40,7 @@ public class OneThirdRowBox extends GenericContentType {
         topLeftImageContent(document, content, product.getBrandImagePath(), x, y, height); // OK
 
         // Generate content for the image (70 x 70)
-        centeredImage(document, content, product.getImagePath(), x, y, width, height, true); // OK
+        centeredImage(document, content, product.getImagePath(), x, y, width, height, true, false); // OK
 
         float offsetY = y + PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD);
         // Generate content for the product name

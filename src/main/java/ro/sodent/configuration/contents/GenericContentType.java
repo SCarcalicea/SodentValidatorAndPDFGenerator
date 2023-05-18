@@ -44,14 +44,14 @@ public abstract class GenericContentType {
     public void topLeftImageContent(PDDocument document, PDPageContentStream contentStream, String imagePath, float x, float y, float height) throws IOException {
 
         float scalingFactor = getScalingFactor(document, height);
-        float imageHeight = IMAGE_HEIGHT_SMALL;
-        float imageWidth = IMAGE_WIDTH_SMALL;
+        float imageHeight = BRAND_HEIGHT_SMALL;
+        float imageWidth = BRAND_WIDTH_SMALL;
         if (scalingFactor < 3) {
-            imageHeight = IMAGE_HEIGHT_BIG;
-            imageWidth = IMAGE_WIDTH_BIG;
+            imageHeight = BRAND_HEIGHT_BIG;
+            imageWidth = BRAND_WIDTH_BIG;
         } else if (scalingFactor < 4) {
-            imageHeight = IMAGE_HEIGHT_MEDIUM;
-            imageWidth = IMAGE_WIDTH_MEDIUM;
+            imageHeight = BRAND_HEIGHT_MEDIUM;
+            imageWidth = BRAND_WIDTH_MEDIUM;
         }
 
         PDFUtils.insertTransparentPngCustomSize(
@@ -135,7 +135,7 @@ public abstract class GenericContentType {
                 SODENT_GREEN, false);
     }
 
-    public void centeredImage (PDDocument document, PDPageContentStream contentStream, String imagePath, float x, float y, float width, float height, boolean textUnderTheImage) throws IOException {
+    public void centeredImage (PDDocument document, PDPageContentStream contentStream, String imagePath, float x, float y, float width, float height, boolean textUnderTheImage, boolean isPlusImage) throws IOException {
 
         float centerX = x + (width / 2); // x-coordinate of the center of the outer rectangle
         float centerY = y + (height / 2); // y-coordinate of the center of the outer rectangle
@@ -149,6 +149,11 @@ public abstract class GenericContentType {
         } else if (scalingFactor < 4) {
             innerHeight = CENTERED_IMAGE_MEDIUM;
             innerWidth = CENTERED_IMAGE_MEDIUM;
+        }
+
+        if (isPlusImage) {
+            innerHeight = LOGO_HEIGHT;
+            innerWidth = LOGO_WIDTH;
         }
 
         float innerX = centerX - (innerWidth / 2); // x-coordinate of the top-left corner of the inner rectangle

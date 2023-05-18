@@ -6,7 +6,6 @@ import ro.sodent.constants.PdfConstants;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
 
-import java.awt.*;
 import java.io.IOException;
 import java.util.Arrays;
 
@@ -41,7 +40,7 @@ public class HalfRowBox extends GenericContentType {
         topRightContent(content, product.getDiscountPercentage(), x, y, width, height, FONT_12);
 
         // Insert the image in the left half of the box and center it
-        centeredImage(document, content, product.getImagePath(), x, y, width / 2, height, false);
+        centeredImage(document, content, product.getImagePath(), x, y, width / 2, height, false, false);
 
         float nameDescriptionY = y + PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD) * 2;
 

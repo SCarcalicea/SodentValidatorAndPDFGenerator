@@ -9,7 +9,6 @@ import ro.sodent.constants.PdfConstants;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
 
-import java.awt.*;
 import java.io.IOException;
 
 import static ro.sodent.constants.PdfConstants.BLEED_SIZE;
@@ -52,7 +51,7 @@ public class ThreeProductsPage {
             OneRowBox oneRowBox = new OneRowBox(document, contentStream, product);
 
             // Header and Footer information
-            float headerAndFooterHeight = PdfConstants.IMAGE_HEIGHT;
+            float headerAndFooterHeight = PdfConstants.LOGO_HEIGHT;
 
             // Boxes coordinates
             float distanceFromTop = headerAndFooterHeight + PdfConstants.VERTICAL_BOX_SPACING;

@@ -13,9 +13,7 @@ import ro.sodent.configuration.contents.GenericContentType;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
-import java.awt.color.ColorSpace;
 import java.awt.image.BufferedImage;
-import java.awt.image.ColorConvertOp;
 import java.io.File;
 import java.io.IOException;
 
@@ -71,7 +69,7 @@ public class PDFUtils {
     }
 
     private static void insertTransparentPng(PDDocument document, PDPageContentStream contentStream, String imageFilePath, float x, float y) throws IOException {
-        insertTransparentPngCustomSize(document, contentStream, imageFilePath, x, y, IMAGE_WIDTH, IMAGE_HEIGHT);
+        insertTransparentPngCustomSize(document, contentStream, imageFilePath, x, y, LOGO_WIDTH, LOGO_HEIGHT);
     }
 
     public static void insertTransparentPngCustomSize(PDDocument document, PDPageContentStream contentStream, String imageFilePath, float x, float y, float width, float height) throws IOException {
@@ -181,7 +179,9 @@ public class PDFUtils {
         contentStream.addRect(x, y, width, height);
         contentStream.stroke();
 
-        contentType.generateContentBox(x, y, width, height);
+        if (contentType != null) {
+            contentType.generateContentBox(x, y, width, height);
+        }
     }
 
     public static void drawMultipleRectangleStartingAtPosition(PDPageContentStream contentStream, float x, float y, float width, float height, Color color, int rectangles, PDDocument document) throws IOException {
@@ -210,6 +210,41 @@ public class PDFUtils {
         }
     }
 
+    public static void drawTwoUnevenBoxes(PDDocument document,
+                                          PDPageContentStream contentStream,
+                                          GenericContentType secondBoxContent,
+                                          GenericContentType firstBoxContent,
+                                          float x,
+                                          float y,
+                                          float width,
+                                          float height,
+                                          Color color,
+                                          int rectangles,
+                                          boolean firstBoxIsBigger) throws IOException {
+
+
+        float stepX = x;
+        float singleWidth = (width - (HORIZONTAL_BOX_SPACING * (rectangles - 2))) / rectangles ;
+        float firstRectangleWidth = singleWidth*2;
+
+        if (!firstBoxIsBigger) {
+            // Flip box order
+            float tempwidth = firstRectangleWidth;
+            firstRectangleWidth = singleWidth;
+            singleWidth = tempwidth;
+
+            // Flip content order
+            GenericContentType tempContentType = secondBoxContent;
+            secondBoxContent = firstBoxContent;
+            firstBoxContent = tempContentType;
+        }
+
+        drawRectangleWithContent(document, contentStream, firstBoxContent, stepX, y, firstRectangleWidth, height, color);
+
+        stepX = stepX + firstRectangleWidth + HORIZONTAL_BOX_SPACING;
+        drawRectangleWithContent(document, contentStream, secondBoxContent, stepX, y, singleWidth, height, color);
+    }
+
     public static void drawHeader(PDDocument document, PDPageContentStream contentStream, PDPage page, float headerHeight) throws IOException {
         String comandaOnlinePe = "comanda online pe ";
         String wwwSodentro = " www.sodent.ro";
@@ -233,7 +268,7 @@ public class PDFUtils {
         );
 
         // Text part of the LOGO
-        float logo_X = EDGE_SPACING + IMAGE_WIDTH + TEXT_SPACING_5;
+        float logo_X = EDGE_SPACING + LOGO_WIDTH + TEXT_SPACING_5;
         float logo_Y = pageSize.getHeight() - (headerHeight - textHeight(FONT_18, PAGE_FONT_HELVETICA) / 2);
         drawTextAtLocation(contentStream, SODENT, logo_X, logo_Y, ADVENT_PRO, FONT_18, Color.WHITE, false);
 
@@ -274,7 +309,7 @@ public class PDFUtils {
         float sodent_Y = (footerHeight - (textHeight(FONT_18, PAGE_FONT_HELVETICA) / 2) ) / 2;
         drawTextAtLocation(contentStream, SODENT, sodent_X, sodent_Y, ADVENT_PRO, FONT_18, Color.WHITE, false);
 
-        float imageX = sodent_X - IMAGE_WIDTH - TEXT_SPACING_5;
+        float imageX = sodent_X - LOGO_WIDTH - TEXT_SPACING_5;
         PDFUtils.insertTransparentPng(
                 document,
                 contentStream,
