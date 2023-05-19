@@ -51,7 +51,7 @@ public class ThreeProductsPage {
             OneRowBox oneRowBox = new OneRowBox(document, contentStream, product);
 
             // Header and Footer information
-            float headerAndFooterHeight = PdfConstants.LOGO_HEIGHT;
+            float headerAndFooterHeight = PdfConstants.HEADER_FOOTER_HEIGHT;
 
             // Boxes coordinates
             float distanceFromTop = headerAndFooterHeight + PdfConstants.VERTICAL_BOX_SPACING;

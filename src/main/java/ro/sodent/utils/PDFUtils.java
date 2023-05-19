@@ -69,7 +69,7 @@ public class PDFUtils {
     }
 
     private static void insertTransparentPng(PDDocument document, PDPageContentStream contentStream, String imageFilePath, float x, float y) throws IOException {
-        insertTransparentPngCustomSize(document, contentStream, imageFilePath, x, y, LOGO_WIDTH, LOGO_HEIGHT);
+        insertTransparentPngCustomSize(document, contentStream, imageFilePath, x, y + TOOTH_COMPENSATION_Y, TOOTH_WIDTH, TOOTH_HEIGHT);
     }
 
     public static void insertTransparentPngCustomSize(PDDocument document, PDPageContentStream contentStream, String imageFilePath, float x, float y, float width, float height) throws IOException {

@@ -82,10 +82,10 @@ public class TenProductsPage {
             PDFUtils.drawMultipleRectangleWithContent(document, contentStream, oneThirdRowBox, PdfConstants.EDGE_SPACING, distanceFromTopFourth, boxWidth, boxHeight, SODENT_GREEN, 3);
 
             // Draw header
-            PDFUtils.drawHeader(document, contentStream, page, PdfConstants.LOGO_HEIGHT);
+            PDFUtils.drawHeader(document, contentStream, page, PdfConstants.HEADER_FOOTER_HEIGHT);
 
             // Draw footer
-            PDFUtils.drawFooter(document, contentStream, PdfConstants.LOGO_HEIGHT, String.valueOf(i + 1));
+            PDFUtils.drawFooter(document, contentStream, PdfConstants.HEADER_FOOTER_HEIGHT, String.valueOf(i + 1));
 
             contentStream.close();
         }

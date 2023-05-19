@@ -53,7 +53,7 @@ public class EightProductsPage {
             TwoThirdRowBox twoThirdRowBox = new TwoThirdRowBox(document, contentStream, product);
 
             // Header and Footer information
-            float headerAndFooterHeight = LOGO_HEIGHT;
+            float headerAndFooterHeight = HEADER_FOOTER_HEIGHT;
 
             // Boxes coordinates
             float distanceFromTop = headerAndFooterHeight + HORIZONTAL_BOX_SPACING;
