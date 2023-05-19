@@ -40,7 +40,7 @@ public class TwoThirdRowBox extends GenericContentType {
     public void generateContentBox(float x, float y, float width, float height) throws IOException {
 
         // Generate content for the top line
-        topRightContent(content, product.getDiscountPercentage(), x, y, width, height, FONT_12); // OK
+        topRightContent(content, product.getDiscountPercentage(), x, y, width, height, FONT_12, BOX_MAGIN); // OK
         topLeftImageContent(document, content, product.getBrandImagePath(), x + width / 2 - BRAND_HEIGHT_SMALL, y, height); // OK
         topLeftImageContent(document, content, product.getBrandImagePath(), x, y, height); // OK
 
@@ -66,12 +66,19 @@ public class TwoThirdRowBox extends GenericContentType {
         // Generate content for the product description (PRODUCT 2)
         centeredDescription(content, Arrays.asList(product.getProductDescLine1(), product.getProductDescLine2()), x + width / 2, offsetY, width / 2, FONT_8); // OK
 
-        // Generate content for the bottom line
-        float fullPriceX = x + width / 2 - PDFUtils.getTextWidth(product.getStrikeThroughPrice(), PAGE_FONT_HELVETICA, FONT_9) - TEXT_SPACING_5;
+        // STRIKETHROUGH PRICE
+        float fullPriceX = x + width / 2 - PDFUtils.getTextWidth(product.getStrikeThroughPrice(), PAGE_FONT_HELVETICA, FONT_9) - TEXT_SPACING_5 - TEXT_SPACING_10 * 2;
         bottomLeftContent(content, product.getStrikeThroughPrice(), fullPriceX, y, FONT_9); // OK
 
-        float discountedPriceX = x - width / 2 + PDFUtils.getTextWidth(product.getFullPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_15) + TEXT_SPACING_10 + TEXT_SPACING_5;
+        // STRIKETHROUGH LEI
+        float leftSuffix_X = fullPriceX + PDFUtils.getTextWidth(product.getStrikeThroughPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_9) + TEXT_SPACING_2;
+        bottomLeftContent(content, LEI, leftSuffix_X, y + PDFUtils.textHeight(FONT_9, PAGE_FONT_HELVETICA) / 3, FONT_4);
+
+        // PRICE
+        float discountedPriceX = x - width / 2 + PDFUtils.getTextWidth(product.getFullPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_15) + TEXT_SPACING_5;
         bottomRightContent(content, product.getFullPrice(), discountedPriceX, y, width, FONT_15, SODENT_GREEN); // OK
 
+        // LEI
+        bottomRightContent(content, LEI, discountedPriceX + TEXT_SPACING_10, y + PDFUtils.textHeight(FONT_15, PAGE_FONT_HELVETICA_BOLD) / 3, width, FONT_8, SODENT_GREEN);
     }
 }

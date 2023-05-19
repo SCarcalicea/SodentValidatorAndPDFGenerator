@@ -37,7 +37,7 @@ public class HalfRowBox extends GenericContentType {
     @Override
     public void generateContentBox(float x, float y, float width, float height) throws IOException {
         topLeftImageContent(document, content, product.getBrandImagePath(), x, y, height);
-        topRightContent(content, product.getDiscountPercentage(), x, y, width, height, FONT_12);
+        topRightContent(content, product.getDiscountPercentage(), x, y, width, height, FONT_12, BOX_MAGIN);
 
         // Insert the image in the left half of the box and center it
         centeredImage(document, content, product.getImagePath(), x, y, width / 2, height, false, false);
@@ -48,8 +48,16 @@ public class HalfRowBox extends GenericContentType {
         leftCenteredDescription(content, Arrays.asList(product.getProductNameLine1(), product.getProductDescLine2()), x, nameDescriptionY, width, height, PdfConstants.FONT_8);
         leftCenteredNaming(content, Arrays.asList(product.getProductDescLine1(), product.getProductNameLine2()), x, nameDescriptionY, width, height);
 
-        // Centering the prices can be done by altering x from bottomLeftContent() and width from bottomRightContent()
-        bottomLeftContent(content, product.getStrikeThroughPrice(), x, y, FONT_9);
-        bottomRightContent(content, product.getFullPrice(), x, y, width, FONT_15, SODENT_GREEN);
+        // STRIKETHROUGH PRICE
+        bottomLeftContent(content, product.getStrikeThroughPrice(), x + width / 8, y, FONT_9);
+
+        // STRIKETHROUGH LEI
+        float leftSuffix_X = x + width / 8 + PDFUtils.getTextWidth(product.getStrikeThroughPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_4) + TEXT_SPACING_10 + TEXT_SPACING_5 + TEXT_SPACING_2;
+        bottomLeftContent(content, LEI, leftSuffix_X, y + PDFUtils.textHeight(FONT_9, PAGE_FONT_HELVETICA) / 3, FONT_4);
+
+        // PRICE
+        bottomRightContent(content, product.getFullPrice(), x - width / 8, y, width, FONT_15, SODENT_GREEN);
+        // LEI
+        bottomRightContent(content, LEI, x - width / 8 + TEXT_SPACING_10, y + PDFUtils.textHeight(FONT_15, PAGE_FONT_HELVETICA_BOLD) / 3, width, FONT_8, SODENT_GREEN);
     }
 }

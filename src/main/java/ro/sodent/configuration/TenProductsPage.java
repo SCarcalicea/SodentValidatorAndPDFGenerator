@@ -41,13 +41,13 @@ public class TenProductsPage {
             PdfProduct product = PdfProduct.builder()
                     .brandImagePath("brandImage.png")
                     .discountPercentage("-20%")
-                    .imagePath("produs.png")
+                    .imagePath("patrate_mici_2.jpg")
                     .productNameLine1("Denumire linia numarul 1")
                     .productNameLine2("Denumire linia numarul 2")
                     .productDescLine1("Descriere linia numarul 1")
                     .productDescLine2("Descriere linia numarul 2")
-                    .strikeThroughPrice("12345 Lei")
-                    .fullPrice("12344 Lei")
+                    .strikeThroughPrice("12345")
+                    .fullPrice("12344")
                     .build();
 
             OneThirdRowBox oneThirdRowBox = new OneThirdRowBox(document, contentStream, product);

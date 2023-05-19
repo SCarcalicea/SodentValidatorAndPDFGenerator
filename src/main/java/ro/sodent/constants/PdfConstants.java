@@ -10,6 +10,7 @@ public class PdfConstants {
     public static final float BLEED_SIZE = 2;
 
     // SODENT PARTICULAR CONSTANTS
+    public static final String MAI_MULTE_DETALII = "Pentru mai multe detalii, accesati website.";
     public static final String LEI = "lei";
     public static final String SODENT = "sodent";
     public static final String LOGO_PATH = "logo_alb.png";
@@ -57,6 +58,7 @@ public class PdfConstants {
     public static final PDType1Font PAGE_FONT_HELVETICA = PDType1Font.HELVETICA_OBLIQUE;
 
     // FONT SIZE PROPERTIES
+    public static final float FONT_4 = 4f;
     public static final float FONT_6 = 6f;
     public static final float FONT_8 = 8f;
     public static final float FONT_9 = 9f;
@@ -67,4 +69,6 @@ public class PdfConstants {
     public static final float FONT_16 = 16f;
     public static final float FONT_18 = 18f;
     public static final float FONT_20 = 20f;
+    public static final float FONT_22 = 22f;
+    public static final float FONT_24 = 24f;
 }

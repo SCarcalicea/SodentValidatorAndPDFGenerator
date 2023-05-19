@@ -37,7 +37,7 @@ public class ThreeProductsPage {
             PdfProduct product = PdfProduct.builder()
                     .brandImagePath("brandImage.png")
                     .discountPercentage("-20%")
-                    .imagePath("produs.png")
+                    .imagePath("2_3_pe_pagina.jpg")
                     .productNameLine1("Denumire linia numarul 1")
                     .productNameLine2("Denumire linia numarul 2")
                     .productDescLine1("Descriere linia numarul 1")

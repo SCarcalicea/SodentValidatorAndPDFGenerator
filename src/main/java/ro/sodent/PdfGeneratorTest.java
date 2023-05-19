@@ -18,9 +18,9 @@ public class PdfGeneratorTest {
 
 //        TwoProductsPage.generatePdf();
 //        ThreeProductsPage.generatePdf();
-        EightProductsPage.generatePdf();
+//        EightProductsPage.generatePdf();
 //        TenProductsPage.generatePdf();
-//        TwelveProductsPage.generatePdf();
+        TwelveProductsPage.generatePdf();
 
 
 //        Document document = new Document(PageSize.A4);

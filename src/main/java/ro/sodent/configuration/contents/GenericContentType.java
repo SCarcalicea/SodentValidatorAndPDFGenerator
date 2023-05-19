@@ -64,7 +64,7 @@ public abstract class GenericContentType {
                 imageHeight);
     }
 
-    public void topRightContent(PDPageContentStream contentStream, String text, float x, float y, float width, float height, float fontSize) throws IOException {
+    public void topRightContent(PDPageContentStream contentStream, String text, float x, float y, float width, float height, float fontSize, float centeringY) throws IOException {
 
         String spacedText = "   " + text + "   ";
         float textWidth = PDFUtils.getTextWidth(spacedText, PAGE_FONT_HELVETICA_BOLD, fontSize);
@@ -72,7 +72,7 @@ public abstract class GenericContentType {
 
         float rectX = x + width - textWidth - BOX_MAGIN;
         float rectY = y + height - textHeight - BOX_MAGIN;
-        contentStream.setNonStrokingColor(SODENT_GREEN);
+        contentStream.setNonStrokingColor(SODENT_BLUE);
         contentStream.addRect(
                 rectX,
                 rectY,
@@ -85,7 +85,7 @@ public abstract class GenericContentType {
                 contentStream,
                 spacedText,
                 rectX,
-                rectY + BOX_MAGIN,
+                rectY + centeringY,
                 PAGE_FONT_HELVETICA_BOLD,
                 fontSize,
                 Color.WHITE, false);
@@ -202,31 +202,20 @@ public abstract class GenericContentType {
                                             PDType1Font fontStyleCrahacteristics) throws IOException {
 
         // TODO: validate productName and characteristicsLines
-        float topComponentHeight = PDFUtils.textHeight(FONT_20, PAGE_FONT_HELVETICA_BOLD);
-        float centerY = y + topComponentHeight; // y-coordinate of the center of the outer rectangle
+        float topComponentHeight = PDFUtils.textHeight(FONT_24, PAGE_FONT_HELVETICA_BOLD);
+        float startingY = y + height - topComponentHeight - HORIZONTAL_BOX_SPACING;  // Position of Y under the discount and going down from there
+        float contentHeight = 0 + topComponentHeight + HORIZONTAL_BOX_SPACING;
+
         float stepY = PDFUtils.textHeight(font, fontStyle);
-
-        float characteristicsY = centerY + stepY;
-        for (String characteristics : characteristicsLines) {
-            PDFUtils.drawTextAtLocation(contentStream, " - " + characteristics,
-                    x,
-                    characteristicsY,
-                    fontStyleCrahacteristics,
-                    font - 7,
-                    Color.BLACK, false);
-            characteristicsY += stepY;
-        }
-
-
-        float namingLine1_Y = characteristicsY + stepY * 2;
         PDFUtils.drawTextAtLocation(contentStream, productName.get(0),
                 x + centerTextContent(productName.get(0), width, font, fontStyle),
-                namingLine1_Y,
+                startingY,
                 fontStyleCrahacteristics,
                 font,
                 SODENT_GREEN, false);
 
-        float namingLine2_Y = namingLine1_Y + stepY;
+        float namingLine2_Y = startingY - stepY;
+        contentHeight += stepY;
         PDFUtils.drawTextAtLocation(contentStream, productName.get(1),
                 x + centerTextContent(productName.get(1), width, font, fontStyle),
                 namingLine2_Y,
@@ -234,6 +223,8 @@ public abstract class GenericContentType {
                 font,
                 SODENT_GREEN, false);
 
+        float characteristicsY = namingLine2_Y - stepY * 2;
+        contentHeight += stepY * 2;
         PDFUtils.drawTextAtLocation(contentStream, "Caracteristici:",
                 x,
                 characteristicsY,
@@ -241,6 +232,47 @@ public abstract class GenericContentType {
                 font - 6,
                 Color.BLACK,
                 false);
+
+        characteristicsY -= stepY;
+        contentHeight += stepY;
+
+        for (String characteristics : characteristicsLines) {
+            PDFUtils.drawTextAtLocation(contentStream, " - " + characteristics,
+                    x,
+                    characteristicsY,
+                    fontStyleCrahacteristics,
+                    font - 7,
+                    Color.BLACK, false);
+            characteristicsY -= stepY;
+            contentHeight += stepY;
+        }
+
+        int rowsLeft = (int) ((height - contentHeight) / stepY);
+        int processedCharacteristics = 0;
+        for (String characteristics : characteristicsLines) {
+            if (rowsLeft > 0) {
+                if (rowsLeft == 1 && characteristicsLines.size() > processedCharacteristics) {
+                    PDFUtils.drawTextAtLocation(contentStream, MAI_MULTE_DETALII,
+                            x,
+                            characteristicsY,
+                            fontStyleCrahacteristics,
+                            font - 7,
+                            Color.BLACK, false);
+                    break;
+                }
+
+                PDFUtils.drawTextAtLocation(contentStream, " - " + characteristics,
+                        x,
+                        characteristicsY,
+                        fontStyleCrahacteristics,
+                        font - 7,
+                        Color.BLACK, false);
+                characteristicsY -= stepY;
+                contentHeight += stepY;
+                rowsLeft--;
+                processedCharacteristics++;
+            }
+        }
     }
 
     private static float centerTextContent(String textToBeCentered, float width, float font, PDType1Font fontStyle) throws IOException {

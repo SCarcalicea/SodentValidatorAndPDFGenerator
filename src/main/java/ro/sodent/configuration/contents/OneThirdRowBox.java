@@ -36,7 +36,7 @@ public class OneThirdRowBox extends GenericContentType {
     public void generateContentBox(float x, float y, float width, float height) throws IOException {
 
         // Generate content for the top line
-        topRightContent(content, product.getDiscountPercentage(), x, y, width, height, FONT_12); // OK
+        topRightContent(content, product.getDiscountPercentage(), x, y, width, height, FONT_12, BOX_MAGIN); // OK
         topLeftImageContent(document, content, product.getBrandImagePath(), x, y, height); // OK
 
         // Generate content for the image (70 x 70)
@@ -49,9 +49,18 @@ public class OneThirdRowBox extends GenericContentType {
         // Generate content for the product description
         centeredDescription(content, Arrays.asList(product.getProductDescLine1(), product.getProductDescLine2()), x, offsetY, width, FONT_8); // OK
 
-        // Generate content for the bottom line
+        // STRIKETHROUGH PRICE
         bottomLeftContent(content, product.getStrikeThroughPrice(), x, y, FONT_9); // OK
-        bottomRightContent(content, product.getFullPrice(), x, y, width, FONT_15, SODENT_GREEN); // OK
+
+        // STRIKETHROUGH LEI
+        float leftSuffix_X = x + PDFUtils.getTextWidth(product.getStrikeThroughPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_9) + TEXT_SPACING_2;
+        bottomLeftContent(content, LEI, leftSuffix_X, y + PDFUtils.textHeight(FONT_9, PAGE_FONT_HELVETICA) / 3, FONT_4);
+
+        // PRICE
+        bottomRightContent(content, product.getFullPrice(), x - TEXT_SPACING_10, y, width, FONT_15, SODENT_GREEN); // OK
+
+        // LEI
+        bottomRightContent(content, LEI, x, y + PDFUtils.textHeight(FONT_15, PAGE_FONT_HELVETICA_BOLD) / 3, width, FONT_8, SODENT_GREEN);
 
     }
 }
