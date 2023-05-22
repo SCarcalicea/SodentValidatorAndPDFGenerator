@@ -49,7 +49,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>ro.sodent.PdfGeneratorTest</mainClass>
+                            <mainClass>ro.sodent.CatalogGenerator</mainClass>
                         </manifest>
                     </archive>
                     <descriptorRefs>

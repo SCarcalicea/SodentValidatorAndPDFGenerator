@@ -2,6 +2,7 @@ package ro.sodent.configuration.contents;
 
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
+import ro.sodent.data.DataProducer;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
 
@@ -25,15 +26,24 @@ public class OneThirdRowBox extends GenericContentType {
 
     private final PDDocument document;
     private final PDPageContentStream content;
-    private final PdfProduct product;
+    private PdfProduct product;
 
-    public OneThirdRowBox(PDDocument document, PDPageContentStream content, PdfProduct product) {
+    private final DataProducer producer;
+
+    public OneThirdRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
         this.document = document;
-        this.product = product;
+        this.product = producer.retrieveProduct().orElse(null);
+        this.producer = producer;
     }
 
     public void generateContentBox(float x, float y, float width, float height) throws IOException {
+        if (product == null) {
+            System.out.println("Nu mai sunt produse pentru generarea continutului");
+            return;
+        }
+
+        System.out.println("Se proceseaza produsul: " + product.getProductLink());
 
         // Generate content for the top line
         topRightContent(content, product.getDiscountPercentage(), x, y, width, height, FONT_12, BOX_MAGIN); // OK
@@ -62,5 +72,10 @@ public class OneThirdRowBox extends GenericContentType {
         // LEI
         bottomRightContent(content, LEI, x, y + PDFUtils.textHeight(FONT_15, PAGE_FONT_HELVETICA_BOLD) / 3, width, FONT_8, SODENT_GREEN);
 
+    }
+
+    @Override
+    public void requestNewProduct() {
+        product = producer.retrieveProduct().orElse(null);
     }
 }

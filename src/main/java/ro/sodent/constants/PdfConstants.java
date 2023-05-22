@@ -13,14 +13,14 @@ public class PdfConstants {
     public static final String MAI_MULTE_DETALII = "Pentru mai multe detalii, accesati website.";
     public static final String LEI = "lei";
     public static final String SODENT = "sodent";
-    public static final String LOGO_PATH = "logo_alb.png";
+    public static final String LOGO_PATH = "/base_images/logo_alb.png";
     public static final Color SODENT_BLUE = new Color(84, 182, 217);
     public static final Color SODENT_GREEN = new Color(2, 165, 160);
 
     // BRAND IMAGE CONSTANTS
     // Image sizes based on brand image of 449 x 160
-    public static final float BRAND_HEIGHT_SMALL = 24f;
-    public static final float BRAND_WIDTH_SMALL = 67f;
+    public static final float BRAND_HEIGHT_SMALL = 16f;
+    public static final float BRAND_WIDTH_SMALL = 39f;
     public static final float BRAND_HEIGHT_MEDIUM = 32f;
     public static final float BRAND_WIDTH_MEDIUM = 89f;
     public static final float BRAND_HEIGHT_BIG = 48f;

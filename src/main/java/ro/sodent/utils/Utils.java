@@ -1,5 +1,6 @@
 package ro.sodent.utils;
 
+import ro.sodent.constants.PageType;
 import ro.sodent.datamodel.PdfProduct;
 
 import javax.imageio.ImageIO;
@@ -38,45 +39,52 @@ public class Utils {
         return groupedProducts;
     }
 
-    public static List<String> configureAndConfirm() {
+    public static Map<PageType, Integer> configureAndConfirm() {
 
         Scanner scanner = new Scanner(System.in);
         System.out.println(System.lineSeparator());
         System.out.println(System.lineSeparator());
         System.out.println("Selecteaza numarul de pagini pentru fiecare configuratie.");
         System.out.println("!!! Daca doresti ca una din configuratii sa nu apara, atunci trebuie sa introduci 0 ca si numar de pagini. !!!");
-        System.out.println("Introduceti numarul de pagini pentru configuratia 1:");
-        String pagesForConfig1 = scanner.nextLine();
+        System.out.println("Introduceti numarul de pagini pentru configuratia 1 (Pagina A):");
+        int pagesForConfig1 = scanner.nextInt();
+        Map<PageType, Integer> configurations = new HashMap<>();
+        configurations.put(PageType.PAGINA_A, pagesForConfig1);
 
-        System.out.println("Introduceti numarul de pagini pentru configuratia 2:");
-        String pagesForConfig2 = scanner.nextLine();
+        System.out.println("Introduceti numarul de pagini pentru configuratia 2 (Pagina B):");
+        int pagesForConfig2 = scanner.nextInt();
+        configurations.put(PageType.PAGINA_B, pagesForConfig2);
 
-        System.out.println("Introduceti numarul de pagini pentru configuratia 3:");
-        String pagesForConfig3 = scanner.nextLine();
+        System.out.println("Introduceti numarul de pagini pentru configuratia 3 (Pagina C):");
+        int pagesForConfig3 = scanner.nextInt();
+        configurations.put(PageType.PAGINA_C, pagesForConfig3);
 
-        System.out.println("Introduceti numarul de pagini pentru configuratia 4:");
-        String pagesForConfig4 = scanner.nextLine();
+        System.out.println("Introduceti numarul de pagini pentru configuratia 4 (Pagina D):");
+        int pagesForConfig4 = scanner.nextInt();
+        configurations.put(PageType.PAGINA_D, pagesForConfig4);
 
-        System.out.println("Introduceti numarul de pagini pentru configuratia 5:");
-        String pagesForConfig5 = scanner.nextLine();
+        System.out.println("Introduceti numarul de pagini pentru configuratia 5 (Pagina E):");
+        int pagesForConfig5 = scanner.nextInt();
+        configurations.put(PageType.PAGINA_E, pagesForConfig5);
 
         // Summary and confirmation
         System.out.print("Confirmati setarile pentru generarea catalogului" + System.lineSeparator());
-        System.out.print("Configuratia 1   -> " + pagesForConfig1 + System.lineSeparator());
-        System.out.print("Configuratia 2   -> " + pagesForConfig2 + System.lineSeparator());
-        System.out.print("Configuratia 3   -> " + pagesForConfig3 + System.lineSeparator());
-        System.out.print("Configuratia 4   -> " + pagesForConfig4 + System.lineSeparator());
-        System.out.print("Configuratia 5   -> " + pagesForConfig5 + System.lineSeparator());
+        System.out.print("Configuratia 1  (Pagina A)  -> " + pagesForConfig1 + System.lineSeparator());
+        System.out.print("Configuratia 2  (Pagina B)  -> " + pagesForConfig2 + System.lineSeparator());
+        System.out.print("Configuratia 3  (Pagina C)  -> " + pagesForConfig3 + System.lineSeparator());
+        System.out.print("Configuratia 4  (Pagina D)  -> " + pagesForConfig4 + System.lineSeparator());
+        System.out.print("Configuratia 5  (Pagina E)  -> " + pagesForConfig5 + System.lineSeparator());
         System.out.println("!!! Configuratia ce are ca numar de pagini 0 nu va aparea in PDF-ul rezultat. !!!");
         System.out.println(System.lineSeparator());
         System.out.println("Pentru confirmare apasati (C), pentru anulare apasati (X) urmat de Enter.");
         String confirmation = scanner.nextLine();
+        confirmation = scanner.nextLine();
 
         if (confirmation.equalsIgnoreCase("x")) {
             System.exit(0);
         }
 
-        return Arrays.asList(pagesForConfig1, pagesForConfig2, pagesForConfig3, pagesForConfig4, pagesForConfig5);
+        return configurations;
     }
 
     /**

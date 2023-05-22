@@ -3,6 +3,7 @@ package ro.sodent.configuration.contents;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
+import ro.sodent.data.DataProducer;
 import ro.sodent.utils.PDFUtils;
 
 import java.awt.*;
@@ -15,6 +16,8 @@ import static ro.sodent.constants.PdfConstants.*;
 public abstract class GenericContentType {
 
     public abstract void generateContentBox(float x, float y, float width, float height) throws IOException;
+
+    public abstract void requestNewProduct();
 
     public void bottomLeftContent(PDPageContentStream contentStream, String text, float x, float y, float fontSize) throws IOException {
         float priceX = x + BOX_MAGIN + BOX_MAGIN;
@@ -127,7 +130,7 @@ public abstract class GenericContentType {
                 font,
                 SODENT_GREEN, false);
 
-        PDFUtils.drawTextAtLocation(contentStream, secondLine,
+        PDFUtils.drawTextAtLocation(contentStream, firstLine,
                 x + (width - textWidthFirstLine) / 2,
                 y + textHeight * 4 + TEXT_SPACING_5,
                 fontStyle,
@@ -290,7 +293,7 @@ public abstract class GenericContentType {
             if(counter == 2) {
                 return lines;
             }
-            lines.add(line.isEmpty() ? " " : line);
+            lines.add(line == null || line.isEmpty() ? " " : line);
             counter++;
         }
 

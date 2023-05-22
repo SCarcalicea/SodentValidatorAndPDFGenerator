@@ -3,6 +3,7 @@ package ro.sodent.configuration.contents;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import ro.sodent.constants.PdfConstants;
+import ro.sodent.data.DataProducer;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
 
@@ -26,16 +27,26 @@ public class HalfRowBox extends GenericContentType {
 
     private final PDDocument document;
     private final PDPageContentStream content;
-    private final PdfProduct product;
+    private PdfProduct product;
 
-    public HalfRowBox(PDDocument document, PDPageContentStream content, PdfProduct product) {
+    private final DataProducer producer;
+
+    public HalfRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
         this.document = document;
-        this.product = product;
+        this.product = producer.retrieveProduct().orElse(null);
+        this.producer = producer;
     }
 
     @Override
     public void generateContentBox(float x, float y, float width, float height) throws IOException {
+        if (product == null) {
+            System.out.println("Nu mai sunt produse pentru generarea continutului");
+            return;
+        }
+
+        System.out.println("Se proceseaza produsul: " + product.getProductLink());
+
         topLeftImageContent(document, content, product.getBrandImagePath(), x, y, height);
         topRightContent(content, product.getDiscountPercentage(), x, y, width, height, FONT_12, BOX_MAGIN);
 
@@ -59,5 +70,10 @@ public class HalfRowBox extends GenericContentType {
         bottomRightContent(content, product.getFullPrice(), x - width / 8, y, width, FONT_15, SODENT_GREEN);
         // LEI
         bottomRightContent(content, LEI, x - width / 8 + TEXT_SPACING_10, y + PDFUtils.textHeight(FONT_15, PAGE_FONT_HELVETICA_BOLD) / 3, width, FONT_8, SODENT_GREEN);
+    }
+
+    @Override
+    public void requestNewProduct() {
+        product = producer.retrieveProduct().orElse(null);
     }
 }

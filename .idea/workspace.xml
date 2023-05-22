@@ -4,13 +4,42 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Header final changes, smaller image and bigger header and footer with 2mm. Everithing centered.">
-      <change afterPath="$PROJECT_DIR$/12_pe_pagina.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/2_3_pe_pagina.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Patrate_mici_1.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Patrate_mici_2.jpg" afterDir="false" />
+    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Preparing the design for the final phase.">
+      <change afterPath="$PROJECT_DIR$/base_images/12_pe_pagina.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base_images/2_3_pe_pagina.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base_images/Patrate_mici_1.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base_images/Patrate_mici_2.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base_images/brandImage.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base_images/dintele.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base_images/logo_alb.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base_images/plus.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base_images/sodent_colour_transparent.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/base_images/sodent_gray_transparent.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/PageNumbersFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/PageTypeFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PageType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/DataProducer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/ProductPair.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/generator/EightProductsPageGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/generator/GenericPageGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/generator/PdfPageGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/generator/TenProductsPageGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/generator/ThreeProductsPageGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/generator/TwelveProductsPageGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/generator/TwoProductsPageGenerator.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/12_pe_pagina.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/2_3_pe_pagina.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Patrate_mici_1.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Patrate_mici_2.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brandImage.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/logo_alb.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/plus.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sodent_colour_transparent.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sodent_gray_transparent.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/PdfGeneratorTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/CatalogGenerator.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/EightProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/EightProductsPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TenProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TenProductsPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/ThreeProductsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/ThreeProductsPage.java" afterDir="false" />
@@ -21,7 +50,12 @@
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/OneRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/OneRowBox.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/OneThirdRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/OneThirdRowBox.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/TwoThirdRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/TwoThirdRowBox.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/ConnectionDetails.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/ConnectionDetails.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PdfConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PdfConstants.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/datamodel/PdfProduct.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/datamodel/PdfProduct.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/engine/PdfDataCollectorEngine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/engine/PdfDataCollectorEngine.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/Utils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/Utils.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,6 +69,7 @@
         <option value="package-info" />
         <option value="Interface" />
         <option value="Class" />
+        <option value="Enum" />
       </list>
     </option>
   </component>
@@ -66,7 +101,7 @@
     &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
     &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;feature/catalog__generator&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/csorin/IdeaProjects/SodentValidatorAndPDFGenerator&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/csorin/IdeaProjects/SodentValidatorAndPDFGenerator/src/main/java/ro/sodent/generator&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -80,25 +115,26 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/java/ro/sodent/generator" />
       <recent name="$PROJECT_DIR$" />
       <recent name="C:\Users\SCarcalicea\IdeaProjects\SodentValidatorAndPDFGenerator" />
       <recent name="C:\Users\SCarcalicea\IdeaProjects\SodentValidator" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/testImages" />
       <recent name="$PROJECT_DIR$/images" />
       <recent name="C:\Users\SCarcalicea\IdeaProjects\SodentValidatorAndPDFGenerator" />
       <recent name="C:\Users\SCarcalicea\IdeaProjects\SodentValidatorAndPDFGenerator\src\main\resources" />
-      <recent name="C:\Users\SCarcalicea\IdeaProjects\SodentValidatorAndPDFGenerator\src\main\resources\header images" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
       <recent name="ro.sodent.configuration.contents" />
       <recent name="ro.sodent.configuration" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.PdfGeneratorTest">
-    <configuration name="PdfGeneratorTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="ro.sodent.PdfGeneratorTest" />
+  <component name="RunManager" selected="Application.CatalogGenerator">
+    <configuration name="CatalogGenerator" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="ro.sodent.CatalogGenerator" />
       <module name="SodentValidator" />
       <extension name="coverage">
         <pattern>
@@ -151,13 +187,13 @@
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="Application.PdfGeneratorTest" />
+      <item itemvalue="Application.CatalogGenerator" />
       <item itemvalue="Application.SodentValidatorMain" />
       <item itemvalue="Maven.SodentValidator [clean,compile...]" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.PdfGeneratorTest" />
+        <item itemvalue="Application.CatalogGenerator" />
         <item itemvalue="Application.SodentValidatorMain" />
       </list>
     </recent_temporary>
@@ -291,7 +327,14 @@
       <option name="project" value="LOCAL" />
       <updated>1684514887881</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="Preparing the design for the final phase.">
+      <created>1684536496964</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1684536496964</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -324,7 +367,8 @@
     <MESSAGE value="Implemented eight per page plus content including paired products." />
     <MESSAGE value="Adjustments for May 18 specifications including new PLUS image." />
     <MESSAGE value="Header final changes, smaller image and bigger header and footer with 2mm. Everithing centered." />
-    <option name="LAST_COMMIT_MESSAGE" value="Header final changes, smaller image and bigger header and footer with 2mm. Everithing centered." />
+    <MESSAGE value="Preparing the design for the final phase." />
+    <option name="LAST_COMMIT_MESSAGE" value="Preparing the design for the final phase." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -335,19 +379,24 @@
           <option name="timeStamp" value="12" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/engine/PdfDataCollectorEngine.java</url>
-          <line>65</line>
-          <option name="timeStamp" value="29" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java</url>
-          <line>158</line>
+          <line>169</line>
           <option name="timeStamp" value="32" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/GenericContentType.java</url>
-          <line>253</line>
-          <option name="timeStamp" value="34" />
+          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/CatalogGenerator.java</url>
+          <line>41</line>
+          <option name="timeStamp" value="38" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/CatalogGenerator.java</url>
+          <line>23</line>
+          <option name="timeStamp" value="51" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java</url>
+          <line>83</line>
+          <option name="timeStamp" value="54" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

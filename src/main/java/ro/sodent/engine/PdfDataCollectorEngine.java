@@ -59,6 +59,37 @@ public class PdfDataCollectorEngine {
         String imagePathUuid = extractImage(item.select("img").attr("data-src"));
         String productLink = item.select("a[href]").get(0).attr("href");
 
+        Document doc = Jsoup.connect(Links.HOST + spaceOrValue(productLink)).get();
+        String descriere = doc.select("div.coloana2-produs").select("div.text").get(4).text();
+
+        String producatorFull = doc.select("div.coloana2-produs").select("div.deascuns").select("div.text").get(0).text();
+        String producator = producatorFull.substring(producatorFull.indexOf(":") + 1).trim();
+
+        // Characteristics must have an empty line between the title and actual characteristics
+        // It has to be the first element in the DETALII panel
+        Elements characteristicsElement = doc.select("div.umbra100").select("div.text");
+        List<String> characteristicsList = new ArrayList<>();
+        if (characteristicsElement.size() > 0) {
+
+            int indexOfCharac = 0;
+            Elements characteristicsChildren = characteristicsElement.get(0).children();
+            for (Element el : characteristicsChildren) {
+                if (el.text().equalsIgnoreCase("Caracteristici:-")) {
+                    indexOfCharac = characteristicsChildren.indexOf(el);
+                    break;
+                }
+            }
+
+            if (characteristicsChildren.get(indexOfCharac).text().equalsIgnoreCase("Caracteristici:-")) {
+                Elements caracteristici = characteristicsChildren.get(indexOfCharac+2).children();
+                for (Element charac : caracteristici) {
+                    if (!charac.text().isEmpty() && !charac.text().equalsIgnoreCase("Caracteristici:-")) {
+                        characteristicsList.add(charac.text());
+                    }
+                }
+            }
+        }
+
         if (discount.isEmpty()) {
             String discountText = item.select("div.promotiic").text();
             if (!discountText.isEmpty()) {
@@ -74,8 +105,11 @@ public class PdfDataCollectorEngine {
                 .discountPercentage(spaceOrValue(discount))
                 .productLink(Links.HOST + spaceOrValue(productLink))
                 .imagePath(imagePathUuid)
+                .brandImagePath(retrieveBrandImagePath(producator))
                 .productNameLine1(spaceOrValue(nameLines.get(0)))
                 .productNameLine2(spaceOrValue(nameLines.size() > 1 ? nameLines.get(1) : " "))
+                .productDescLine1(descriere)
+                .characteristics(characteristicsList)
                 .strikeThroughPrice(spaceOrValue(oldPrice))
                 .fullPrice(spaceOrValue(newPrice))
                 .build();
@@ -89,8 +123,7 @@ public class PdfDataCollectorEngine {
 
         String uuid = String.valueOf(UUID.randomUUID());
         String executionPath = System.getProperty("user.dir");
-        System.out.print("Executing at =>"+executionPath.replace("\\", "/"));
-        String imageLocation = executionPath + "\\" + uuid + ".jpg";
+        String imageLocation = executionPath + "/images/" + uuid + ".jpg";
 
         //Open a URL Stream
         Connection.Response resultImageResponse = Jsoup.connect("https://sodent.ro/" + link)
@@ -126,7 +159,7 @@ public class PdfDataCollectorEngine {
     public static void deleteJpgFiles() {
 
         String executionPath = System.getProperty("user.dir");
-        System.out.print("Executing at =>"+executionPath.replace("\\", "/"));
+        executionPath += "/images/";
 
         File folder = new File(executionPath);
         if (folder.exists() && folder.isDirectory()) {
@@ -134,16 +167,35 @@ public class PdfDataCollectorEngine {
             if (files != null) {
                 for (File file : files) {
                     if (file.isFile() && file.getName().endsWith(".jpg")) {
-                        if (file.delete()) {
-                            System.out.println("Deleted file: " + file.getAbsolutePath());
-                        } else {
-                            System.out.println("Failed to delete file: " + file.getAbsolutePath());
-                        }
+                        file.delete();
                     }
                 }
             }
         } else {
             System.out.println("Invalid folder path: " + executionPath);
         }
+    }
+
+    private static String retrieveBrandImagePath(String producator) {
+        String executionPath = System.getProperty("user.dir");
+        executionPath += "/producatori/";
+        String imagePath = executionPath;
+
+        File folder = new File(executionPath);
+        if (folder.exists() && folder.isDirectory()) {
+            File[] files = folder.listFiles();
+            if (files != null) {
+                for (File file : files) {
+                    if (file.isFile() && file.getName().toLowerCase().contains(producator.toLowerCase())) {
+                        imagePath += file.getName();
+                        break;
+                    }
+                }
+            }
+        } else {
+            System.out.println("Nu se poate incarca imaginea pentru producatorul: " + producator);
+        }
+
+        return imagePath;
     }
 }

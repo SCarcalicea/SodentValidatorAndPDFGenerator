@@ -73,7 +73,17 @@ public class PDFUtils {
     }
 
     public static void insertTransparentPngCustomSize(PDDocument document, PDPageContentStream contentStream, String imageFilePath, float x, float y, float width, float height) throws IOException {
-        BufferedImage image = ImageIO.read(new File(imageFilePath));
+
+        BufferedImage image = null;
+        String executionPath = System.getProperty("user.dir");
+
+        String fullImagePath = imageFilePath.contains(System.getProperty("user.dir")) ? imageFilePath : executionPath + "/" + imageFilePath;
+        try {
+            image = ImageIO.read(new File(fullImagePath));
+        } catch (Exception e) {
+            System.out.println("Nu se poate incarca imaginea: " + fullImagePath);
+            System.exit(0);
+        }
 
         // Create a new image with a different color space
 //        ColorSpace cs = ColorSpace.getInstance(ColorSpace.CS_GRAY);
@@ -124,6 +134,7 @@ public class PDFUtils {
         for (int i = 0; i < rectangles; i++) {
             drawRectangleWithContent(document, contentStream, contentType, stepX, y, singleWidth, height, color);
             stepX = stepX + singleWidth + HORIZONTAL_BOX_SPACING;
+            contentType.requestNewProduct();
         }
     }
 
@@ -218,10 +229,6 @@ public class PDFUtils {
         float phoneNumber_Y = (footerHeight - (textHeight(FONT_18, PAGE_FONT_HELVETICA_BOLD) / 2) ) / 2;
         drawTextAtLocation(contentStream, phoneNumber, phoneNumber_X, phoneNumber_Y, PAGE_FONT_HELVETICA_BOLD, FONT_18, Color.WHITE, false);
 
-        float pageNumber_X = (width - textWidth(pageNumber, FONT_18)) / 2;
-        float pageNumber_Y = (footerHeight - (textHeight(FONT_18, PAGE_FONT_HELVETICA_BOLD) / 2) ) / 2;
-        drawTextAtLocation(contentStream, pageNumber, pageNumber_X, pageNumber_Y, PAGE_FONT_HELVETICA_BOLD, FONT_18, Color.WHITE, false);
-
         float sodent_X = width - getTextWidth(SODENT, PAGE_FONT_HELVETICA, FONT_18) - EDGE_SPACING + TEXT_SPACING_10;
         float sodent_Y = (footerHeight - (textHeight(FONT_18, PAGE_FONT_HELVETICA) / 2) ) / 2;
         drawTextAtLocation(contentStream, SODENT, sodent_X, sodent_Y, ADVENT_PRO, FONT_18, Color.WHITE, false);
@@ -234,6 +241,12 @@ public class PDFUtils {
                 imageX,
                 0
         );
+    }
+
+    public static void writePageNumber(PDPageContentStream contentStream, float footerHeight, String pageNumber, float width) throws IOException {
+        float pageNumber_X = (width - textWidth(pageNumber, FONT_18)) / 2;
+        float pageNumber_Y = (footerHeight - (textHeight(FONT_18, PAGE_FONT_HELVETICA_BOLD) / 2) ) / 2;
+        drawTextAtLocation(contentStream, pageNumber, pageNumber_X, pageNumber_Y, PAGE_FONT_HELVETICA_BOLD, FONT_18, Color.WHITE, false);
     }
 
     /**

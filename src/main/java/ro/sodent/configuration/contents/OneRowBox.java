@@ -2,6 +2,7 @@ package ro.sodent.configuration.contents;
 
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
+import ro.sodent.data.DataProducer;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
 
@@ -23,17 +24,25 @@ public class OneRowBox extends GenericContentType {
 
     private final PDDocument document;
     private final PDPageContentStream content;
-    private final PdfProduct product;
+    private PdfProduct product;
 
-    public OneRowBox(PDDocument document, PDPageContentStream content, PdfProduct product) {
+    private final DataProducer producer;
+
+    public OneRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
         this.document = document;
-        this.product = product;
+        this.producer = producer;
+        this.product = producer.retrieveCharacteristicsProduct().orElse(null);
     }
 
     @Override
     public void generateContentBox(float x, float y, float width, float height) throws IOException {
-        float textWidth = PDFUtils.getTextWidth("   " + product.getDiscountPercentage() + "   ", PAGE_FONT_HELVETICA_BOLD, FONT_20);
+        if (product == null) {
+            System.out.println("Nu mai sunt produse pentru generarea continutului");
+            return;
+        }
+
+        System.out.println("Se proceseaza produsul: " + product.getProductLink());
 
         topLeftImageContent(document, content, product.getBrandImagePath(), x, y, height);
         topRightContent(content, product.getDiscountPercentage(), x, y, width / 2, height, FONT_18, TEXT_SPACING_5);
@@ -65,5 +74,10 @@ public class OneRowBox extends GenericContentType {
 
         // LEI
         bottomRightContent(content, LEI, x - TEXT_SPACING_2, y + PDFUtils.textHeight(FONT_20, PAGE_FONT_HELVETICA_BOLD) / 3, width / 2, FONT_10, SODENT_GREEN);
+    }
+
+    @Override
+    public void requestNewProduct() {
+        product = producer.retrieveCharacteristicsProduct().orElse(null);
     }
 }

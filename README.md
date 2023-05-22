@@ -19,3 +19,7 @@ Final product will contain multiple pdf files merged into a single pdf file.
 - Each PDPageContentStream object is associated with a single page, and it writes its content to the page's content stream.
 
 TODO: Implement ContentGenerators based on configurations. (DONE)
+
+Deliverable must have two folders in the same folder where the jar file is located:
+- images (where all images will be downloaded)
+- base_images (where the base of the application images are located: brands, logo, etc)
