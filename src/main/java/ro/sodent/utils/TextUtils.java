@@ -1,7 +1,6 @@
 package ro.sodent.utils;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 public class TextUtils {
@@ -32,7 +31,11 @@ public class TextUtils {
         if (input.length() <= numberOfCharactersPerRow) {
             return input;
         } else {
-            return input.substring(0, numberOfCharactersPerRow - 3) + "...";
+            int splitIndex = input.substring(0, numberOfCharactersPerRow - 3).lastIndexOf(' ');
+            if (splitIndex == -1) {
+                splitIndex = numberOfCharactersPerRow - 1;
+            }
+            return input.substring(0, splitIndex) + "...";
         }
     }
 }

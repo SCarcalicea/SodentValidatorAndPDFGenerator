@@ -23,3 +23,7 @@ TODO: Implement ContentGenerators based on configurations. (DONE)
 Deliverable must have two folders in the same folder where the jar file is located:
 - images (where all images will be downloaded)
 - base_images (where the base of the application images are located: brands, logo, etc)
+- brand_images (folder with all brands, where the branch images are searched for all products)
+- cover_images (like the name says)
+- producatori (images with brands from the brands pages)
+- AdventPro-Bold.ttf and AdventPro-Medium.ttf

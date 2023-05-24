@@ -28,6 +28,10 @@ public class PdfConstants {
     public static final float BRAND_HEIGHT_BIG = 48f;
     public static final float BRAND_WIDTH_BIG = 134.7f;
 
+    public static final int BRAND_IMAGES_PER_PAGE = 24;
+    public static final int BRANDS_PAGE_IMAGE_HEIGHT = 32;
+    public static final int BRANDS_PAGE_IMAGE_WIDTH = 89;
+
     // PRODUCT IMAGE CONSTANTS
     // Image sizes based on product image of 550 x 550
     public static final float CENTERED_IMAGE_SMALL = 95;

@@ -9,7 +9,7 @@ import org.apache.pdfbox.pdmodel.font.PDType0Font;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.apache.pdfbox.pdmodel.graphics.image.LosslessFactory;
 import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
-import ro.sodent.configuration.contents.GenericContentType;
+import ro.sodent.page.boxcontent.GenericContentType;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -91,7 +91,7 @@ public class PDFUtils {
 //        BufferedImage filteredImage = op.filter(image, null);
 
         PDImageXObject pdImage = LosslessFactory.createFromImage(document, image);
-        contentStream.setNonStrokingColor(0f, 0f, 0f, 0.5f);
+//        contentStream.setNonStrokingColor(0f, 0f, 0f, 0.5f);
         contentStream.drawImage(pdImage, x, y, width, height);
     }
 
@@ -134,7 +134,7 @@ public class PDFUtils {
         for (int i = 0; i < rectangles; i++) {
             drawRectangleWithContent(document, contentStream, contentType, stepX, y, singleWidth, height, color);
             stepX = stepX + singleWidth + HORIZONTAL_BOX_SPACING;
-            contentType.requestNewProduct();
+            contentType.requestItem();
         }
     }
 
@@ -168,11 +168,11 @@ public class PDFUtils {
         }
 
         drawRectangleWithContent(document, contentStream, firstBoxContent, stepX, y, firstRectangleWidth, height, color);
-        firstBoxContent.requestNewProduct();
+        firstBoxContent.requestItem();
 
         stepX = stepX + firstRectangleWidth + HORIZONTAL_BOX_SPACING;
         drawRectangleWithContent(document, contentStream, secondBoxContent, stepX, y, singleWidth, height, color);
-        secondBoxContent.requestNewProduct();
+        secondBoxContent.requestItem();
     }
 
     public static void drawHeader(PDDocument document, PDPageContentStream contentStream, PDPage page, float headerHeight) throws IOException {
