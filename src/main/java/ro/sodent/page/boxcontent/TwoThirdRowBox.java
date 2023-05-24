@@ -47,13 +47,13 @@ public class TwoThirdRowBox extends GenericContentType {
     }
 
     public void generateContentBox(float x, float y, float width, float height) throws IOException {
-        PdfProduct leftProduct = pair.leftProduct;
-        PdfProduct rightProduct = pair.rightProduct;
-
-        if (leftProduct == null || rightProduct == null) {
-            System.out.println("Nu mai sunt produse pentru generarea continutului");
+        if (pair == null) {
+            System.out.println("Nu mai sunt perechi de produse pentru generarea continutului");
             return;
         }
+
+        PdfProduct leftProduct = pair.leftProduct;
+        PdfProduct rightProduct = pair.rightProduct;
 
         System.out.println("Se proceseaza produsele: " + leftProduct.getProductLink());
         System.out.println("Se proceseaza produsele: " + rightProduct.getProductLink());

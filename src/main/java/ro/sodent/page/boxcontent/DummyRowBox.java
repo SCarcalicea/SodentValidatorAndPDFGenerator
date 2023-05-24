@@ -38,7 +38,7 @@ public class DummyRowBox extends GenericContentType {
     public DummyRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
         this.document = document;
-        this.product = producer.retrieveProduct().orElse(null);
+        this.product = producer.retrieveDummyProduct();
         this.producer = producer;
     }
 
