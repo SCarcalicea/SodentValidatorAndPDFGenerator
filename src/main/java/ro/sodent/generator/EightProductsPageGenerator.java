@@ -4,6 +4,7 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
+import ro.sodent.configuration.contents.DummyRowBox;
 import ro.sodent.configuration.contents.GenericContentType;
 import ro.sodent.configuration.contents.OneThirdRowBox;
 import ro.sodent.configuration.contents.TwoThirdRowBox;
@@ -49,7 +50,9 @@ public class EightProductsPageGenerator implements GenericPageGenerator {
             float boxWidth = page.getMediaBox().getWidth() - EDGE_SPACING * 2;
             float boxHeight = (page.getMediaBox().getHeight() - (2 * headerAndFooterHeight + 5 * HORIZONTAL_BOX_SPACING) ) / 4;
 
-            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, oneThirdRowBox,  5000, 5000, boxWidth, boxHeight, SODENT_GREEN, 1);
+            //BUG FIX: Compensate for the bug where the first box has the border a little wider.
+            GenericContentType dummyRowBox = new DummyRowBox(document, contentStream, producer);
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, dummyRowBox,  5000, 5000, boxWidth, boxHeight, SODENT_GREEN, 1);
 
             // Draw first product box
             PDFUtils.drawTwoUnevenBoxes(document, contentStream, oneThirdRowBox, twoThirdRowBox, EDGE_SPACING, distanceFromTop, boxWidth, boxHeight, SODENT_GREEN, 3, false);

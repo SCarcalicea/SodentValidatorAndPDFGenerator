@@ -14,6 +14,8 @@ public class PdfConstants {
     public static final String LEI = "lei";
     public static final String SODENT = "sodent";
     public static final String LOGO_PATH = "/base_images/logo_alb.png";
+
+    public static final String PLUS_IMAGE_PATH = "/base_images/plus.png";
     public static final Color SODENT_BLUE = new Color(84, 182, 217);
     public static final Color SODENT_GREEN = new Color(2, 165, 160);
 
@@ -31,12 +33,11 @@ public class PdfConstants {
     public static final float CENTERED_IMAGE_SMALL = 95;
     public static final float CENTERED_IMAGE_MEDIUM = 140;
     public static final float CENTERED_IMAGE_BIG = 200;
-    public static final int LOGO_WIDTH = 32;  // LOGO SIZE
-    public static final int LOGO_HEIGHT = 32; // LOGO SIZE
+    public static final int LOGO_WIDTH = 22;  // LOGO SIZE
+    public static final int LOGO_HEIGHT = 22; // LOGO SIZE
 
     public static final int HEADER_FOOTER_HEIGHT = 32;
-
-    public static final float TOOTH_COMPENSATION_Y = 1.5f;  // LOGO SIZE
+    public static final float TOOTH_COMPENSATION_Y = 3f;  // LOGO SIZE
     public static final int TOOTH_WIDTH = 29;  // LOGO SIZE
     public static final int TOOTH_HEIGHT = 29; // LOGO SIZE
 
@@ -59,6 +60,7 @@ public class PdfConstants {
 
     // FONT SIZE PROPERTIES
     public static final float FONT_4 = 4f;
+    public static final float FONT_5 = 5f;
     public static final float FONT_6 = 6f;
     public static final float FONT_8 = 8f;
     public static final float FONT_9 = 9f;

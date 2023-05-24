@@ -2,11 +2,13 @@ package ro.sodent.datamodel;
 
 import lombok.Builder;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.util.List;
 
 @Builder
 @Getter
+@Setter
 public class PdfProduct {
     private String discountedItems = "";
     private String discountPercentage = "";

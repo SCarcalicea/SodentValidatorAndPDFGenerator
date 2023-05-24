@@ -6,9 +6,11 @@ import ro.sodent.constants.PdfConstants;
 import ro.sodent.data.DataProducer;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
+import ro.sodent.utils.TextUtils;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.List;
 
 import static ro.sodent.constants.PdfConstants.*;
 
@@ -28,8 +30,10 @@ public class HalfRowBox extends GenericContentType {
     private final PDDocument document;
     private final PDPageContentStream content;
     private PdfProduct product;
-
     private final DataProducer producer;
+
+    private static final int namingLineLength = 26;
+    private static final int descriptionLineLength = 30;
 
     public HalfRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
@@ -55,16 +59,19 @@ public class HalfRowBox extends GenericContentType {
 
         float nameDescriptionY = y + PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA);
 
+        List<String> namingLines = TextUtils.splitString(product.getProductNameLine1(), namingLineLength);
+        List<String> descriptionLines = TextUtils.splitString(product.getProductDescLine1(), descriptionLineLength);
+
         // Insert naming and description if the right half of the box and center it
-        leftCenteredDescription(content, Arrays.asList(product.getProductNameLine1(), product.getProductDescLine2()), x, nameDescriptionY, width, height, PdfConstants.FONT_8);
-        leftCenteredNaming(content, Arrays.asList(product.getProductDescLine1(), product.getProductNameLine2()), x, nameDescriptionY, width, height);
+        leftCenteredDescription(content, Arrays.asList(descriptionLines.get(0), descriptionLines.get(1)), x, nameDescriptionY, width, height, PdfConstants.FONT_8);
+        leftCenteredNaming(content, Arrays.asList(namingLines.get(0), namingLines.get(1)), x, nameDescriptionY, width, height);
 
         // STRIKETHROUGH PRICE
         bottomLeftContent(content, product.getStrikeThroughPrice(), x + width / 8, y, FONT_9);
 
         // STRIKETHROUGH LEI
-        float leftSuffix_X = x + width / 8 + PDFUtils.getTextWidth(product.getStrikeThroughPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_4) + TEXT_SPACING_10 + TEXT_SPACING_5 + TEXT_SPACING_2;
-        bottomLeftContent(content, LEI, leftSuffix_X, y + PDFUtils.textHeight(FONT_9, PAGE_FONT_HELVETICA) / 3, FONT_4);
+        float leftSuffix_X = x + width / 8 + PDFUtils.getTextWidth(product.getStrikeThroughPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_5) + TEXT_SPACING_10 + TEXT_SPACING_5 + TEXT_SPACING_2;
+        bottomLeftContent(content, LEI, leftSuffix_X, y + PDFUtils.textHeight(FONT_9, PAGE_FONT_HELVETICA) / 3, FONT_5);
 
         // PRICE
         bottomRightContent(content, product.getFullPrice(), x - width / 8, y, width, FONT_15, SODENT_GREEN);

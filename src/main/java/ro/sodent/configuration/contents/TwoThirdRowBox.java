@@ -6,9 +6,11 @@ import ro.sodent.data.DataProducer;
 import ro.sodent.data.ProductPair;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
+import ro.sodent.utils.TextUtils;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.List;
 
 import static ro.sodent.constants.PdfConstants.*;
 
@@ -31,22 +33,23 @@ public class TwoThirdRowBox extends GenericContentType {
 
     private final PDDocument document;
     private final PDPageContentStream content;
-    private PdfProduct leftProduct;
-    private PdfProduct rightProduct;
+    private ProductPair pair;
     private final DataProducer producer;
+
+    private static final int namingLineLength = 30;
+    private static final int descriptionLineLength = 40;
 
     public TwoThirdRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
         this.document = document;
-        ProductPair pair = producer.retrievePair().orElse(null);
-        if (pair != null) {
-            leftProduct = pair.leftProduct;
-            rightProduct = pair.rightProduct;
-        }
+        this.pair = producer.retrievePair().orElse(null);
         this.producer = producer;
     }
 
     public void generateContentBox(float x, float y, float width, float height) throws IOException {
+        PdfProduct leftProduct = pair.leftProduct;
+        PdfProduct rightProduct = pair.rightProduct;
+
         if (leftProduct == null || rightProduct == null) {
             System.out.println("Nu mai sunt produse pentru generarea continutului");
             return;
@@ -59,7 +62,7 @@ public class TwoThirdRowBox extends GenericContentType {
         // Generate content for the top line
         topRightContent(content, leftProduct.getDiscountPercentage(), x, y, width, height, FONT_12, BOX_MAGIN); // OK
         topLeftImageContent(document, content, leftProduct.getBrandImagePath(), x + width / 2 - BRAND_HEIGHT_SMALL, y, height); // OK
-        topLeftImageContent(document, content, leftProduct.getBrandImagePath(), x, y, height); // OK
+        topLeftImageContent(document, content, rightProduct.getBrandImagePath(), x, y, height); // OK
 
         // Generate content for the image (70 x 70) PRODUCT 1
         centeredImage(document, content, leftProduct.getImagePath(), x, y, width / 2, height, true, false); // OK
@@ -68,34 +71,41 @@ public class TwoThirdRowBox extends GenericContentType {
         centeredImage(document, content, rightProduct.getImagePath(), x + width / 2, y, width / 2, height, true, false); // OK
 
         // Plus sign in between the products
-        centeredImage(document, content, "plus.png", x, y, width, height, true, true); // OK
+        centeredImage(document, content, PLUS_IMAGE_PATH, x, y, width, height, true, true); // OK
+
+        List<String> leftNamingLines = TextUtils.splitString(leftProduct.getProductNameLine1(), namingLineLength);
+        List<String> leftDescriptionLines = TextUtils.splitString(leftProduct.getProductDescLine1(), descriptionLineLength);
+
+        List<String> rightNamingLines = TextUtils.splitString(rightProduct.getProductNameLine1(), namingLineLength);
+        List<String> rightDescriptionLines = TextUtils.splitString(rightProduct.getProductDescLine1(), descriptionLineLength);
 
         float offsetY = y + PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD);
         // Generate content for the product name (PRODUCT 1)
-        centeredNaming(content, Arrays.asList(leftProduct.getProductNameLine1(), leftProduct.getProductNameLine2()), x, offsetY, width / 2, FONT_10, PAGE_FONT_HELVETICA); // OK
+        centeredNaming(content, Arrays.asList(leftNamingLines.get(0), leftNamingLines.get(1)), x, offsetY, width / 2, FONT_10, PAGE_FONT_HELVETICA); // OK
 
         // Generate content for the product name (PRODUCT 2)
-        centeredNaming(content, Arrays.asList(rightProduct.getProductNameLine1(), leftProduct.getProductNameLine2()), x + width / 2, offsetY, width / 2, FONT_10, PAGE_FONT_HELVETICA); // OK
+        centeredNaming(content, Arrays.asList(rightNamingLines.get(0), rightNamingLines.get(1)), x + width / 2, offsetY, width / 2, FONT_10, PAGE_FONT_HELVETICA); // OK
 
         // Generate content for the product description (PRODUCT 1)
-        centeredDescription(content, Arrays.asList(leftProduct.getProductDescLine1(), leftProduct.getProductDescLine2()), x, offsetY, width / 2, FONT_8); // OK
+        centeredDescription(content, Arrays.asList(leftDescriptionLines.get(0), leftDescriptionLines.get(1)), x, offsetY, width / 2, FONT_8); // OK
 
         // Generate content for the product description (PRODUCT 2)
-        centeredDescription(content, Arrays.asList(rightProduct.getProductDescLine1(), leftProduct.getProductDescLine2()), x + width / 2, offsetY, width / 2, FONT_8); // OK
+        centeredDescription(content, Arrays.asList(rightDescriptionLines.get(0), rightDescriptionLines.get(1)), x + width / 2, offsetY, width / 2, FONT_8); // OK
 
+        String strikethroughPrice = addPrices(leftProduct.getStrikeThroughPrice().trim(), rightProduct.getStrikeThroughPrice().trim());
+        String discountedPrice = addPrices(leftProduct.getFullPrice().trim(), rightProduct.getFullPrice().trim());
 
-        // TODO: Implement pricing logic
         // STRIKETHROUGH PRICE
-        float fullPriceX = x + width / 2 - PDFUtils.getTextWidth(leftProduct.getStrikeThroughPrice(), PAGE_FONT_HELVETICA, FONT_9) - TEXT_SPACING_5 - TEXT_SPACING_10 * 2;
-        bottomLeftContent(content, leftProduct.getStrikeThroughPrice(), fullPriceX, y, FONT_9); // OK
+        float fullPriceX = x + width / 2 - PDFUtils.getTextWidth(strikethroughPrice, PAGE_FONT_HELVETICA, FONT_9) - TEXT_SPACING_5 - TEXT_SPACING_10 * 2;
+        bottomLeftContent(content, strikethroughPrice, fullPriceX, y, FONT_9); // OK
 
         // STRIKETHROUGH LEI
-        float leftSuffix_X = fullPriceX + PDFUtils.getTextWidth(leftProduct.getStrikeThroughPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_9) + TEXT_SPACING_2;
-        bottomLeftContent(content, LEI, leftSuffix_X, y + PDFUtils.textHeight(FONT_9, PAGE_FONT_HELVETICA) / 3, FONT_4);
+        float leftSuffix_X = fullPriceX + PDFUtils.getTextWidth(strikethroughPrice, PAGE_FONT_HELVETICA_BOLD, FONT_9) + TEXT_SPACING_2;
+        bottomLeftContent(content, LEI, leftSuffix_X, y + PDFUtils.textHeight(FONT_9, PAGE_FONT_HELVETICA) / 3, FONT_5);
 
         // PRICE
-        float discountedPriceX = x - width / 2 + PDFUtils.getTextWidth(leftProduct.getFullPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_15) + TEXT_SPACING_5;
-        bottomRightContent(content, leftProduct.getFullPrice(), discountedPriceX, y, width, FONT_15, SODENT_GREEN); // OK
+        float discountedPriceX = x - width / 2 + PDFUtils.getTextWidth(discountedPrice, PAGE_FONT_HELVETICA_BOLD, FONT_15) + TEXT_SPACING_5;
+        bottomRightContent(content, discountedPrice, discountedPriceX, y, width, FONT_15, SODENT_GREEN); // OK
 
         // LEI
         bottomRightContent(content, LEI, discountedPriceX + TEXT_SPACING_10, y + PDFUtils.textHeight(FONT_15, PAGE_FONT_HELVETICA_BOLD) / 3, width, FONT_8, SODENT_GREEN);
@@ -103,6 +113,10 @@ public class TwoThirdRowBox extends GenericContentType {
 
     @Override
     public void requestNewProduct() {
-        leftProduct = producer.retrieveCharacteristicsProduct().orElse(null);
+        pair = producer.retrievePair().orElse(null);
+    }
+
+    private String addPrices(String leftPrice, String rightPrice) {
+        return String.valueOf((Double.parseDouble(leftPrice) + Double.parseDouble(rightPrice)));
     }
 }

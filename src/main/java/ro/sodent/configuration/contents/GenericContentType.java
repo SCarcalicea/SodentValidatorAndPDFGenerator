@@ -75,7 +75,7 @@ public abstract class GenericContentType {
 
         float rectX = x + width - textWidth - BOX_MAGIN;
         float rectY = y + height - textHeight - BOX_MAGIN;
-        contentStream.setNonStrokingColor(SODENT_BLUE);
+        contentStream.setNonStrokingColor(SODENT_GREEN);
         contentStream.addRect(
                 rectX,
                 rectY,
@@ -226,10 +226,12 @@ public abstract class GenericContentType {
                 font,
                 SODENT_GREEN, false);
 
+
+        float characteristicsX = x + TEXT_SPACING_10;
         float characteristicsY = namingLine2_Y - stepY * 2;
         contentHeight += stepY * 2;
         PDFUtils.drawTextAtLocation(contentStream, "Caracteristici:",
-                x,
+                characteristicsX,
                 characteristicsY,
                 fontStyleCrahacteristics,
                 font - 6,
@@ -239,24 +241,13 @@ public abstract class GenericContentType {
         characteristicsY -= stepY;
         contentHeight += stepY;
 
-        for (String characteristics : characteristicsLines) {
-            PDFUtils.drawTextAtLocation(contentStream, " - " + characteristics,
-                    x,
-                    characteristicsY,
-                    fontStyleCrahacteristics,
-                    font - 7,
-                    Color.BLACK, false);
-            characteristicsY -= stepY;
-            contentHeight += stepY;
-        }
-
         int rowsLeft = (int) ((height - contentHeight) / stepY);
         int processedCharacteristics = 0;
         for (String characteristics : characteristicsLines) {
             if (rowsLeft > 0) {
                 if (rowsLeft == 1 && characteristicsLines.size() > processedCharacteristics) {
                     PDFUtils.drawTextAtLocation(contentStream, MAI_MULTE_DETALII,
-                            x,
+                            characteristicsX,
                             characteristicsY,
                             fontStyleCrahacteristics,
                             font - 7,
@@ -265,7 +256,7 @@ public abstract class GenericContentType {
                 }
 
                 PDFUtils.drawTextAtLocation(contentStream, " - " + characteristics,
-                        x,
+                        characteristicsX,
                         characteristicsY,
                         fontStyleCrahacteristics,
                         font - 7,

@@ -10,6 +10,8 @@ import java.util.*;
 public class DataProducer {
 
     private static final LinkedList<PdfProduct> simpleProducts = new LinkedList<>();
+
+    private static final List<PdfProduct> dummyProductList = new ArrayList<>();
     private static final LinkedList<ProductPair> combinedProducts = new LinkedList<>();
     private static final LinkedList<PdfProduct> characteristicsProducts = new LinkedList<>();
 
@@ -44,6 +46,24 @@ public class DataProducer {
         for (PdfProduct toRemove : characteristicsProducts) {
             simpleProducts.remove(toRemove);
         }
+
+        // This is the product which will be written on a box which is outside from the content of the PDF page
+        // The first box is usually drawn with a bigger border and that is not ok.
+        dummyProductList.add(
+                PdfProduct.builder()
+                        .productLink(" ")
+                        .productDescLine1(" ")
+                        .productDescLine2(" ")
+                        .productNameLine1(" ")
+                        .brandImagePath("/base_images/brandImage.png")
+                        .characteristics(Arrays.asList("", " "))
+                        .discountPercentage(" ")
+                        .fullPrice(" ")
+                        .strikeThroughPrice(" ")
+                        .imagePath("/base_images/12_pe_pagina.jpg")
+                        .build()
+        );
+
     }
 
     private static void removeInvalidProducts() {
@@ -82,5 +102,9 @@ public class DataProducer {
 
     public int characteristicsProductSize() {
         return characteristicsProducts.size();
+    }
+
+    public PdfProduct retrieveDummyProduct() {
+        return dummyProductList.get(0);
     }
 }

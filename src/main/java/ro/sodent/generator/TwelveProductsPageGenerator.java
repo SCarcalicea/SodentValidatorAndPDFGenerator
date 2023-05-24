@@ -4,6 +4,8 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
+import ro.sodent.configuration.contents.DummyRowBox;
+import ro.sodent.configuration.contents.GenericContentType;
 import ro.sodent.configuration.contents.OneThirdRowBox;
 import ro.sodent.constants.PdfConstants;
 import ro.sodent.data.DataProducer;
@@ -17,6 +19,7 @@ import static ro.sodent.constants.PdfConstants.BLEED_SIZE;
 import static ro.sodent.constants.PdfConstants.SODENT_GREEN;
 
 public class TwelveProductsPageGenerator implements GenericPageGenerator {
+
     public List<PDPage> generatePdf(PDDocument document, int numberOfPages, DataProducer producer) throws IOException {
 
         // Generate content for each page
@@ -38,14 +41,16 @@ public class TwelveProductsPageGenerator implements GenericPageGenerator {
 
             // Create content stream for page
             PDPageContentStream contentStream = new PDPageContentStream(document, page);
-            OneThirdRowBox oneThirdRowBox = new OneThirdRowBox(document, contentStream, producer);
+            GenericContentType oneThirdRowBox = new OneThirdRowBox(document, contentStream, producer);
 
             // Boxes coordinates
             float distanceFromTop = PdfConstants.LOGO_HEIGHT + PdfConstants.VERTICAL_BOX_SPACING;
             float boxWidth = page.getMediaBox().getWidth() - (2 * PdfConstants.EDGE_SPACING);
             float boxHeight = (page.getMediaBox().getHeight() - (2 * PdfConstants.LOGO_HEIGHT + 5 * PdfConstants.VERTICAL_BOX_SPACING) ) / 4;
 
-            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, oneThirdRowBox,  5000, 5000, boxWidth, boxHeight, SODENT_GREEN, 1);
+            //BUG FIX: Compensate for the bug where the first box has the border a little wider.
+            GenericContentType dummyRowBox = new DummyRowBox(document, contentStream, producer);
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, dummyRowBox,  5000, 5000, boxWidth, boxHeight, SODENT_GREEN, 1);
 
             // Draw first product box
             PDFUtils.drawMultipleRectangleWithContent(document, contentStream, oneThirdRowBox, PdfConstants.EDGE_SPACING, distanceFromTop, boxWidth, boxHeight, SODENT_GREEN, 3);

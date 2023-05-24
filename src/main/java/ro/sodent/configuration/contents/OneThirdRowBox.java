@@ -5,9 +5,11 @@ import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import ro.sodent.data.DataProducer;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
+import ro.sodent.utils.TextUtils;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.List;
 
 import static ro.sodent.constants.PdfConstants.*;
 
@@ -27,8 +29,11 @@ public class OneThirdRowBox extends GenericContentType {
     private final PDDocument document;
     private final PDPageContentStream content;
     private PdfProduct product;
-
     private final DataProducer producer;
+
+    private static final int namingLineLength = 30;
+    private static final int descriptionLineLength = 40;
+
 
     public OneThirdRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
@@ -53,18 +58,22 @@ public class OneThirdRowBox extends GenericContentType {
         centeredImage(document, content, product.getImagePath(), x, y, width, height, true, false); // OK
 
         float offsetY = y + PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA_BOLD);
+
+        List<String> namingLines = TextUtils.splitString(product.getProductNameLine1(), namingLineLength);
+        List<String> descriptionLines = TextUtils.splitString(product.getProductDescLine1(), descriptionLineLength);
+
         // Generate content for the product name
-        centeredNaming(content, Arrays.asList(product.getProductNameLine1(), product.getProductNameLine2()), x, offsetY, width, FONT_10, PAGE_FONT_HELVETICA); // OK
+        centeredNaming(content, Arrays.asList(namingLines.get(0), namingLines.get(1)), x, offsetY, width, FONT_10, PAGE_FONT_HELVETICA); // OK
 
         // Generate content for the product description
-        centeredDescription(content, Arrays.asList(product.getProductDescLine1(), product.getProductDescLine2()), x, offsetY, width, FONT_8); // OK
+        centeredDescription(content, Arrays.asList(descriptionLines.get(0), descriptionLines.get(1)), x, offsetY, width, FONT_8); // OK
 
         // STRIKETHROUGH PRICE
         bottomLeftContent(content, product.getStrikeThroughPrice(), x, y, FONT_9); // OK
 
         // STRIKETHROUGH LEI
         float leftSuffix_X = x + PDFUtils.getTextWidth(product.getStrikeThroughPrice(), PAGE_FONT_HELVETICA_BOLD, FONT_9) + TEXT_SPACING_2;
-        bottomLeftContent(content, LEI, leftSuffix_X, y + PDFUtils.textHeight(FONT_9, PAGE_FONT_HELVETICA) / 3, FONT_4);
+        bottomLeftContent(content, LEI, leftSuffix_X, y + PDFUtils.textHeight(FONT_9, PAGE_FONT_HELVETICA) / 3, FONT_5);
 
         // PRICE
         bottomRightContent(content, product.getFullPrice(), x - TEXT_SPACING_10, y, width, FONT_15, SODENT_GREEN); // OK

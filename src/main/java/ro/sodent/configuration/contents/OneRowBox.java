@@ -5,9 +5,12 @@ import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import ro.sodent.data.DataProducer;
 import ro.sodent.datamodel.PdfProduct;
 import ro.sodent.utils.PDFUtils;
+import ro.sodent.utils.TextUtils;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import static ro.sodent.constants.PdfConstants.*;
 
@@ -25,8 +28,10 @@ public class OneRowBox extends GenericContentType {
     private final PDDocument document;
     private final PDPageContentStream content;
     private PdfProduct product;
-
     private final DataProducer producer;
+
+    private static final int namingLineLength = 35;
+    private static final int characteristicsLineLength = 55;
 
     public OneRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
@@ -50,10 +55,14 @@ public class OneRowBox extends GenericContentType {
         // Insert the image in the left half of the box and center it
         centeredImage(document, content, product.getImagePath(), x, y, width / 2, height, false, false);
 
+        List<String> namingLines = TextUtils.splitString(product.getProductNameLine1(), namingLineLength);
+
+        List<String> characteristicsList = product.getCharacteristics().stream().map(characteristics -> TextUtils.trimString(characteristics, characteristicsLineLength)).collect(Collectors.toList());
+
         // Insert naming and description if the right half of the box and center it
         leftCenteredCharacteristics(content,
-                Arrays.asList(product.getProductNameLine1(), product.getProductNameLine2()),
-                Arrays.asList(product.getProductDescLine1(), product.getProductDescLine2(), product.getProductNameLine1(), product.getProductNameLine2()),
+                Arrays.asList(namingLines.get(0), namingLines.get(1)),
+                characteristicsList,
                 x + width / 2,
                 y,
                 width,

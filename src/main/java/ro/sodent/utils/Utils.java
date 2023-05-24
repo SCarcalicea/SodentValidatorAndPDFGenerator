@@ -18,19 +18,20 @@ public class Utils {
     public static Map<String, List<PdfProduct>> moveProductsIntoGroups(List<PdfProduct> products) {
         Map<String, List<PdfProduct>> groupedProducts = new HashMap<>();
 
-        List<String> consecutiveIntegers = IntStream.rangeClosed(1, 9)
+        List<String> consecutiveIntegers = IntStream.rangeClosed(1, 99)
                 .boxed()
                 .map(Object::toString)
                 .collect(Collectors.toList());
 
         for(String group : consecutiveIntegers) {
             groupedProducts.putAll(products.stream()
-                    .filter(prod -> prod.getProductNameLine1().startsWith(group))
-                    .collect(Collectors.groupingBy(prod -> prod.getProductNameLine1().substring(0, 1))));
+                    .filter(prod -> prod.getProductDescLine1().startsWith("Grup" + group))
+                    .collect(Collectors.groupingBy(prod -> prod.getProductDescLine1().substring(4, 5))));
         }
 
         List<PdfProduct> productsFromGroups = groupedProducts.values().stream()
                 .flatMap(Collection::stream)
+                .peek(product -> product.setProductDescLine1(product.getProductDescLine1().substring(6)))
                 .collect(Collectors.toList());
 
         for(PdfProduct product : productsFromGroups) {

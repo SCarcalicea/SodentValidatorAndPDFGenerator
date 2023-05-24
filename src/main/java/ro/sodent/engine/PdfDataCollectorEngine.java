@@ -53,7 +53,7 @@ public class PdfDataCollectorEngine {
         String discount = item.select("div.promotii").text();
         String discountedItemCount = " ";
         String productName = item.select("div.titlu-produs").text();
-        List<String> nameLines = splitString(productName);
+        List<String> nameLines = List.of(productName);
         String newPrice = item.select("div.pret").text();
         String oldPrice = item.select("div.pretv").text();
         String imagePathUuid = extractImage(item.select("img").attr("data-src"));
@@ -110,8 +110,8 @@ public class PdfDataCollectorEngine {
                 .productNameLine2(spaceOrValue(nameLines.size() > 1 ? nameLines.get(1) : " "))
                 .productDescLine1(descriere)
                 .characteristics(characteristicsList)
-                .strikeThroughPrice(spaceOrValue(oldPrice))
-                .fullPrice(spaceOrValue(newPrice))
+                .strikeThroughPrice(formatPrice(spaceOrValue(oldPrice)))
+                .fullPrice(formatPrice(spaceOrValue(newPrice)))
                 .build();
     }
 
@@ -135,25 +135,6 @@ public class PdfDataCollectorEngine {
         out.close();
 
         return imageLocation;
-    }
-
-    public static List<String> splitString(String input) {
-        int numberOfCharactersPerRow = 25;
-        if (input.length() <= numberOfCharactersPerRow) {
-            return Collections.singletonList(input);
-        } else {
-            int splitIndex = input.substring(0, numberOfCharactersPerRow).lastIndexOf(' ');
-            if (splitIndex == -1) {
-                // If no space found, split at 22 characters
-                splitIndex = numberOfCharactersPerRow - 1;
-            }
-            String firstLine = input.substring(0, splitIndex);
-            String secondLine = input.substring(splitIndex).trim();
-            if (secondLine.length() > numberOfCharactersPerRow) {
-                secondLine = secondLine.substring(0, numberOfCharactersPerRow) + " ...";
-            }
-            return Arrays.asList(firstLine, secondLine);
-        }
     }
 
     public static void deleteJpgFiles() {
@@ -197,5 +178,12 @@ public class PdfDataCollectorEngine {
         }
 
         return imagePath;
+    }
+
+    private static String formatPrice(String price) {
+        if (price.toLowerCase().indexOf("LEI".toLowerCase()) > 0) {
+            return price.substring(0, price.indexOf("LEI"));
+        }
+        return price;
     }
 }

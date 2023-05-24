@@ -46,7 +46,7 @@ public class PDFUtils {
 
     // TESTED METHODS WHICH WORK FINE
     public static void drawTextAtLocation(PDPageContentStream contentStream, String text, float x, float y, PDFont font, float fontSize, Color color, boolean isStrikeThrough) throws IOException {
-        if (isStrikeThrough) {
+        if (isStrikeThrough && !text.equalsIgnoreCase("lei")) {
             float priceWidth = PDFUtils.getTextWidth(text, PAGE_FONT_HELVETICA, fontSize);
             float priceHeight = PDFUtils.textHeight(fontSize, PAGE_FONT_HELVETICA);
             strikeThrough(contentStream, x, x + priceWidth, y + (priceHeight/3));
@@ -69,7 +69,7 @@ public class PDFUtils {
     }
 
     private static void insertTransparentPng(PDDocument document, PDPageContentStream contentStream, String imageFilePath, float x, float y) throws IOException {
-        insertTransparentPngCustomSize(document, contentStream, imageFilePath, x, y + TOOTH_COMPENSATION_Y, TOOTH_WIDTH, TOOTH_HEIGHT);
+        insertTransparentPngCustomSize(document, contentStream, imageFilePath, x, y, TOOTH_WIDTH, TOOTH_HEIGHT);
     }
 
     public static void insertTransparentPngCustomSize(PDDocument document, PDPageContentStream contentStream, String imageFilePath, float x, float y, float width, float height) throws IOException {
@@ -168,9 +168,11 @@ public class PDFUtils {
         }
 
         drawRectangleWithContent(document, contentStream, firstBoxContent, stepX, y, firstRectangleWidth, height, color);
+        firstBoxContent.requestNewProduct();
 
         stepX = stepX + firstRectangleWidth + HORIZONTAL_BOX_SPACING;
         drawRectangleWithContent(document, contentStream, secondBoxContent, stepX, y, singleWidth, height, color);
+        secondBoxContent.requestNewProduct();
     }
 
     public static void drawHeader(PDDocument document, PDPageContentStream contentStream, PDPage page, float headerHeight) throws IOException {
@@ -196,7 +198,7 @@ public class PDFUtils {
         );
 
         // Text part of the LOGO
-        float logo_X = EDGE_SPACING + LOGO_WIDTH + TEXT_SPACING_5;
+        float logo_X = EDGE_SPACING + LOGO_WIDTH + TEXT_SPACING_10;
         float logo_Y = pageSize.getHeight() - (headerHeight - textHeight(FONT_18, PAGE_FONT_HELVETICA) / 2);
         drawTextAtLocation(contentStream, SODENT, logo_X, logo_Y, ADVENT_PRO, FONT_18, Color.WHITE, false);
 
@@ -238,8 +240,8 @@ public class PDFUtils {
                 document,
                 contentStream,
                 LOGO_PATH,
-                imageX,
-                0
+                imageX - TEXT_SPACING_5,
+                0 + TOOTH_COMPENSATION_Y
         );
     }
 
@@ -260,7 +262,14 @@ public class PDFUtils {
      */
     public static float textWidth(String text, float fontSize) throws IOException {
         float fontMatrixScale = 1000f / PAGE_FONT_HELVETICA_BOLD.getFontDescriptor().getFontBoundingBox().getWidth(); // Get the font matrix scale for Helvetica
-        float width = PAGE_FONT_HELVETICA_BOLD.getStringWidth(text) * fontMatrixScale;
+        float width = 0;
+        try {
+            width = PAGE_FONT_HELVETICA_BOLD.getStringWidth(text) * fontMatrixScale;
+        } catch (Exception e) {
+            System.out.println("Textul nu este suportat: " + text);
+            text = " ";
+            width = PAGE_FONT_HELVETICA_BOLD.getStringWidth(text) * fontMatrixScale;
+        }
         return (width / 1000f * fontSize);
     }
 
