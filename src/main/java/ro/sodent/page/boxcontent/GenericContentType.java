@@ -94,6 +94,30 @@ public abstract class GenericContentType {
 
     }
 
+    public void centeredBoxedContent(PDPageContentStream contentStream, String text, float x, float y, float fontSize, float centeringY, Color textColor, PDType1Font fontStyle) throws IOException {
+
+        String spacedText = "   " + text + "   ";
+        float textWidth = PDFUtils.getTextWidth(spacedText, fontStyle, fontSize);
+        float textHeight = PDFUtils.textHeight(fontSize + 2, fontStyle);
+
+        contentStream.addRect(
+                x,
+                y,
+                textWidth,
+                textHeight
+        );
+
+        PDFUtils.drawTextAtLocation(
+                contentStream,
+                spacedText,
+                x,
+                y + centeringY,
+                fontStyle,
+                fontSize,
+                textColor, false);
+
+    }
+
     public void centeredDescription(PDPageContentStream contentStream, java.util.List<String> twoLineDescription, float x, float y, float width, float font) throws IOException {
         java.util.List<String> formattedList = formattList(twoLineDescription);
         String firstLine = formattedList.get(0);
@@ -112,6 +136,28 @@ public abstract class GenericContentType {
                 PAGE_FONT_HELVETICA,
                 font,
                 Color.BLACK, false);
+    }
+
+    /**
+     * This code will place one line of text inside a box, on the top row and center it
+     * The line of text will be prefixed with: Pret standard: XX
+     */
+    public void centeredOneLineText(PDPageContentStream contentStream, String text, float x, float y, float width, float height) throws IOException {
+        float prefixX = x + (width - PDFUtils.textWidth("Pret standard:" + text, FONT_8)) / 2;
+        PDFUtils.drawTextAtLocation(contentStream,
+                "Pret standard:",
+                prefixX,
+                y + height - PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA),
+                PAGE_FONT_HELVETICA,
+                FONT_8,
+                Color.BLACK, false);
+
+        PDFUtils.drawTextAtLocation(contentStream, text,
+                prefixX + PDFUtils.textWidth("Pret standard:" + text, FONT_8),
+                y + height - PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA),
+                PAGE_FONT_HELVETICA,
+                FONT_8,
+                SODENT_GREEN, false);
     }
 
     public void centeredNaming(PDPageContentStream contentStream, List<String> twoLineNaming, float x, float y, float width, float font, PDType1Font fontStyle) throws IOException {
