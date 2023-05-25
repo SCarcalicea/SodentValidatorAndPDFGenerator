@@ -10,7 +10,6 @@ import java.util.*;
 public class DataProducer implements GenericProducer {
 
     private static final LinkedList<PdfProduct> simpleProducts = new LinkedList<>();
-
     private static final List<PdfProduct> dummyProductList = new ArrayList<>();
     private static final LinkedList<ProductPair> combinedProducts = new LinkedList<>();
     private static final LinkedList<PdfProduct> characteristicsProducts = new LinkedList<>();

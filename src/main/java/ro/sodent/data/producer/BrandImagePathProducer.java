@@ -22,6 +22,7 @@ public class BrandImagePathProducer implements GenericProducer {
             for (File file : files) {
                 brandImagePaths.add(file.getAbsolutePath());
             }
+            brandImagePaths.sort(String::compareToIgnoreCase);
         } else {
             System.out.println("Nu se pot incarca imaginile pentru brand-uri: " + executionPath);
         }

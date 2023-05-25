@@ -102,7 +102,7 @@ public class PdfDataExtractor {
 
         return PdfProduct.builder()
                 .discountedItems(spaceOrValue(discountedItemCount))
-                .discountPercentage(spaceOrValue(discount))
+                .discountPercentage(roundPercenatge(spaceOrValue(discount)))
                 .productLink(Links.HOST + spaceOrValue(productLink))
                 .imagePath(imagePathUuid)
                 .brandImagePath(retrieveBrandImagePath(producator))
@@ -110,8 +110,8 @@ public class PdfDataExtractor {
                 .productNameLine2(spaceOrValue(nameLines.size() > 1 ? nameLines.get(1) : " "))
                 .productDescLine1(descriere)
                 .characteristics(characteristicsList)
-                .strikeThroughPrice(formatPrice(spaceOrValue(oldPrice)))
-                .fullPrice(formatPrice(spaceOrValue(newPrice)))
+                .strikeThroughPrice(roundPrice(formatPrice(spaceOrValue(oldPrice))))
+                .fullPrice(roundPrice(formatPrice(spaceOrValue(newPrice))))
                 .build();
     }
 
@@ -182,8 +182,36 @@ public class PdfDataExtractor {
 
     private static String formatPrice(String price) {
         if (price.toLowerCase().indexOf("LEI".toLowerCase()) > 0) {
-            return price.substring(0, price.indexOf("LEI"));
+            return price.substring(0, price.indexOf("LEI")).trim();
         }
-        return price;
+        return price.trim();
+    }
+
+    private static String roundPrice(String price) {
+        if (price.isEmpty()) {
+            return price;
+        }
+
+        try {
+            long roundedValue = Math.round(Double.parseDouble(price));
+            return String.valueOf(roundedValue);
+        } catch (Exception e) {
+            System.out.println("Nu se poate rotunji pretul: " + price);
+            return price;
+        }
+    }
+
+    private static String roundPercenatge(String percentage) {
+        if (percentage.isEmpty() || percentage.equalsIgnoreCase(" ")) {
+            return percentage;
+        }
+
+        try {
+            long roundedValue = Math.round(Double.parseDouble(percentage.substring(0, percentage.length() - 1).trim()));
+            return roundedValue + "%";
+        } catch (Exception e) {
+            System.out.println("Nu se poate rotunji discount-ul: " + percentage);
+            return percentage;
+        }
     }
 }

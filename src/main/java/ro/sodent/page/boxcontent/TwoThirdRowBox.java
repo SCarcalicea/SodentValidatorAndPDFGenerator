@@ -117,6 +117,7 @@ public class TwoThirdRowBox extends GenericContentType {
     }
 
     private String addPrices(String leftPrice, String rightPrice) {
-        return String.valueOf((Double.parseDouble(leftPrice) + Double.parseDouble(rightPrice)));
+        long roundedValue = Math.round((Double.parseDouble(leftPrice) + Double.parseDouble(rightPrice)));
+        return String.valueOf(roundedValue);
     }
 }

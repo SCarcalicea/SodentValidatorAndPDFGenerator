@@ -24,7 +24,7 @@ public class PdfPageGenerator {
         this.pagesConfiguration = pagesConfiguration;
     }
 
-    public List<PDPage> generatePdfPages(PDDocument document) throws IOException {
+    public List<PDPage> generatePdfPages(PDDocument document, Map<String, String> orderOfPrinting) throws IOException {
 
         if (!validateDataProducer()) {
             System.out.println("Nu sunt suficiente produse pentru generarea PDF-ului!!!");
@@ -37,15 +37,13 @@ public class PdfPageGenerator {
         List<PDPage> brandsPages = new ArrayList<>();
         List<PDPage> coverPages = new ArrayList<>();
 
-        for (PageType pageTypes : PageType.values()) {
-            Integer configPages = pagesConfiguration.get(pageTypes);
-            GenericPageGenerator pageGenerator = pageGeneratorFactory.getContentType(pageTypes);
-            if (pageTypes.equals(PageType.BRANDS)) {
-                brandsPages.addAll(pageGenerator.generatePdf(document, configPages, dataProducer));
-            } else if (pageTypes.equals(PageType.COVERS)){
-                coverPages.addAll(pageGenerator.generatePdf(document, configPages, dataProducer));
-            } else {
-                pages.addAll(pageGenerator.generatePdf(document, configPages, dataProducer));
+        if (orderOfPrinting != null && !orderOfPrinting.isEmpty()) {
+            for (Map.Entry<String, String> pageType : orderOfPrinting.entrySet()) {
+                generatePageContentBasedOnType(document, pageGeneratorFactory, pages, brandsPages, coverPages, PageType.valueOf(pageType.getValue()));
+            }
+        } else {
+            for (PageType pageTypes : PageType.values()) {
+                generatePageContentBasedOnType(document, pageGeneratorFactory, pages, brandsPages, coverPages, pageTypes);
             }
         }
 
@@ -58,6 +56,18 @@ public class PdfPageGenerator {
         pages.addAll(brandsPages);
 
         return pages;
+    }
+
+    private void generatePageContentBasedOnType(PDDocument document, PageTypeFactory pageGeneratorFactory, List<PDPage> pages, List<PDPage> brandsPages, List<PDPage> coverPages, PageType pageTypes) throws IOException {
+        Integer configPages = pagesConfiguration.get(pageTypes);
+        GenericPageGenerator pageGenerator = pageGeneratorFactory.getContentType(pageTypes);
+        if (pageTypes.equals(PageType.BRANDS)) {
+            brandsPages.addAll(pageGenerator.generatePdf(document, configPages, dataProducer));
+        } else if (pageTypes.equals(PageType.COVERS)){
+            coverPages.addAll(pageGenerator.generatePdf(document, configPages, dataProducer));
+        } else {
+            pages.addAll(pageGenerator.generatePdf(document, configPages, dataProducer));
+        }
     }
 
     private boolean validateDataProducer() {

@@ -28,7 +28,7 @@ public class PdfConstants {
     public static final float BRAND_HEIGHT_BIG = 48f;
     public static final float BRAND_WIDTH_BIG = 134.7f;
 
-    public static final int BRAND_IMAGES_PER_PAGE = 24;
+    public static final int BRAND_IMAGES_PER_PAGE = 50;
     public static final int BRANDS_PAGE_IMAGE_HEIGHT = 32;
     public static final int BRANDS_PAGE_IMAGE_WIDTH = 89;
 

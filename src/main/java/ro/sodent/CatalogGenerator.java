@@ -7,9 +7,12 @@ import ro.sodent.data.producer.DataProducer;
 import ro.sodent.data.extractor.PdfDataExtractor;
 import ro.sodent.page.generators.PdfPageGenerator;
 
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Properties;
 
 public class CatalogGenerator {
 
@@ -18,7 +21,7 @@ public class CatalogGenerator {
         Map<PageType, Integer> configs = StartUpConfigs.configureAndConfirm();
         PdfPageGenerator generator = new PdfPageGenerator(new DataProducer(), configs);
         PDDocument document = new PDDocument();
-        List<PDPage> generatedPages = generator.generatePdfPages(document);
+        List<PDPage> generatedPages = generator.generatePdfPages(document, loadProperties());
 
         if (generatedPages != null) {
             // Save document to file
@@ -29,5 +32,27 @@ public class CatalogGenerator {
         }
 
         PdfDataExtractor.deleteJpgFiles();
+    }
+
+    public static Map<String, String> loadProperties() {
+        Properties properties = new Properties();
+        try {
+            FileInputStream fileInputStream = new FileInputStream("configuration.properties");
+            properties.load(fileInputStream);
+            fileInputStream.close();
+        } catch (IOException e) {
+            System.out.println("Fisier-ul de proprietati nu se poate incarca!!!");
+        }
+
+        Map<String, String> hashMap = new HashMap<>();
+        if (!properties.isEmpty()) {
+            for (String propertyName : properties.stringPropertyNames()) {
+                String propertyValue = properties.getProperty(propertyName);
+                hashMap.put(propertyName, propertyValue);
+            }
+        }
+
+        return hashMap;
+
     }
 }
