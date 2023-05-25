@@ -4,106 +4,110 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="First catalog generation using products from the website.">
-      <change afterPath="$PROJECT_DIR$/brand_images/3 Tech.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/3M.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Acteon.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Bien Air.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Bisco.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Cerkamed.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Clinic Air.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Coltene Whaledent.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/DMG.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Dentiad.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Dentsply Sirona.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Dia Dent.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Directa.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/EMS.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Euronda.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Fanta.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Frank Dental.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/GC.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Ivoclar Vivadent.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Kerr.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/LM.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Larident.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Medenta.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Medi Stock.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Meta Biomed.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Morita.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Muller Omicron.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/NSK.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/New stetic.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Nordin.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/OCC.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Over Fibers.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Pentron.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Polirapid.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Prevest.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/R&amp;S.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Roeko.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/SMI.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Schulke.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Septodont.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Sogeva.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Spident.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Swe Dent.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Sybron Endo.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/TOR.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Tribest.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Ultradent.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/VDW.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Voco.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Woodpecker.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/Zirk.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/brand_images/kavo.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cover_images/coperta_fata.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cover_images/coperta_spate.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/StartUpConfigs.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/BrandImagePathProducer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/CoverImagePathProducer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/GenericProducer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/BrandRwoBox.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/CoverRwoBox.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/BrandsPageGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/CoverPageGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/ProductGroupingUtil.java" afterDir="false" />
+    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Fixed the build of the jar with dependencies.">
+      <change afterPath="$PROJECT_DIR$/brand_images/AKZENTA.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/ANGELUS.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/BAUSCH.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/CENTRIX.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/Clinique.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/DR.MAYER.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/HAHNENKRATT.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/HERAEUS KULZER.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/ITENA.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/Jota.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/KENDA.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/Kuraray Noritake.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/LARIDENT.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/MICRODONT.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/SEPTODONT.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/Shofu.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/Towne.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/W&amp;H.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/brand_images/ZHERMACK.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Aegis.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Anger G&amp;A.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/BRAUN.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Blue Tech.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/CRANBERRY.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Carelife.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Curasept.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/DENTAL LIFE SCIENCES.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/DETAX.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/DRENDEL+ZWEILING.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Dentech.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Dharma Research Inc.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/DoriDent.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Dr.Protect.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/ENDOSTAR.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Fertisol.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Fima Instruments.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/ICANCLAVE.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/MAJOR.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/MAXTER.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/MEDIBASE.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/MEXPO INTERNATIONAL INC.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/MICROBRUSH.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Mascia Brunelli.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/NATURAL DESIGN.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Nordiska.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/POLDENT.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/PRIMA.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Pluss.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/R&amp;S.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Ronvig.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/SDI.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/SPECORE.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Serag Wiessner.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/TPC.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Tehno Dent.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/producatori/Tosi.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/testpage/NewModelTestClass.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/CatalogGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/CatalogGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/SodentValidatorMain.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/EightProductsPage.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/PageNumbersFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/factories/PageNumbersFactory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/PageTypeFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/factories/PageTypeFactory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TenProductsPage.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/ThreeProductsPage.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TwelveProductsPage.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/TwoProductsPage.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/DummyRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/DummyRowBox.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/GenericContentType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/GenericContentType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/HalfRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/HalfRowBox.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/OneRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/OneRowBox.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/OneThirdRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/OneThirdRowBox.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/configuration/contents/TwoThirdRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/TwoThirdRowBox.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PageType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PageType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PdfConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PdfConstants.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/data/DataProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/DataProducer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/data/ProductPair.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/ProductPair.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/datamodel/PdfProduct.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/model/PdfProduct.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/datamodel/Product.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/model/Product.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/datamodel/ProductVariants.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/model/ProductVariants.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/engine/PdfDataCollectorEngine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/extractor/PdfDataExtractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/export/ExportToExcel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/export/ExportToExcel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/generator/EightProductsPageGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/EightProductsPageGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/generator/GenericPageGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/GenericPageGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/generator/PdfPageGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/PdfPageGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/generator/TenProductsPageGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/TenProductsPageGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/generator/ThreeProductsPageGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/ThreeProductsPageGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/generator/TwelveProductsPageGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/TwelveProductsPageGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/generator/TwoProductsPageGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/TwoProductsPageGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/TextUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/TextUtils.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/Utils.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/3 Tech.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/3TECH.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Acteon.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/Acteon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Bien Air.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/BIEN AIR.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Bisco.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/BISCO.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Cerkamed.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/CERKAMED.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Clinic Air.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/CLINICAIR.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Coltene Whaledent.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/COLTENE.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Dentiad.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/DENTAID.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Dentsply Sirona.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/DENTSPLY SIRONA.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Dia Dent.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/Dia Dent.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Directa.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/DIRECTA.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Euronda.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/EURONDA.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Fanta.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/Fanta.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Frank Dental.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/Frank Dental.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Ivoclar Vivadent.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/IVOCLAR VIVADENT.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Kerr.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/KERR.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/LM.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/LM DENTAL.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Larident.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Medenta.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/MEDENTA.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Medi Stock.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/MEDISTOCK.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Meta Biomed.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/META BIOMED.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Morita.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/MORITA.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Muller Omicron.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/M�ller-Omicron.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/New stetic.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/New Stetic.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Nordin.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/NORDIN.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Over Fibers.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/OVERFIBERS.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Pentron.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/PENTRON.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Polirapid.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/Polirapid.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Prevest.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/Prevest.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/R&amp;S.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Roeko.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/ROEKO.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Schulke.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/SCHULKE &amp; MAYR.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Septodont.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Sogeva.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/Sogeva.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Spident.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/Spident.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Swe Dent.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/Swedent.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Sybron Endo.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/SYBRON ENDO.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/TOR.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/TOR VM.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Tribest.png" beforeDir="false" afterPath="$PROJECT_DIR$/producatori/Tribest.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Ultradent.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/ULTRADENT.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Voco.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/VOCO.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Woodpecker.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/WOODPECKER.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/Zirk.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/Zirc.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brand_images/kavo.png" beforeDir="false" afterPath="$PROJECT_DIR$/brand_images/KAVO.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/DataProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/DataProducer.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -151,7 +155,7 @@
     "WebServerToolWindowFactoryState": "false",
     "dart.analysis.tool.window.visible": "false",
     "git-widget-placeholder": "feature/catalog__generator",
-    "last_opened_file_path": "/Users/csorin/IdeaProjects/SodentValidatorAndPDFGenerator",
+    "last_opened_file_path": "/Users/csorin/IdeaProjects/SodentValidatorAndPDFGenerator/brand_images",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -165,10 +169,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/brand_images" />
+      <recent name="$PROJECT_DIR$/producatori" />
       <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/src/main/java/ro/sodent/generator" />
       <recent name="C:\Users\SCarcalicea\IdeaProjects\SodentValidatorAndPDFGenerator" />
-      <recent name="C:\Users\SCarcalicea\IdeaProjects\SodentValidator" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/cover_images" />
@@ -401,7 +406,28 @@
       <option name="project" value="LOCAL" />
       <updated>1684940966454</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="Generate covers and brand pages.">
+      <created>1684961822451</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1684961822451</updated>
+    </task>
+    <task id="LOCAL-00020" summary="Small bugfixes">
+      <created>1684962588014</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1684962588014</updated>
+    </task>
+    <task id="LOCAL-00021" summary="Fixed the build of the jar with dependencies.">
+      <created>1684964795350</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1684964795350</updated>
+    </task>
+    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -437,7 +463,10 @@
     <MESSAGE value="Preparing the design for the final phase." />
     <MESSAGE value="Refactorization for the preparation of the print using real product information." />
     <MESSAGE value="First catalog generation using products from the website." />
-    <option name="LAST_COMMIT_MESSAGE" value="First catalog generation using products from the website." />
+    <MESSAGE value="Generate covers and brand pages." />
+    <MESSAGE value="Small bugfixes" />
+    <MESSAGE value="Fixed the build of the jar with dependencies." />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed the build of the jar with dependencies." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -469,12 +498,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/CoverRwoBox.java</url>
-          <line>25</line>
-          <option name="timeStamp" value="78" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/CoverRwoBox.java</url>
-          <line>32</line>
+          <line>28</line>
           <option name="timeStamp" value="79" />
         </line-breakpoint>
       </breakpoints>
