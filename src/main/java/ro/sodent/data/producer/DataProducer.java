@@ -19,47 +19,47 @@ public class DataProducer implements GenericProducer {
     }
 
     public void init() throws IOException {
-//        List<PdfProduct> products = PdfDataExtractor.collectDiscountedProducts();
-//        Map<String, List<PdfProduct>> groupedProducts = ProductGroupingUtil.moveProductsIntoGroups(products);
-//        simpleProducts.addAll(products);
-//
-//        removeInvalidProducts();
-//
-//        for (Map.Entry<String, List<PdfProduct>> entry: groupedProducts.entrySet()) {
-//            List<PdfProduct> pairs = entry.getValue();
-//            if (pairs.size() == 1) {
-//                combinedProducts.add(ProductPair.builder().leftProduct(pairs.get(0)).rightProduct(pairs.get(0)).build());
-//            } else if (pairs.size() == 2) {
-//                combinedProducts.add(ProductPair.builder().leftProduct(pairs.get(0)).rightProduct(pairs.get(1)).build());
-//            } else {
-//                System.out.println("Forma incorecta de pereche de produse: " + pairs.size());
-//            }
-//        }
-//
-//        for (PdfProduct simpleProduct : simpleProducts) {
-//            if (simpleProduct.getCharacteristics() != null && simpleProduct.getCharacteristics().size() > 0) {
-//                characteristicsProducts.addLast(simpleProduct);
-//            }
-//        }
-//
-//        for (PdfProduct toRemove : characteristicsProducts) {
-//            simpleProducts.remove(toRemove);
-//        }
+        List<PdfProduct> products = PdfDataExtractor.collectDiscountedProducts();
+        Map<String, List<PdfProduct>> groupedProducts = ProductGroupingUtil.moveProductsIntoGroups(products);
+        simpleProducts.addAll(products);
+
+        removeInvalidProducts();
+
+        for (Map.Entry<String, List<PdfProduct>> entry: groupedProducts.entrySet()) {
+            List<PdfProduct> pairs = entry.getValue();
+            if (pairs.size() == 1) {
+                combinedProducts.add(ProductPair.builder().leftProduct(pairs.get(0)).rightProduct(pairs.get(0)).build());
+            } else if (pairs.size() == 2) {
+                combinedProducts.add(ProductPair.builder().leftProduct(pairs.get(0)).rightProduct(pairs.get(1)).build());
+            } else {
+                System.out.println("Forma incorecta de pereche de produse: " + pairs.size());
+            }
+        }
+
+        for (PdfProduct simpleProduct : simpleProducts) {
+            if (simpleProduct.getCharacteristics() != null && simpleProduct.getCharacteristics().size() > 0) {
+                characteristicsProducts.addLast(simpleProduct);
+            }
+        }
+
+        for (PdfProduct toRemove : characteristicsProducts) {
+            simpleProducts.remove(toRemove);
+        }
 
         // This is the product which will be written on a box which is outside from the content of the PDF page
         // The first box is usually drawn with a bigger border and that is not ok.
         dummyProductList.add(
                 PdfProduct.builder()
                         .productLink("www.sodent.ro")
-                        .productNameLine1("Denumire linia numarul 1")
-                        .productNameLine2("Denumire linia numarul 2")
-                        .productDescLine1("Descriere linia numarul 1")
-                        .productDescLine2("Descriere linia numarul 2")
-                        .strikeThroughPrice("12345")
+                        .productNameLine1("Denumire linia numarul 112345 Denumire linia numarul 2")
+                        .productNameLine2("")
+                        .productDescLine1("Descriere linia numarul 11234 Descriere linia numarul 2")
+                        .productDescLine2("")
+                        .strikeThroughPrice("30")
                         .fullPrice("12344")
                         .brandImagePath("/base_images/brandImage.png")
                         .characteristics(Arrays.asList("Caracteristici 1", "Caracteristici 2 "))
-                        .discountPercentage("-20%")
+                        .discountPercentage("-17%")
                         .imagePath("/base_images/12_pe_pagina.jpg")
                         .build()
         );

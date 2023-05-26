@@ -94,16 +94,15 @@ public abstract class GenericContentType {
 
     }
 
-    public void centeredBoxedContent(PDPageContentStream contentStream, String text, float x, float y, float fontSize, float centeringY, Color textColor, PDType1Font fontStyle) throws IOException {
+    public void centeredBoxedContent(PDPageContentStream contentStream, String text, float x, float y, float fontSize, float centeringY, Color textColor, PDType1Font fontStyle, float boxWidth) throws IOException {
 
         String spacedText = "   " + text + "   ";
-        float textWidth = PDFUtils.getTextWidth(spacedText, fontStyle, fontSize);
         float textHeight = PDFUtils.textHeight(fontSize + 2, fontStyle);
 
         contentStream.addRect(
                 x,
                 y,
-                textWidth,
+                boxWidth,
                 textHeight
         );
 
@@ -142,21 +141,22 @@ public abstract class GenericContentType {
      * This code will place one line of text inside a box, on the top row and center it
      * The line of text will be prefixed with: Pret standard: XX
      */
-    public void centeredOneLineText(PDPageContentStream contentStream, String text, float x, float y, float width, float height) throws IOException {
-        float prefixX = x + (width - PDFUtils.textWidth("Pret standard:" + text, FONT_8)) / 2;
+    public void centeredOneLineText(PDPageContentStream contentStream, String text, float x, float y, float width, float height, float fontSize) throws IOException {
+        float prefixX = x + (width - PDFUtils.textWidth("Pret standard:" + text, fontSize)) / 2;
+        float offsetY = 2;
         PDFUtils.drawTextAtLocation(contentStream,
                 "Pret standard:",
                 prefixX,
-                y + height - PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA),
+                y + height - PDFUtils.textHeight(fontSize + offsetY, PAGE_FONT_HELVETICA),
                 PAGE_FONT_HELVETICA,
-                FONT_8,
+                fontSize,
                 Color.BLACK, false);
 
         PDFUtils.drawTextAtLocation(contentStream, text,
-                prefixX + PDFUtils.textWidth("Pret standard:" + text, FONT_8),
-                y + height - PDFUtils.textHeight(FONT_8, PAGE_FONT_HELVETICA),
+                prefixX + PDFUtils.textWidth("Pret standard:" + text, fontSize),
+                y + height - PDFUtils.textHeight(fontSize + offsetY, PAGE_FONT_HELVETICA),
                 PAGE_FONT_HELVETICA,
-                FONT_8,
+                fontSize,
                 SODENT_GREEN, false);
     }
 
@@ -268,7 +268,7 @@ public abstract class GenericContentType {
         float innerHeight = 70; // height of the inner rectangle
         float innerY = centerY - (innerHeight / 2);
 
-        centeredNaming(contentStream, descriptionLines, x + width/2, innerY, width/2, FONT_10, PAGE_FONT_HELVETICA);
+        centeredNaming(contentStream, descriptionLines, x + width/2, innerY, width/2, FONT_9, PAGE_FONT_HELVETICA);
     }
 
     public void leftCenteredCharacteristics(PDPageContentStream contentStream,

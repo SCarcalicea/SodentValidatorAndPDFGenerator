@@ -4,13 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Update producers images, implemented custom config ordering.">
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/ComplexHalfRowBox.java" afterDir="false" />
+    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Configuration 6 implementation complete. &#10;&#10;TODO: Integrate it into the full catalog generator and retrieve missing information from product (the bottom information: cantitate, pret redus and ai economisit informations).">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/CatalogGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/CatalogGenerator.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/DataProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/DataProducer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/ComplexHalfRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/ComplexHalfRowBox.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/GenericContentType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/GenericContentType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/testpage/NewModelTestClass.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/testpage/NewModelTestClass.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/HalfRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/HalfRowBox.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -344,7 +343,14 @@
       <option name="project" value="LOCAL" />
       <updated>1685043949713</updated>
     </task>
-    <option name="localTasksCounter" value="24" />
+    <task id="LOCAL-00024" summary="Partly implemented configuration 6 of the Catalog generator.">
+      <created>1685049144392</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1685049144392</updated>
+    </task>
+    <option name="localTasksCounter" value="25" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -385,7 +391,9 @@
     <MESSAGE value="Fixed the build of the jar with dependencies." />
     <MESSAGE value="Update producers images" />
     <MESSAGE value="Update producers images, implemented custom config ordering." />
-    <option name="LAST_COMMIT_MESSAGE" value="Update producers images, implemented custom config ordering." />
+    <MESSAGE value="Partly implemented configuration 6 of the Catalog generator." />
+    <MESSAGE value="Configuration 6 implementation complete. &#10;&#10;TODO: Integrate it into the full catalog generator and retrieve missing information from product (the bottom information: cantitate, pret redus and ai economisit informations)." />
+    <option name="LAST_COMMIT_MESSAGE" value="Configuration 6 implementation complete. &#10;&#10;TODO: Integrate it into the full catalog generator and retrieve missing information from product (the bottom information: cantitate, pret redus and ai economisit informations)." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

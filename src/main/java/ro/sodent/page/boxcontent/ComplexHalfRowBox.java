@@ -3,7 +3,6 @@ package ro.sodent.page.boxcontent;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
-import ro.sodent.constants.PdfConstants;
 import ro.sodent.data.model.PdfProduct;
 import ro.sodent.data.producer.DataProducer;
 import ro.sodent.utils.PDFUtils;
@@ -34,8 +33,8 @@ public class ComplexHalfRowBox extends GenericContentType {
     private PdfProduct product;
     private final DataProducer producer;
 
-    private static final int namingLineLength = 26;
-    private static final int descriptionLineLength = 30;
+    private static final int namingLineLength = 30;
+    private static final int descriptionLineLength = 40;
 
     public ComplexHalfRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
@@ -55,7 +54,7 @@ public class ComplexHalfRowBox extends GenericContentType {
 
         topLeftImageContent(document, content, product.getBrandImagePath(), x, y, height);
         topRightContent(content, product.getDiscountPercentage(), x, y, width, height, FONT_12, BOX_MAGIN);
-        centeredOneLineText(content, product.getStrikeThroughPrice(), x, y, width, height);
+        centeredOneLineText(content, product.getStrikeThroughPrice(), x, y, width, height, FONT_10);
 
         // Insert the image in the left half of the box and center it
         centeredImage(document, content, product.getImagePath(), x, y, width / 2, height, false, false);
@@ -66,7 +65,7 @@ public class ComplexHalfRowBox extends GenericContentType {
         List<String> descriptionLines = TextUtils.splitString(product.getProductDescLine1(), descriptionLineLength);
 
         // Insert naming and description if the right half of the box and center it
-        leftCenteredDescription(content, Arrays.asList(descriptionLines.get(0), descriptionLines.get(1)), x, nameDescriptionY, width, height, PdfConstants.FONT_8);
+        leftCenteredDescription(content, Arrays.asList(descriptionLines.get(0), descriptionLines.get(1)), x, nameDescriptionY, width, height, FONT_6);
         leftCenteredNaming(content, Arrays.asList(namingLines.get(0), namingLines.get(1)), x, nameDescriptionY, width, height);
 
 
@@ -79,19 +78,27 @@ public class ComplexHalfRowBox extends GenericContentType {
         float leftOver = width - cantitateWidth - pretRedusWidth - aiEconomisitWidth;
         float starting_X = x + leftOver/2;
 
+        String bucati = "3";
+        String pret = "25";
+        String economie = "13";
+
         // Table Content
         y+= (float) HORIZONTAL_BOX_SPACING;
-        centeredBoxedContent(content, "Cantitate", starting_X, y, fontSize, BOX_MAGIN, Color.BLACK, fontStyle);
-        centeredBoxedContent(content, "Pret redus / bucata", starting_X + cantitateWidth, y, fontSize, BOX_MAGIN, Color.BLACK, fontStyle);
-        centeredBoxedContent(content, "ai economisit", starting_X + cantitateWidth + pretRedusWidth, y, fontSize, BOX_MAGIN, Color.BLACK, fontStyle);
+        centeredBoxedContent(content, "      " + bucati + "       ", starting_X, y, fontSize, BOX_MAGIN, Color.BLACK, PAGE_FONT_HELVETICA_BOLD, cantitateWidth);
+        centeredBoxedContent(content, "          " + appendLei(pret) + "       ", starting_X + cantitateWidth, y, fontSize, BOX_MAGIN, SODENT_GREEN, fontStyle, pretRedusWidth);
+        centeredBoxedContent(content, "      " + appendLei(economie) + "     ", starting_X + cantitateWidth + pretRedusWidth, y, fontSize, BOX_MAGIN, Color.BLACK, fontStyle, aiEconomisitWidth);
 
         // Table Header
         float textHeight = PDFUtils.textHeight(fontSize + 2, fontStyle);
         float starting_Y = y + textHeight;
-        centeredBoxedContent(content, "Cantitate", starting_X, starting_Y, fontSize, BOX_MAGIN, Color.BLACK, PAGE_FONT_HELVETICA);
-        centeredBoxedContent(content, "Pret redus / bucata", starting_X + cantitateWidth, starting_Y, fontSize, BOX_MAGIN, SODENT_GREEN, fontStyle);
-        centeredBoxedContent(content, "ai economisit", starting_X + cantitateWidth + pretRedusWidth, starting_Y, fontSize, BOX_MAGIN, Color.BLACK, fontStyle);
+        centeredBoxedContent(content, "Cantitate", starting_X, starting_Y, fontSize, BOX_MAGIN, Color.BLACK, PAGE_FONT_HELVETICA, cantitateWidth);
+        centeredBoxedContent(content, "Pret redus / bucata", starting_X + cantitateWidth, starting_Y, fontSize, BOX_MAGIN, Color.BLACK, fontStyle, pretRedusWidth);
+        centeredBoxedContent(content, "ai economisit", starting_X + cantitateWidth + pretRedusWidth, starting_Y, fontSize, BOX_MAGIN, Color.BLACK, fontStyle, aiEconomisitWidth);
 
+    }
+
+    private String appendLei(String text) {
+        return text + " lei";
     }
 
     @Override
