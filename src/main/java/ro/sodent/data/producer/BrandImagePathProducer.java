@@ -3,6 +3,7 @@ package ro.sodent.data.producer;
 import ro.sodent.constants.PdfConstants;
 
 import java.io.File;
+import java.util.Comparator;
 import java.util.LinkedList;
 
 public class BrandImagePathProducer implements GenericProducer {
@@ -22,7 +23,7 @@ public class BrandImagePathProducer implements GenericProducer {
             for (File file : files) {
                 brandImagePaths.add(file.getAbsolutePath());
             }
-            brandImagePaths.sort(String::compareToIgnoreCase);
+            brandImagePaths.sort(Comparator.reverseOrder());
         } else {
             System.out.println("Nu se pot incarca imaginile pentru brand-uri: " + executionPath);
         }

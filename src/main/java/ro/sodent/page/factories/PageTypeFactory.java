@@ -16,6 +16,7 @@ public class PageTypeFactory {
         pageTypeMapper.put(PageType.PAGINA_C, new ThreeProductsPageGenerator());
         pageTypeMapper.put(PageType.PAGINA_D, new TwoProductsPageGenerator());
         pageTypeMapper.put(PageType.PAGINA_E, new EightProductsPageGenerator());
+        pageTypeMapper.put(PageType.PAGINA_F, new TenComplexProductsPageGenerator());
         pageTypeMapper.put(PageType.BRANDS, new BrandsPageGenerator());
         pageTypeMapper.put(PageType.COVERS, new CoverPageGenerator());
     }

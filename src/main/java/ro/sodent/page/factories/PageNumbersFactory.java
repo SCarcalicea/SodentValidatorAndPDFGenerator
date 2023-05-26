@@ -17,6 +17,7 @@ public class PageNumbersFactory {
         numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_C, 3);
         numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_D, 2);
         numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_E, 8);
+        numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_F, 10);
         numberOfRequiredProductsPerConfiguration.put(PageType.BRANDS, 0);
         numberOfRequiredProductsPerConfiguration.put(PageType.COVERS, 0);
     }

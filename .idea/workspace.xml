@@ -4,16 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Configuration 6 implementation complete. &#10;&#10;TODO: Integrate it into the full catalog generator and retrieve missing information from product (the bottom information: cantitate, pret redus and ai economisit informations).">
+    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Set default size and length for description for all boxed that are more than 1 per row.">
+      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/TenComplexProductsPageGenerator.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PdfConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PdfConstants.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/data/extractor/PdfDataExtractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/extractor/PdfDataExtractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/data/model/PdfProduct.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/model/PdfProduct.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/configuration.properties" beforeDir="false" afterPath="$PROJECT_DIR$/configuration.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/CatalogGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/CatalogGenerator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/StartUpConfigs.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/StartUpConfigs.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PageType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PageType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/BrandImagePathProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/BrandImagePathProducer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/DataProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/DataProducer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/ComplexHalfRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/ComplexHalfRowBox.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/HalfRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/HalfRowBox.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/OneThirdRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/OneThirdRowBox.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/TwoThirdRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/TwoThirdRowBox.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/factories/PageNumbersFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/factories/PageNumbersFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/factories/PageTypeFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/factories/PageTypeFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/PdfPageGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/PdfPageGenerator.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -89,8 +92,8 @@
       <recent name="$PROJECT_DIR$/images" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="ro.sodent.page.boxcontent" />
       <recent name="ro.sodent.page.generators" />
+      <recent name="ro.sodent.page.boxcontent" />
       <recent name="ro.sodent.data.producer" />
       <recent name="ro.sodent.configuration.contents" />
       <recent name="ro.sodent.configuration" />
@@ -361,7 +364,14 @@
       <option name="project" value="LOCAL" />
       <updated>1685104277162</updated>
     </task>
-    <option name="localTasksCounter" value="26" />
+    <task id="LOCAL-00026" summary="Set default size and length for description for all boxed that are more than 1 per row.">
+      <created>1685110615778</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1685110615778</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -379,7 +389,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Final changes for POC. Design approved and final." />
     <MESSAGE value="Initial commit for Catalog Generator software." />
     <MESSAGE value="Implemented simple configuration generation including simple content generation. All is relative to size and position accordingly." />
     <MESSAGE value="Full implementation of one type of content." />
@@ -404,7 +413,8 @@
     <MESSAGE value="Update producers images, implemented custom config ordering." />
     <MESSAGE value="Partly implemented configuration 6 of the Catalog generator." />
     <MESSAGE value="Configuration 6 implementation complete. &#10;&#10;TODO: Integrate it into the full catalog generator and retrieve missing information from product (the bottom information: cantitate, pret redus and ai economisit informations)." />
-    <option name="LAST_COMMIT_MESSAGE" value="Configuration 6 implementation complete. &#10;&#10;TODO: Integrate it into the full catalog generator and retrieve missing information from product (the bottom information: cantitate, pret redus and ai economisit informations)." />
+    <MESSAGE value="Set default size and length for description for all boxed that are more than 1 per row." />
+    <option name="LAST_COMMIT_MESSAGE" value="Set default size and length for description for all boxed that are more than 1 per row." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -421,7 +431,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/BrandImagePathProducer.java</url>
-          <line>24</line>
+          <line>25</line>
           <option name="timeStamp" value="85" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
@@ -431,18 +441,23 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/CatalogGenerator.java</url>
-          <line>57</line>
+          <line>54</line>
           <option name="timeStamp" value="91" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/data/extractor/PdfDataExtractor.java</url>
-          <line>74</line>
-          <option name="timeStamp" value="96" />
+          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/DataProducer.java</url>
+          <line>34</line>
+          <option name="timeStamp" value="99" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/CatalogGenerator.java</url>
-          <line>21</line>
-          <option name="timeStamp" value="98" />
+          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/PdfPageGenerator.java</url>
+          <line>79</line>
+          <option name="timeStamp" value="100" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/PdfPageGenerator.java</url>
+          <line>103</line>
+          <option name="timeStamp" value="101" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

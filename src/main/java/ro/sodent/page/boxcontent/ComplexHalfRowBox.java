@@ -39,7 +39,7 @@ public class ComplexHalfRowBox extends GenericContentType {
     public ComplexHalfRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
         this.document = document;
-        this.product = producer.retrieveProduct().orElse(null);
+        this.product = producer.retrieveComplexProduct().orElse(null);
         this.producer = producer;
     }
 
@@ -78,15 +78,11 @@ public class ComplexHalfRowBox extends GenericContentType {
         float leftOver = width - cantitateWidth - pretRedusWidth - aiEconomisitWidth;
         float starting_X = x + leftOver/2;
 
-        String bucati = "3";
-        String pret = "25";
-        String economie = "13";
-
         // Table Content
         y+= (float) HORIZONTAL_BOX_SPACING;
-        centeredBoxedContent(content, "      " + bucati + "       ", starting_X, y, fontSize, BOX_MAGIN, Color.BLACK, PAGE_FONT_HELVETICA_BOLD, cantitateWidth);
-        centeredBoxedContent(content, "          " + appendLei(pret) + "       ", starting_X + cantitateWidth, y, fontSize, BOX_MAGIN, SODENT_GREEN, fontStyle, pretRedusWidth);
-        centeredBoxedContent(content, "      " + appendLei(economie) + "     ", starting_X + cantitateWidth + pretRedusWidth, y, fontSize, BOX_MAGIN, Color.BLACK, fontStyle, aiEconomisitWidth);
+        centeredBoxedContent(content, "      " + product.getCantitate() + "       ", starting_X, y, fontSize, BOX_MAGIN, Color.BLACK, PAGE_FONT_HELVETICA_BOLD, cantitateWidth);
+        centeredBoxedContent(content, "          " + appendLei(product.getPretRedusPerBuc()) + "       ", starting_X + cantitateWidth, y, fontSize, BOX_MAGIN, SODENT_GREEN, fontStyle, pretRedusWidth);
+        centeredBoxedContent(content, "      " + appendLei(product.getAiEconomisit()) + "     ", starting_X + cantitateWidth + pretRedusWidth, y, fontSize, BOX_MAGIN, Color.BLACK, fontStyle, aiEconomisitWidth);
 
         // Table Header
         float textHeight = PDFUtils.textHeight(fontSize + 2, fontStyle);
@@ -103,6 +99,6 @@ public class ComplexHalfRowBox extends GenericContentType {
 
     @Override
     public void requestItem() {
-        product = producer.retrieveDummyProduct();
+        product = producer.retrieveComplexProduct().orElse(null);
     }
 }

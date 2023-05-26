@@ -36,6 +36,10 @@ public class StartUpConfigs {
         int pagesForConfig5 = scanner.nextInt();
         configurations.put(PageType.PAGINA_E, pagesForConfig5);
 
+        System.out.println("Introduceti numarul de pagini pentru configuratia 6 (Pagina F):");
+        int pagesForConfig6 = scanner.nextInt();
+        configurations.put(PageType.PAGINA_F, pagesForConfig6);
+
         System.out.println("Doresti sa apara pagina/paginile pentru brand-uri? (Y) / (N)");
         String brands = scanner.nextLine();
         brands = scanner.nextLine();
@@ -50,6 +54,7 @@ public class StartUpConfigs {
         System.out.print("Configuratia 3  (Pagina C)  -> " + pagesForConfig3 + System.lineSeparator());
         System.out.print("Configuratia 4  (Pagina D)  -> " + pagesForConfig4 + System.lineSeparator());
         System.out.print("Configuratia 5  (Pagina E)  -> " + pagesForConfig5 + System.lineSeparator());
+        System.out.print("Configuratia 6  (Pagina F)  -> " + pagesForConfig6 + System.lineSeparator());
         System.out.print("PRODUCATORI     (Pagina X)  -> " + brands + System.lineSeparator());
         System.out.println("!!! Configuratia ce are ca numar de pagini 0 nu va aparea in PDF-ul rezultat. !!!");
         System.out.println(System.lineSeparator());

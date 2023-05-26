@@ -75,6 +75,7 @@ public class PdfPageGenerator {
         int simpleProducts = dataProducer.simpleProductSize();
         int characteristicsProducts = dataProducer.characteristicsProductSize();
         int pairProducts = dataProducer.pairProductSize();
+        int complexProducts = dataProducer.complexProductSize();
 
         PageNumbersFactory pageTypeFactory = new PageNumbersFactory();
         for (Map.Entry<PageType, Integer> configSettings : pagesConfiguration.entrySet()) {
@@ -89,12 +90,17 @@ public class PdfPageGenerator {
                 int requiredProducts = configPages * pageTypeFactory.getNumberOfProductsPerConfiguration(type) / 2;
                 pairProducts -= requiredPairs;
                 simpleProducts -= requiredProducts;
+            } else if (PageType.PAGINA_F == type) {
+                int requiredComplexProducts = configPages * pageTypeFactory.getNumberOfProductsPerConfiguration(type) /2 - 1;
+                int requiredProducts = configPages * pageTypeFactory.getNumberOfProductsPerConfiguration(type) / 2 + 1;
+                complexProducts -= requiredComplexProducts;
+                simpleProducts -= requiredProducts;
             } else {
                 int requiredProducts = configPages * pageTypeFactory.getNumberOfProductsPerConfiguration(type);
                 simpleProducts -= requiredProducts;
             }
         }
 
-        return simpleProducts >= 0 && characteristicsProducts >= 0 && pairProducts >= 0;
+        return simpleProducts >= 0 && characteristicsProducts >= 0 && pairProducts >= 0 && complexProducts >= 0;
     }
 }

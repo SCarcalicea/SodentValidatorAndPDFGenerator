@@ -6,6 +6,7 @@ import ro.sodent.utils.ProductGroupingUtil;
 
 import java.io.IOException;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class DataProducer implements GenericProducer {
 
@@ -13,6 +14,8 @@ public class DataProducer implements GenericProducer {
     private static final List<PdfProduct> dummyProductList = new ArrayList<>();
     private static final LinkedList<ProductPair> combinedProducts = new LinkedList<>();
     private static final LinkedList<PdfProduct> characteristicsProducts = new LinkedList<>();
+
+    private static final LinkedList<PdfProduct> complexDiscountedProducts = new LinkedList<>();
 
     public DataProducer() throws IOException {
         init();
@@ -24,6 +27,16 @@ public class DataProducer implements GenericProducer {
         simpleProducts.addAll(products);
 
         removeInvalidProducts();
+
+        List<PdfProduct> complexDiscounted = simpleProducts.stream()
+                .filter(product -> !product.getCantitate().isEmpty())
+                .collect(Collectors.toList());
+
+        complexDiscountedProducts.addAll(complexDiscounted);
+
+        for (PdfProduct toRemove : complexDiscountedProducts) {
+            simpleProducts.remove(toRemove);
+        }
 
         for (Map.Entry<String, List<PdfProduct>> entry: groupedProducts.entrySet()) {
             List<PdfProduct> pairs = entry.getValue();
@@ -84,6 +97,10 @@ public class DataProducer implements GenericProducer {
         return simpleProducts.size() > 0 ? Optional.of(simpleProducts.pop()) : Optional.empty();
     }
 
+    public Optional<PdfProduct> retrieveComplexProduct() {
+        return complexDiscountedProducts.size() > 0 ? Optional.of(complexDiscountedProducts.pop()) : Optional.empty();
+    }
+
     public Optional<ProductPair> retrievePair() {
         return combinedProducts.size() > 0 ? Optional.of(combinedProducts.pop()) : Optional.empty();
     }
@@ -95,6 +112,8 @@ public class DataProducer implements GenericProducer {
     public int simpleProductSize() {
         return simpleProducts.size();
     }
+
+    public int complexProductSize() { return complexDiscountedProducts.size(); }
 
     public int pairProductSize() {
         return combinedProducts.size();
