@@ -4,19 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Set default size and length for description for all boxed that are more than 1 per row.">
-      <change afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/TenComplexProductsPageGenerator.java" afterDir="false" />
+    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="First print using all configuration and products from website.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/configuration.properties" beforeDir="false" afterPath="$PROJECT_DIR$/configuration.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/CatalogGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/CatalogGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/StartUpConfigs.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/StartUpConfigs.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PageType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/constants/PageType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/BrandImagePathProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/BrandImagePathProducer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/DataProducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/DataProducer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/ComplexHalfRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/ComplexHalfRowBox.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/factories/PageNumbersFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/factories/PageNumbersFactory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/factories/PageTypeFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/factories/PageTypeFactory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/PdfPageGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/PdfPageGenerator.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -371,7 +361,14 @@
       <option name="project" value="LOCAL" />
       <updated>1685110615778</updated>
     </task>
-    <option name="localTasksCounter" value="27" />
+    <task id="LOCAL-00027" summary="First print using all configuration and products from website.">
+      <created>1685112857799</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1685112857799</updated>
+    </task>
+    <option name="localTasksCounter" value="28" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -389,7 +386,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Initial commit for Catalog Generator software." />
     <MESSAGE value="Implemented simple configuration generation including simple content generation. All is relative to size and position accordingly." />
     <MESSAGE value="Full implementation of one type of content." />
     <MESSAGE value="Small refactoring, setting the fonts, centering content, setting edge dimensions for page content, setting bleed on all pages. All the page content is relative to the page size." />
@@ -414,7 +410,8 @@
     <MESSAGE value="Partly implemented configuration 6 of the Catalog generator." />
     <MESSAGE value="Configuration 6 implementation complete. &#10;&#10;TODO: Integrate it into the full catalog generator and retrieve missing information from product (the bottom information: cantitate, pret redus and ai economisit informations)." />
     <MESSAGE value="Set default size and length for description for all boxed that are more than 1 per row." />
-    <option name="LAST_COMMIT_MESSAGE" value="Set default size and length for description for all boxed that are more than 1 per row." />
+    <MESSAGE value="First print using all configuration and products from website." />
+    <option name="LAST_COMMIT_MESSAGE" value="First print using all configuration and products from website." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

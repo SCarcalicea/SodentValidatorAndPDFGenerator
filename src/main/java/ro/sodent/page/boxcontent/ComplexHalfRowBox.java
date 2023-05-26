@@ -80,7 +80,7 @@ public class ComplexHalfRowBox extends GenericContentType {
 
         // Table Content
         y+= (float) HORIZONTAL_BOX_SPACING;
-        centeredBoxedContent(content, "      " + product.getCantitate() + "       ", starting_X, y, fontSize, BOX_MAGIN, Color.BLACK, PAGE_FONT_HELVETICA_BOLD, cantitateWidth);
+        centeredBoxedContent(content, "      " + product.getCantitate() + "       ", starting_X, y, fontSize, BOX_MAGIN, Color.BLACK, PAGE_FONT_HELVETICA, cantitateWidth);
         centeredBoxedContent(content, "          " + appendLei(product.getPretRedusPerBuc()) + "       ", starting_X + cantitateWidth, y, fontSize, BOX_MAGIN, SODENT_GREEN, fontStyle, pretRedusWidth);
         centeredBoxedContent(content, "      " + appendLei(product.getAiEconomisit()) + "     ", starting_X + cantitateWidth + pretRedusWidth, y, fontSize, BOX_MAGIN, Color.BLACK, fontStyle, aiEconomisitWidth);
 
