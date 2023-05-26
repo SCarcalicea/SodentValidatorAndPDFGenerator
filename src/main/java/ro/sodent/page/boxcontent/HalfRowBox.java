@@ -32,7 +32,7 @@ public class HalfRowBox extends GenericContentType {
     private final DataProducer producer;
 
     private static final int namingLineLength = 30;
-    private static final int descriptionLineLength = 40;
+    private static final int descriptionLineLength = 37;
 
     public HalfRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
@@ -62,7 +62,7 @@ public class HalfRowBox extends GenericContentType {
         List<String> descriptionLines = TextUtils.splitString(product.getProductDescLine1(), descriptionLineLength);
 
         // Insert naming and description if the right half of the box and center it
-        leftCenteredDescription(content, Arrays.asList(descriptionLines.get(0), descriptionLines.get(1)), x, nameDescriptionY, width, height, FONT_6);
+        leftCenteredDescription(content, Arrays.asList(descriptionLines.get(0), descriptionLines.get(1)), x, nameDescriptionY, width, height, FONT_7_5);
         leftCenteredNaming(content, Arrays.asList(namingLines.get(0), namingLines.get(1)), x, nameDescriptionY, width, height);
 
         // STRIKETHROUGH PRICE

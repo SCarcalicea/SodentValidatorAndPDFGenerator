@@ -21,5 +21,8 @@ public class PdfProduct {
     private String strikeThroughPrice = "";
     private String fullPrice = "";
     private String productLink = "";
+    private String cantitate = "";
+    private String pretRedusPerBuc = "";
+    private String aiEconomisit = "";
     private List<String> characteristics;
 }

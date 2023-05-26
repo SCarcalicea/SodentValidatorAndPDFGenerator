@@ -32,7 +32,7 @@ public class OneThirdRowBox extends GenericContentType {
     private final DataProducer producer;
 
     private static final int namingLineLength = 30;
-    private static final int descriptionLineLength = 40;
+    private static final int descriptionLineLength = 37;
 
 
     public OneThirdRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
@@ -66,7 +66,7 @@ public class OneThirdRowBox extends GenericContentType {
         centeredNaming(content, Arrays.asList(namingLines.get(0), namingLines.get(1)), x, offsetY, width, FONT_10, PAGE_FONT_HELVETICA); // OK
 
         // Generate content for the product description
-        centeredDescription(content, Arrays.asList(descriptionLines.get(0), descriptionLines.get(1)), x, offsetY, width, FONT_8); // OK
+        centeredDescription(content, Arrays.asList(descriptionLines.get(0), descriptionLines.get(1)), x, offsetY, width, FONT_7_5); // OK
 
         // STRIKETHROUGH PRICE
         bottomLeftContent(content, product.getStrikeThroughPrice(), x, y, FONT_9); // OK

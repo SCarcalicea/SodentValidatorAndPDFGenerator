@@ -66,6 +66,7 @@ public class PdfConstants {
     public static final float FONT_4 = 4f;
     public static final float FONT_5 = 5f;
     public static final float FONT_6 = 6f;
+    public static final float FONT_7_5 = 7.5f;
     public static final float FONT_8 = 8f;
     public static final float FONT_9 = 9f;
     public static final float FONT_10 = 10f;

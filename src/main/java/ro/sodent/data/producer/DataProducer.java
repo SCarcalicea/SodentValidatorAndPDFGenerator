@@ -51,9 +51,9 @@ public class DataProducer implements GenericProducer {
         dummyProductList.add(
                 PdfProduct.builder()
                         .productLink("www.sodent.ro")
-                        .productNameLine1("Denumire linia numarul 112345 Denumire linia numarul 2")
+                        .productNameLine1("Denumire linia numarul 112345 Denumir Denumire linia numarul 2")
                         .productNameLine2("")
-                        .productDescLine1("Descriere linia numarul 11234 Descriere linia numarul 2")
+                        .productDescLine1("Denumire linia numarul 112345 Denumir Denumire linia numarul 2")
                         .productDescLine2("")
                         .strikeThroughPrice("30")
                         .fullPrice("12344")

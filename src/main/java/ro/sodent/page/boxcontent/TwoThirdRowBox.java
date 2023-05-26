@@ -37,7 +37,7 @@ public class TwoThirdRowBox extends GenericContentType {
     private final DataProducer producer;
 
     private static final int namingLineLength = 30;
-    private static final int descriptionLineLength = 40;
+    private static final int descriptionLineLength = 37;
 
     public TwoThirdRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
@@ -87,10 +87,10 @@ public class TwoThirdRowBox extends GenericContentType {
         centeredNaming(content, Arrays.asList(rightNamingLines.get(0), rightNamingLines.get(1)), x + width / 2, offsetY, width / 2, FONT_10, PAGE_FONT_HELVETICA); // OK
 
         // Generate content for the product description (PRODUCT 1)
-        centeredDescription(content, Arrays.asList(leftDescriptionLines.get(0), leftDescriptionLines.get(1)), x, offsetY, width / 2, FONT_8); // OK
+        centeredDescription(content, Arrays.asList(leftDescriptionLines.get(0), leftDescriptionLines.get(1)), x, offsetY, width / 2, FONT_7_5); // OK
 
         // Generate content for the product description (PRODUCT 2)
-        centeredDescription(content, Arrays.asList(rightDescriptionLines.get(0), rightDescriptionLines.get(1)), x + width / 2, offsetY, width / 2, FONT_8); // OK
+        centeredDescription(content, Arrays.asList(rightDescriptionLines.get(0), rightDescriptionLines.get(1)), x + width / 2, offsetY, width / 2, FONT_7_5); // OK
 
         String strikethroughPrice = addPrices(leftProduct.getStrikeThroughPrice().trim(), rightProduct.getStrikeThroughPrice().trim());
         String discountedPrice = addPrices(leftProduct.getFullPrice().trim(), rightProduct.getFullPrice().trim());

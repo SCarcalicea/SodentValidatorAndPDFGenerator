@@ -12,6 +12,7 @@ import ro.sodent.data.model.PdfProduct;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.text.DecimalFormat;
 import java.util.*;
 
 public class PdfDataExtractor {
@@ -65,6 +66,20 @@ public class PdfDataExtractor {
         String producatorFull = doc.select("div.coloana2-produs").select("div.deascuns").select("div.text").get(0).text();
         String producator = producatorFull.substring(producatorFull.indexOf(":") + 1).trim();
 
+        String promotieMaiMulteBucati = item.select("div.promotiic").text();
+        String cantitate = "";
+        String pretRedusBucata = "";
+        String aiEconomisit = "";
+        DecimalFormat decimalFormat = new DecimalFormat("#." + "0".repeat(2));
+        if (!promotieMaiMulteBucati.isEmpty()) {
+            discount = "0." + promotieMaiMulteBucati.substring(promotieMaiMulteBucati.indexOf("BUC") + 5, promotieMaiMulteBucati.length()-1).trim();
+            cantitate = promotieMaiMulteBucati.substring(1, promotieMaiMulteBucati.indexOf("BUC")).trim();
+            pretRedusBucata = String.valueOf(decimalFormat.format(Double.parseDouble(formatPrice(newPrice).trim()) * (1.0f  - Double.parseDouble(discount))));
+            aiEconomisit =
+                    String.valueOf(decimalFormat.format((Double.parseDouble(formatPrice(newPrice.trim())) - Double.parseDouble(formatPrice(pretRedusBucata.trim()))) * Double.parseDouble(cantitate)));
+            discount = promotieMaiMulteBucati.substring(promotieMaiMulteBucati.indexOf("BUC") + 3).trim();
+        }
+
         // Characteristics must have an empty line between the title and actual characteristics
         // It has to be the first element in the DETALII panel
         Elements characteristicsElement = doc.select("div.umbra100").select("div.text");
@@ -112,6 +127,9 @@ public class PdfDataExtractor {
                 .characteristics(characteristicsList)
                 .strikeThroughPrice(roundPrice(formatPrice(spaceOrValue(oldPrice))))
                 .fullPrice(roundPrice(formatPrice(spaceOrValue(newPrice))))
+                .cantitate(cantitate)
+                .pretRedusPerBuc(pretRedusBucata)
+                .aiEconomisit(aiEconomisit)
                 .build();
     }
 
