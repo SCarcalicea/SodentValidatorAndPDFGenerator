@@ -39,7 +39,7 @@ public class TenComplexProductsPageGenerator implements GenericPageGenerator {
             // Create content stream for page
             PDPageContentStream contentStream = new PDPageContentStream(document, page);
             GenericContentType oneThirdRowBox = new OneThirdRowBox(document, contentStream, producer);
-            GenericContentType halfRowBox = new ComplexHalfRowBox(document, contentStream, producer);
+            GenericContentType complexHalfRowBox = new ComplexHalfRowBox(document, contentStream, producer);
 
             // Boxes coordinates
             float distanceFromTop = PdfConstants.LOGO_HEIGHT + PdfConstants.VERTICAL_BOX_SPACING;
@@ -55,11 +55,11 @@ public class TenComplexProductsPageGenerator implements GenericPageGenerator {
 
             // Draw second product box
             float distanceFromTopSecond = distanceFromTop + boxHeight + PdfConstants.VERTICAL_BOX_SPACING;
-            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, halfRowBox, PdfConstants.EDGE_SPACING, distanceFromTopSecond, boxWidth, boxHeight, SODENT_GREEN, 2);
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, complexHalfRowBox, PdfConstants.EDGE_SPACING, distanceFromTopSecond, boxWidth, boxHeight, SODENT_GREEN, 2);
 
             // Draw third product box
             float distanceFromTopThird = distanceFromTopSecond + boxHeight + PdfConstants.VERTICAL_BOX_SPACING;
-            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, halfRowBox, PdfConstants.EDGE_SPACING, distanceFromTopThird, boxWidth, boxHeight, SODENT_GREEN, 2);
+            PDFUtils.drawMultipleRectangleWithContent(document, contentStream, complexHalfRowBox, PdfConstants.EDGE_SPACING, distanceFromTopThird, boxWidth, boxHeight, SODENT_GREEN, 2);
 
             // Draw third product box
             float distanceFromTopFourth = distanceFromTopThird + boxHeight + PdfConstants.VERTICAL_BOX_SPACING;

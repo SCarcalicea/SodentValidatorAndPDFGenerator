@@ -54,7 +54,7 @@ public class ComplexHalfRowBox extends GenericContentType {
 
         topLeftImageContent(document, content, product.getBrandImagePath(), x, y, height);
         topRightContent(content, product.getDiscountPercentage(), x, y, width, height, FONT_12, BOX_MAGIN);
-        centeredOneLineText(content, product.getStrikeThroughPrice(), x, y, width, height, FONT_10);
+        centeredOneLineText(content, product.getFullPrice(), x, y, width, height, FONT_10);
 
         // Insert the image in the left half of the box and center it
         centeredImage(document, content, product.getImagePath(), x, y, width / 2, height, false, false);
