@@ -77,6 +77,14 @@ public class DataProducer implements GenericProducer {
                         .build()
         );
 
+
+        System.out.println(" ");
+        System.out.println("Numar total produse simple: " + simpleProducts.size());
+        System.out.println("Numar total produse cu discount complex: " + complexDiscountedProducts.size());
+        System.out.println("Numar total produse 1 + 1: " + combinedProducts.size());
+        System.out.println("Numar total produse cu caracteristici: " + characteristicsProducts.size());
+        System.out.println(" ");
+
     }
 
     private static void removeInvalidProducts() {
