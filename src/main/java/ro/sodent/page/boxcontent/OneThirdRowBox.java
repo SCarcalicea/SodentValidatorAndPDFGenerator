@@ -38,7 +38,6 @@ public class OneThirdRowBox extends GenericContentType {
     public OneThirdRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
         this.document = document;
-        this.product = producer.retrieveProduct().orElse(null);
         this.producer = producer;
     }
 

@@ -42,7 +42,6 @@ public class TwoThirdRowBox extends GenericContentType {
     public TwoThirdRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
         this.document = document;
-        this.pair = producer.retrievePair().orElse(null);
         this.producer = producer;
     }
 

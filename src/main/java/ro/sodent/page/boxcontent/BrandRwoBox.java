@@ -12,14 +12,12 @@ public class BrandRwoBox extends GenericContentType {
     private final PDDocument document;
     private final PDPageContentStream content;
     private String imagePath;
-
-    BrandImagePathProducer imagePathProducer;
+    private final BrandImagePathProducer imagePathProducer;
 
     public BrandRwoBox(PDDocument document, PDPageContentStream content, GenericProducer imagePathProducer) {
         this.document = document;
         this.content = content;
         this.imagePathProducer = (BrandImagePathProducer) imagePathProducer;
-        imagePath = this.imagePathProducer.retrieveBrandPath();
     }
     @Override
     public void generateContentBox(float x, float y, float width, float height) throws IOException {

@@ -132,9 +132,9 @@ public class PDFUtils {
         float stepX = x;
         float singleWidth = (width - (HORIZONTAL_BOX_SPACING * (rectangles - 1))) / rectangles ;
         for (int i = 0; i < rectangles; i++) {
+            contentType.requestItem();
             drawRectangleWithContent(document, contentStream, contentType, stepX, y, singleWidth, height, color);
             stepX = stepX + singleWidth + HORIZONTAL_BOX_SPACING;
-            contentType.requestItem();
         }
     }
 
@@ -167,12 +167,12 @@ public class PDFUtils {
             firstBoxContent = tempContentType;
         }
 
-        drawRectangleWithContent(document, contentStream, firstBoxContent, stepX, y, firstRectangleWidth, height, color);
         firstBoxContent.requestItem();
+        drawRectangleWithContent(document, contentStream, firstBoxContent, stepX, y, firstRectangleWidth, height, color);
 
         stepX = stepX + firstRectangleWidth + HORIZONTAL_BOX_SPACING;
-        drawRectangleWithContent(document, contentStream, secondBoxContent, stepX, y, singleWidth, height, color);
         secondBoxContent.requestItem();
+        drawRectangleWithContent(document, contentStream, secondBoxContent, stepX, y, singleWidth, height, color);
     }
 
     public static void drawHeader(PDDocument document, PDPageContentStream contentStream, PDPage page, float headerHeight) throws IOException {

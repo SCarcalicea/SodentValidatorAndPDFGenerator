@@ -39,7 +39,6 @@ public class ComplexHalfRowBox extends GenericContentType {
     public ComplexHalfRowBox(PDDocument document, PDPageContentStream content, DataProducer producer) {
         this.content = content;
         this.document = document;
-        this.product = producer.retrieveComplexProduct().orElse(null);
         this.producer = producer;
     }
 

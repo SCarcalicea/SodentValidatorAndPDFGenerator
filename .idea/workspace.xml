@@ -4,9 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="First print using all configuration and products from website.">
+    <list default="true" id="0ee2549e-5a06-4172-940f-e3de6343577d" name="Changes" comment="Bug: fixed incorrect calculation for price for the products with table at the bottom.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/data/extractor/PdfDataExtractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/data/extractor/PdfDataExtractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/BrandRwoBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/BrandRwoBox.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/ComplexHalfRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/ComplexHalfRowBox.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/CoverRwoBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/CoverRwoBox.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/GenericContentType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/GenericContentType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/HalfRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/HalfRowBox.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/OneRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/OneRowBox.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/OneThirdRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/OneThirdRowBox.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/TwoThirdRowBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/TwoThirdRowBox.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ro/sodent/utils/PDFUtils.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -368,7 +377,42 @@
       <option name="project" value="LOCAL" />
       <updated>1685112857799</updated>
     </task>
-    <option name="localTasksCounter" value="28" />
+    <task id="LOCAL-00028" summary="Project implementation complete. Needs some testing.">
+      <created>1685113490452</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1685113490452</updated>
+    </task>
+    <task id="LOCAL-00029" summary="Bugfix: display correct price for complexHalfRowBox.">
+      <created>1685313592607</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1685313592607</updated>
+    </task>
+    <task id="LOCAL-00030" summary="Bugfix: display correct image placement of brands">
+      <created>1685351430244</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1685351430244</updated>
+    </task>
+    <task id="LOCAL-00031" summary="Feature: display all loaded products for the generation of the PDF Catalog.">
+      <created>1685351751716</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1685351751716</updated>
+    </task>
+    <task id="LOCAL-00032" summary="Bug: fixed incorrect calculation for price for the products with table at the bottom.">
+      <created>1685454504395</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1685454504395</updated>
+    </task>
+    <option name="localTasksCounter" value="33" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -386,11 +430,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Implemented simple configuration generation including simple content generation. All is relative to size and position accordingly." />
-    <MESSAGE value="Full implementation of one type of content." />
-    <MESSAGE value="Small refactoring, setting the fonts, centering content, setting edge dimensions for page content, setting bleed on all pages. All the page content is relative to the page size." />
-    <MESSAGE value="Finished the implementation of the generation of Type I content. Type I content is the content of a box which occupies 1/3 from content width." />
-    <MESSAGE value="Type I and Type II content implementation complete." />
     <MESSAGE value="Type III implementation complete. Minor adjustments done to content of pages." />
     <MESSAGE value="Print test changes." />
     <MESSAGE value="Refactored the size of brand image and centered/product image. All sizes are now customizable from PDFConstants." />
@@ -411,7 +450,12 @@
     <MESSAGE value="Configuration 6 implementation complete. &#10;&#10;TODO: Integrate it into the full catalog generator and retrieve missing information from product (the bottom information: cantitate, pret redus and ai economisit informations)." />
     <MESSAGE value="Set default size and length for description for all boxed that are more than 1 per row." />
     <MESSAGE value="First print using all configuration and products from website." />
-    <option name="LAST_COMMIT_MESSAGE" value="First print using all configuration and products from website." />
+    <MESSAGE value="Project implementation complete. Needs some testing." />
+    <MESSAGE value="Bugfix: display correct price for complexHalfRowBox." />
+    <MESSAGE value="Bugfix: display correct image placement of brands" />
+    <MESSAGE value="Feature: display all loaded products for the generation of the PDF Catalog." />
+    <MESSAGE value="Bug: fixed incorrect calculation for price for the products with table at the bottom." />
+    <option name="LAST_COMMIT_MESSAGE" value="Bug: fixed incorrect calculation for price for the products with table at the bottom." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -427,34 +471,34 @@
           <option name="timeStamp" value="79" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/BrandImagePathProducer.java</url>
-          <line>25</line>
-          <option name="timeStamp" value="85" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/PdfPageGenerator.java</url>
           <line>39</line>
           <option name="timeStamp" value="90" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/CatalogGenerator.java</url>
-          <line>54</line>
-          <option name="timeStamp" value="91" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/DataProducer.java</url>
-          <line>34</line>
-          <option name="timeStamp" value="99" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/PdfPageGenerator.java</url>
-          <line>79</line>
-          <option name="timeStamp" value="100" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/PdfPageGenerator.java</url>
           <line>103</line>
           <option name="timeStamp" value="101" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/page/boxcontent/BrandRwoBox.java</url>
+          <line>23</line>
+          <option name="timeStamp" value="104" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/data/producer/DataProducer.java</url>
+          <line>63</line>
+          <option name="timeStamp" value="106" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/page/generators/PdfPageGenerator.java</url>
+          <line>80</line>
+          <option name="timeStamp" value="108" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/ro/sodent/data/extractor/PdfDataExtractor.java</url>
+          <line>86</line>
+          <option name="timeStamp" value="114" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

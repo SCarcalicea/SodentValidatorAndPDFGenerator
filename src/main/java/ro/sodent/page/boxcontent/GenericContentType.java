@@ -142,10 +142,10 @@ public abstract class GenericContentType {
      * The line of text will be prefixed with: Pret standard: XX
      */
     public void centeredOneLineText(PDPageContentStream contentStream, String text, float x, float y, float width, float height, float fontSize) throws IOException {
-        float prefixX = x + (width - PDFUtils.textWidth("Pret standard:" + text, fontSize)) / 2;
+        float prefixX = x + (width - PDFUtils.textWidth("Pret standard:  " + text, fontSize)) / 2;
         float offsetY = 2;
         PDFUtils.drawTextAtLocation(contentStream,
-                "Pret standard:",
+                "Pret standard:  ",
                 prefixX,
                 y + height - PDFUtils.textHeight(fontSize + offsetY, PAGE_FONT_HELVETICA),
                 PAGE_FONT_HELVETICA,
@@ -153,11 +153,11 @@ public abstract class GenericContentType {
                 Color.BLACK, false);
 
         PDFUtils.drawTextAtLocation(contentStream, text,
-                prefixX + PDFUtils.textWidth("Pret standard:" + text, fontSize),
+                prefixX + PDFUtils.textWidth("Pret standard:  " + text, fontSize),
                 y + height - PDFUtils.textHeight(fontSize + offsetY, PAGE_FONT_HELVETICA),
                 PAGE_FONT_HELVETICA,
                 fontSize,
-                SODENT_GREEN, false);
+                Color.BLACK, false);
     }
 
     public void centeredNaming(PDPageContentStream contentStream, List<String> twoLineNaming, float x, float y, float width, float font, PDType1Font fontStyle) throws IOException {

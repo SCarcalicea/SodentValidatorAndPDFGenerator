@@ -11,13 +11,13 @@ public class CoverRwoBox extends GenericContentType {
 
     private final PDDocument document;
     private final PDPageContentStream content;
-    private final String imagePath;
+    private String imagePath;
+    private final CoverImagePathProducer imagePathProducer;
 
     public CoverRwoBox(PDDocument document, PDPageContentStream content, GenericProducer imagePathProducer) {
         this.document = document;
         this.content = content;
-        CoverImagePathProducer imagePathProducer1 = (CoverImagePathProducer) imagePathProducer;
-        imagePath = imagePathProducer1.retrieveCoverImage();
+        this.imagePathProducer = (CoverImagePathProducer) imagePathProducer;
     }
     @Override
     public void generateContentBox(float x, float y, float width, float height) throws IOException {
@@ -26,6 +26,6 @@ public class CoverRwoBox extends GenericContentType {
 
     @Override
     public void requestItem() {
-//        this.imagePath = imagePathProducer.retrieveCoverImage();
+        this.imagePath = imagePathProducer.retrieveCoverImage();
     }
 }

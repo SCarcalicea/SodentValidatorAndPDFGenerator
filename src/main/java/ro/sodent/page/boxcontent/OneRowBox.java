@@ -37,7 +37,6 @@ public class OneRowBox extends GenericContentType {
         this.content = content;
         this.document = document;
         this.producer = producer;
-        this.product = producer.retrieveCharacteristicsProduct().orElse(null);
     }
 
     @Override

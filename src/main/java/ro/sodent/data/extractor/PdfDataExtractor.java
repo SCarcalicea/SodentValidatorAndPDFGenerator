@@ -81,7 +81,7 @@ public class PdfDataExtractor {
                 }
 
                 aiEconomisit =
-                        String.valueOf(decimalFormat.format((Double.parseDouble(formatPrice(newPrice.trim())) - Double.parseDouble(formatPrice("6,77".trim()))) * Double.parseDouble(cantitate)));
+                        String.valueOf(decimalFormat.format((Double.parseDouble(formatPrice(newPrice.trim())) - Double.parseDouble(formatPrice(pretRedusBucata.trim()))) * Double.parseDouble(cantitate)));
                 discount = promotieMaiMulteBucati.substring(promotieMaiMulteBucati.indexOf("BUC") + 3).trim();
             } catch (Exception e) {
                 System.out.println("Problema la calcularea pretului din produsele cu tabel jos");
