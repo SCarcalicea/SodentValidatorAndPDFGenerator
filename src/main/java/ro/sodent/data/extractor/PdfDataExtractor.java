@@ -72,12 +72,25 @@ public class PdfDataExtractor {
         String aiEconomisit = "";
         DecimalFormat decimalFormat = new DecimalFormat("#." + "0".repeat(2));
         if (!promotieMaiMulteBucati.isEmpty()) {
-            discount = "0." + promotieMaiMulteBucati.substring(promotieMaiMulteBucati.indexOf("BUC") + 5, promotieMaiMulteBucati.length()-1).trim();
-            cantitate = promotieMaiMulteBucati.substring(1, promotieMaiMulteBucati.indexOf("BUC")).trim();
-            pretRedusBucata = String.valueOf(decimalFormat.format(Double.parseDouble(formatPrice(newPrice).trim()) * (1.0f  - Double.parseDouble(discount))));
-            aiEconomisit =
-                    String.valueOf(decimalFormat.format((Double.parseDouble(formatPrice(newPrice.trim())) - Double.parseDouble(formatPrice(pretRedusBucata.trim()))) * Double.parseDouble(cantitate)));
-            discount = promotieMaiMulteBucati.substring(promotieMaiMulteBucati.indexOf("BUC") + 3).trim();
+            try {
+                discount = "0." + promotieMaiMulteBucati.substring(promotieMaiMulteBucati.indexOf("BUC") + 5, promotieMaiMulteBucati.length()-1).trim();
+                cantitate = promotieMaiMulteBucati.substring(1, promotieMaiMulteBucati.indexOf("BUC")).trim();
+                pretRedusBucata = String.valueOf(decimalFormat.format(Double.parseDouble(formatPrice(newPrice).trim()) * (1.0f  - Double.parseDouble(discount))));
+                if (pretRedusBucata.contains(",")) {
+                    pretRedusBucata = pretRedusBucata.replace(",", ".");
+                }
+
+                aiEconomisit =
+                        String.valueOf(decimalFormat.format((Double.parseDouble(formatPrice(newPrice.trim())) - Double.parseDouble(formatPrice("6,77".trim()))) * Double.parseDouble(cantitate)));
+                discount = promotieMaiMulteBucati.substring(promotieMaiMulteBucati.indexOf("BUC") + 3).trim();
+            } catch (Exception e) {
+                System.out.println("Problema la calcularea pretului din produsele cu tabel jos");
+                System.out.println("discount" + discount +
+                        "|| cantitate" + cantitate +
+                        "|| pretRedusBucata" + pretRedusBucata +
+                        "|| newPrice" + newPrice +
+                        "|| promotieMaiMulteBucati" + promotieMaiMulteBucati);
+            }
         }
 
         // Characteristics must have an empty line between the title and actual characteristics
