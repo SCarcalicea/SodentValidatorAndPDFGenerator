@@ -12,12 +12,12 @@ public class PageNumbersFactory {
     private final Map<PageType, Integer> numberOfRequiredProductsPerConfiguration = new HashMap<>();
 
     public PageNumbersFactory() {
-        numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_A, 12);
-        numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_B, 10);
-        numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_C, 3);
-        numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_D, 2);
-        numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_E, 8);
+        numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_E, 12);
         numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_F, 10);
+        numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_B, 3);
+        numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_A, 2);
+        numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_D, 8);
+        numberOfRequiredProductsPerConfiguration.put(PageType.PAGINA_C, 10);
         numberOfRequiredProductsPerConfiguration.put(PageType.BRANDS, 0);
         numberOfRequiredProductsPerConfiguration.put(PageType.COVERS, 0);
     }

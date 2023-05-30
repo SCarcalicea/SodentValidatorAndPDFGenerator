@@ -11,12 +11,12 @@ public class PageTypeFactory {
     private final Map<PageType, GenericPageGenerator> pageTypeMapper = new HashMap<>();
 
     public PageTypeFactory() {
-        pageTypeMapper.put(PageType.PAGINA_A, new TwelveProductsPageGenerator());
-        pageTypeMapper.put(PageType.PAGINA_B, new TenProductsPageGenerator());
-        pageTypeMapper.put(PageType.PAGINA_C, new ThreeProductsPageGenerator());
-        pageTypeMapper.put(PageType.PAGINA_D, new TwoProductsPageGenerator());
-        pageTypeMapper.put(PageType.PAGINA_E, new EightProductsPageGenerator());
-        pageTypeMapper.put(PageType.PAGINA_F, new TenComplexProductsPageGenerator());
+        pageTypeMapper.put(PageType.PAGINA_E, new TwelveProductsPageGenerator());
+        pageTypeMapper.put(PageType.PAGINA_F, new TenProductsPageGenerator());
+        pageTypeMapper.put(PageType.PAGINA_B, new ThreeProductsPageGenerator());
+        pageTypeMapper.put(PageType.PAGINA_A, new TwoProductsPageGenerator());
+        pageTypeMapper.put(PageType.PAGINA_D, new EightProductsPageGenerator());
+        pageTypeMapper.put(PageType.PAGINA_C, new TenComplexProductsPageGenerator());
         pageTypeMapper.put(PageType.BRANDS, new BrandsPageGenerator());
         pageTypeMapper.put(PageType.COVERS, new CoverPageGenerator());
     }

@@ -82,20 +82,20 @@ public class PdfPageGenerator {
 
             PageType type = configSettings.getKey();
             Integer configPages = configSettings.getValue();
-            if (PageType.PAGINA_C == type || PageType.PAGINA_D == type) {
+            if (PageType.PAGINA_B == type || PageType.PAGINA_A == type) { // Characteristics validation
                 int requiredProducts = configPages * pageTypeFactory.getNumberOfProductsPerConfiguration(type);
                 characteristicsProducts -= requiredProducts ;
-            } else if (PageType.PAGINA_E == type) {
+            } else if (PageType.PAGINA_D == type) { // Paired + simple validation
                 int requiredPairs = configPages * pageTypeFactory.getNumberOfProductsPerConfiguration(type) / 2;
                 int requiredProducts = configPages * pageTypeFactory.getNumberOfProductsPerConfiguration(type) / 2;
                 pairProducts -= requiredPairs;
                 simpleProducts -= requiredProducts;
-            } else if (PageType.PAGINA_F == type) {
+            } else if (PageType.PAGINA_C == type) { // Complex validation
                 int requiredComplexProducts = configPages * pageTypeFactory.getNumberOfProductsPerConfiguration(type) /2 - 1;
                 int requiredProducts = configPages * pageTypeFactory.getNumberOfProductsPerConfiguration(type) / 2 + 1;
                 complexProducts -= requiredComplexProducts;
                 simpleProducts -= requiredProducts;
-            } else {
+            } else { // Simple validation
                 int requiredProducts = configPages * pageTypeFactory.getNumberOfProductsPerConfiguration(type);
                 simpleProducts -= requiredProducts;
             }
