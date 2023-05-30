@@ -27,3 +27,4 @@ Deliverable must have two folders in the same folder where the jar file is locat
 - cover_images (like the name says)
 - producatori (images with brands from the brands pages)
 - AdventPro-Bold.ttf and AdventPro-Medium.ttf
+- start.bat Application start-up

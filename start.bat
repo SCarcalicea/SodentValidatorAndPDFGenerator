@@ -1,0 +1,1 @@
+java -jar SodentValidator-2.0-SNAPSHOT-jar-with-dependencies.jar
