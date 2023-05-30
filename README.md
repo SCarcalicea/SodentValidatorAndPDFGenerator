@@ -2,10 +2,10 @@
 Generate an Excel with all products from Sodent website.
 
 
-## V1 (Delivered) Offer generator
+## V1 (Delivered from master branch) Offer generator
 PdfGenerator with offers complete and delivered (master branch)
 
-## V2 (In progress) Catalog generator
+## V2 (Delivered from catalog_generator branch) Catalog generator
 PdfGenerator with multiple configurations in order to deliver a catalog. 
 - One configuration means one layout of products
 - This version is containing 5 layout versions
