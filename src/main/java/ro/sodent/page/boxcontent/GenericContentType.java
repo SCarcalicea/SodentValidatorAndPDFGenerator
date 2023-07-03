@@ -323,7 +323,7 @@ public abstract class GenericContentType {
         int processedCharacteristics = 0;
         for (String characteristics : characteristicsLines) {
             if (rowsLeft > 0) {
-                if (rowsLeft == 1 && characteristicsLines.size() > processedCharacteristics) {
+                if (rowsLeft == 1 && characteristicsLines.size() - processedCharacteristics > 1) {
                     PDFUtils.drawTextAtLocation(contentStream, MAI_MULTE_DETALII,
                             characteristicsX,
                             characteristicsY,
