@@ -40,8 +40,8 @@ public class PdfConstants {
     public static final int LOGO_WIDTH = 22;  // LOGO SIZE
     public static final int LOGO_HEIGHT = 22; // LOGO SIZE
 
-    public static final int HEADER_FOOTER_HEIGHT = 35;
-    public static final float TOOTH_COMPENSATION_Y = 3f;  // LOGO SIZE
+    public static final int HEADER_FOOTER_HEIGHT = 34;
+    public static final float TOOTH_COMPENSATION_Y = 5f;  // LOGO SIZE
     public static final int TOOTH_WIDTH = 29;  // LOGO SIZE
     public static final int TOOTH_HEIGHT = 29; // LOGO SIZE
 
