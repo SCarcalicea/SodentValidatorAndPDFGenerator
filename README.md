@@ -13,6 +13,8 @@ PdfGenerator with multiple configurations in order to deliver a catalog.
 
 Final product will contain multiple pdf files merged into a single pdf file.
 
+Build with maven 3.9.2 and Java 11 (temurin)
+
 ### Informations:
 - In PDFBox, the x and y coordinates are relative to the lower-left corner of the page, with the x-axis increasing towards the right and the y-axis increasing towards the top.
   - Transform the coordinates 0,0 for top, left corner -> contentStream.transform(new Matrix(1, 0, 0, -1, 0, page.getMediaBox().getHeight()));

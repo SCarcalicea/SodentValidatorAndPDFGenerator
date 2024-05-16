@@ -215,7 +215,7 @@ public class PDFUtils {
     }
 
     public static void drawFooter(PDDocument document, PDPageContentStream contentStream, float footerHeight, String pageNumber) throws IOException {
-        String phoneNumber = "0723 334 202";
+        String phoneNumber = "0731 665 332";
         float width = document.getPage(0).getMediaBox().getWidth();
 
         File fontFile = new File("AdventPro-Bold.ttf");
